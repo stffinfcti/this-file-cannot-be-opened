@@ -19,7 +19,9 @@ const stage = $('#stage'),
   lead = $('#lead'),
   acts = $('#acts'),
   note = $('#note')
-const SHELF = await (await fetch('files/shelf.json')).json()
+// a copy of this page on GitHub has no Sprite behind it: no agent, and nobody who can fetch the letter from Microsoft
+const live = !location.hostname.endsWith('github.io')
+const SHELF = (await (await fetch('files/shelf.json')).json()).filter(f => live || typeof f.path === 'string')
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
   touch = matchMedia('(pointer: coarse)').matches
 
@@ -221,9 +223,17 @@ async function rolling() {
 }
 
 async function start(f, wrong = null) {
-  const c = wrong || f,
-    bytes = f.bytes || (await old(f.path))
-  const mine = await machine({ parts: await partsFor(c.disk), floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
+  const c = wrong || f
+  let mine
+  try {
+    const bytes = f.bytes || (await old(f.path))
+    mine = await machine({ parts: await partsFor(c.disk), floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
+  } catch (e) {
+    console.warn(e)
+    if (file !== f) return
+    say('A part of this computer did not arrive.')
+    return offer(button('Try again', () => (offer(), start(f, wrong)), 'main'))
+  }
   if (stage.classList.contains('closed')) {
     await load(pic('.jpg')).catch(() => {})
     still.src = pic('.jpg')
@@ -486,8 +496,7 @@ $('#small').onclick = () => {
   hands(false)
 }
 
-const live = !location.hostname.endsWith('github.io'),
-  wanted = () => live && /^#night=([\w-]{16})$/.exec(location.hash)?.[1]
+const wanted = () => live && /^#night=([\w-]{16})$/.exec(location.hash)?.[1]
 addEventListener('hashchange', () => wanted() && visit(wanted()))
 fit()
 requestAnimationFrame(paint)

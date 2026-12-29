@@ -1,0 +1,15 @@
+# A copy of the page without a Sprite behind it, on GitHub Pages: the computers that are finished still run there, for as long as GitHub exists.
+# It has no agent, so it cannot take files. Started by hand.
+name: Copy of the page
+on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - id: pages
+        uses: actions/deploy-pages@v4
