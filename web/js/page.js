@@ -334,6 +334,7 @@ function again(f) {
 const safe = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
 const many = (n, one, more) => `${n} ${n === 1 ? one : more}`
 
+let fresh = null // the file this visitor has just given away
 async function visit(id) {
   const ask = () =>
     fetch('api/file/' + id, { cache: 'no-store' })
@@ -346,8 +347,12 @@ async function visit(id) {
   picture = null
   on = onTarget = 0
   hands(false)
-  const f = (file = { ...OWN, name: s.name, visit: id, film: s.state === 'waiting' })
-  stage.className = s.state === 'waiting' ? 'visit waits' : 'visit'
+  // whoever sees the file wait also sees how the first computer is built for it
+  const early = s.state === 'waiting' || (fresh === id && s.state === 'working')
+  let patience = fresh === id ? 4 : 0 // the agent needs a moment to wake up
+  fresh = null
+  const f = (file = { ...OWN, name: s.name, visit: id, film: early })
+  stage.className = early ? 'visit waits' : 'visit'
   note.hidden = $('#full').hidden = $('#loud').hidden = true
   film.style.opacity = 0
   lead.innerHTML = ''
@@ -358,7 +363,7 @@ async function visit(id) {
   head.className = 'r35'
   head.innerHTML = head.innerHTML.replace(' Yet', '<br>Yet')
   await dress()
-  for (let now = s; file === f; now = (await ask()) || now) {
+  for (let now = early ? { ...s, state: 'waiting' } : s; file === f; now = (await ask()) || now) {
     if (now.state !== 'waiting' && stage.classList.contains('waits')) {
       stage.classList.remove('waits')
       say(`${safe(now.name)} is on the bench.`)
@@ -389,7 +394,7 @@ async function visit(id) {
     } else {
       onTarget = 0
       say(
-        `${safe(now.name)} is with the agent. ${now.soon ? `${now.before > 0 ? many(now.before, 'file is', 'files are') + ' before it.' : 'It is next.'}` : 'It starts at three at night, New York time.'} Keep this link and come back whenever you like.`,
+        `${safe(now.name)} is with the agent. ${now.soon || patience-- > 0 ? `${now.before > 0 ? many(now.before, 'file is', 'files are') + ' before it.' : 'It is next.'}` : 'It starts at three at night, New York time.'} Keep this link and come back whenever you like.`,
       )
       if (!acts.querySelector('button')) offer(copy())
     }
@@ -513,6 +518,7 @@ shelf(
 yours({
   shelf: SHELF,
   live,
+  left: id => (fresh = id),
   open: f => {
     stage.scrollIntoView()
     show(f, { straight: true })

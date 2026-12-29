@@ -8,8 +8,8 @@ const safe = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '
 const el = (tag, cls, html) => Object.assign(document.createElement(tag), { className: cls || '', innerHTML: html || '' })
 const MOST = 1_400_000 // what fits on a floppy disk
 
-// shelf: the computers that are here; open: shows a file on the stage; live: there is an agent behind this page
-export function yours({ shelf, open, live }) {
+// shelf: the computers that are here; open: shows a file on the stage; live: there is an agent behind this page; left: hears the number of a file that was given to it
+export function yours({ shelf, open, live, left }) {
   const zone = $('#drop'),
     pick = $('#pick'),
     answer = $('#answer')
@@ -48,6 +48,7 @@ export function yours({ shelf, open, live }) {
         .catch(() => ({ error: 'The connection broke. Your file is still with you.' }))
       if (r.error) return say(first, safe(r.error))
       answer.hidden = true
+      left(r.id)
       location.hash = 'night=' + r.id
     }
     say(
