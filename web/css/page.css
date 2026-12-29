@@ -78,6 +78,7 @@ main .lead { margin-top: 1.3em; font-size: clamp(17px, 1.3vw, 20px); max-width: 
 .try h3::after { content: "could not"; font-weight: 500; color: var(--quiet); margin-left: .5em; }
 .try.good h3::after { content: "could"; color: var(--c); font-weight: 700; }
 .try p { font-size: 16px; line-height: 1.5; color: #35312a; }
+.try .may { margin-top: 10px; font-size: 14.5px; color: var(--quiet); }
 .link { font-weight: 650; font-size: 16px; margin-top: 10px; padding: 6px 0; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; color: var(--c); }
 .link:hover { text-decoration-thickness: 3px; }
 .learned { margin: clamp(56px, 6vw, 100px) 0 0; max-width: 46rem; }

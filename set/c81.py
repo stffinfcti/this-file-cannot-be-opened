@@ -3,7 +3,7 @@ from kit import *
 import c95
 P = {}; TUBE = {}
 def mats():
-    M = c95.mats(); M.update(case=mat("case81", "#d6d2c6", .5, grain=.34, grain_size=420, spot=.16), frame=mat("frame81", "#c4bfb1", .52, grain=.3, grain_size=420, spot=.16), cover=mat("cover81", "#cdc9bd", .52, grain=.5, grain_size=520, spot=.14), inner=mat("inner81", "#2b2927", .55, grain=.2), drv=mat("drv81", "#19191b", .42, grain=.12, coat=.15), lever=mat("lever81", "#2a2a2c", .38, coat=.2), redled=mat("redled", "#ff2a18", .4, emit=5, dim="#2a0d0a"), chrome=mat("chrome", "#d5d7d8", .28, 1), badge=mat("badge81", "#b9bcbd", .34, .85), redsw=mat("redsw", "#c4241a", .42, coat=.3)); return M
+    M = c95.mats(); M.update(case=mat("case81", "#d6d2c6", .5, grain=.34, grain_size=420, spot=.16), frame=mat("frame81", "#c4bfb1", .52, grain=.3, grain_size=420, spot=.16), cover=mat("cover81", "#cdc9bd", .52, grain=.5, grain_size=520, spot=.14), inner=mat("inner81", "#2b2927", .55, grain=.2), drv=mat("drv81", "#19191b", .42, grain=.12, coat=.15), lever=mat("lever81", "#2a2a2c", .38, coat=.2), redled=mat("redled", "#ff2a18", .4, emit=5, dim="#2a0d0a"), chrome=mat("chrome", "#d5d7d8", .28, 1), pcb=mat("pcb81", "#7a6420", .5, coat=.3), badge=mat("badge81", "#b9bcbd", .34, .85), redsw=mat("redsw", "#c4241a", .42, coat=.3)); return M
 AX, BX, DZ = 1.7, 17.1, 7.7          # the two drives: where their middles are
 def case(M, z0=0):
     W, Dp, H = 50, 41, 14.2; f = z0 + 1

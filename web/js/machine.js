@@ -1,6 +1,8 @@
 // One old computer in the visitor's browser: it starts from a kept disk, with the old file on a floppy in drive A.
 import { V86, get_charmap } from '../lib/v86.js'
 import { Screen } from './screen.js'
+import { dos, PARTS } from './dos.js'
+import { unzip } from './unzip.js'
 
 const here = new URL('../', import.meta.url).href
 const cache = new Map()
@@ -14,7 +16,19 @@ export function load(path) {
   }).catch(e => { cache.delete(path); throw e }))
   return cache.get(path)
 }
-export const warm = disk => Promise.all(['lib/seabios.bin', 'lib/vgabios.bin', disk].map(load))
+export const warm = disk => Promise.all([load('lib/seabios.bin'), load('lib/vgabios.bin'), hard(disk)])
+
+// A disk is either one the agent kept, or a list of what belongs on it. Then it is put together here, in the browser,
+// from the makers' own package. That is the way for programs that we may use but not hand out.
+const made = new Map()
+export function hard(disk) {
+  if (typeof disk === 'string') return load(disk)
+  if (!made.has(disk)) made.set(disk, (async () => {
+    const [pack, ...parts] = await Promise.all([load(disk.from).then(unzip), ...PARTS.map(n => load('lib/dos/' + n))])
+    return dos(Object.fromEntries(PARTS.map((n, i) => [n, parts[i]])), { ...disk, files: pack.map(f => ({ ...f, path: disk.as + '/' + f.path })) })
+  })().catch(e => { made.delete(disk); throw e }))
+  return made.get(disk)
+}
 
 // The keyboard of 1990: what each key of today would have sent (American layout, set 1)
 const ROWS = [[0x02, '1234567890-=', '!@#$%^&*()_+'], [0x10, 'qwertyuiop[]', 'QWERTYUIOP{}'], [0x1e, "asdfghjkl;'`", 'ASDFGHJKL:"~'], [0x2b, '\\zxcvbnm,./', '|ZXCVBNM<>?']]
@@ -28,7 +42,7 @@ const code = c => CODES[c] || (/^Key[A-Z]$|^Digit\d$/.test(c) ? KEYS[c.at(-1).to
 const bytes = (k, up) => (k > 255 ? [k >> 8, (k & 255) | (up ? 0x80 : 0)] : [k | (up ? 0x80 : 0)])
 
 export async function machine({ disk, floppy, memory = 32, quiet = false }) {
-  const [bios, vga, kept] = await Promise.all(['lib/seabios.bin', 'lib/vgabios.bin', disk].map(load))
+  const [bios, vga, kept] = await warm(disk)
   const screen = new Screen(get_charmap('cp437')), hd = kept.slice()       // a copy: the kept disk itself is never written to
   const pc = new V86({
     wasm_path: here + 'lib/v86.wasm', memory_size: memory << 20, vga_memory_size: 2 << 20, boot_order: 0x312, autostart: true,

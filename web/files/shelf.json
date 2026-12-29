@@ -5,6 +5,7 @@
   "path": "files/E1M1-010.LMP",
   "saved": "1995-06-24T00:54:00",
   "colour": "#a3240f",
+  "front": "front1995",
   "film": true,
   "disk": "disks/doom19.img.gz",
   "lead": "E1M1-010.LMP, saved on June 24, 1995. Nothing on your computer knows what it is, and the program that made it is long gone.",
@@ -42,10 +43,92 @@
   },
   "night": "nights/doom",
   "card": "Ten seconds of Doom, played on June 24, 1995",
-  "labels": {
-   "DOOM19": "Doom 1.9",
-   "DOOM18": "Doom 1.8"
-  },
   "why": "It plays the ten seconds again, step for step, and ends with the same numbers as the player’s own note."
+ },
+ {
+  "id": "donkey",
+  "name": "DONKEY.BAS",
+  "path": "files/DONKEY.BAS",
+  "saved": "1982-05-07T12:00:00",
+  "colour": "#0b5d33",
+  "front": "front1981",
+  "film": true,
+  "disk": "disks/donkey.img.gz",
+  "lead": "DONKEY.BAS, saved on May 7, 1982. A whole game in 3,584 bytes. It came with the IBM PC, and Windows has no idea what to do with it.",
+  "says": [
+   [
+    0.35,
+    "The first byte is FF. That is BASIC, the way Microsoft squeezed it to save room."
+   ],
+   [
+    2.5,
+    "So it needs a PC of its time, with two big floppy drives and a colour tube, and Microsoft’s own BASIC."
+   ]
+  ],
+  "steps": [
+   {
+    "type": "a:\n",
+    "wait": 0.5
+   },
+   {
+    "type": "c:\\gwbasic\\devel\\gwbasic\\gwbasic donkey.bas\n",
+    "until": "Press space bar",
+    "open": true
+   }
+  ],
+  "play": true,
+  "tap": "space",
+  "done": "Bill Gates and Neil Konzen wrote it at four in the morning. The keyboard is yours now: press the space bar, and watch out for the donkey.",
+  "night": "nights/donkey",
+  "card": "The game that came with the first PC"
+ },
+ {
+  "id": "word",
+  "name": "OCTOBER.DOC",
+  "path": "files/OCTOBER.DOC",
+  "saved": "1990-10-04T18:01:00",
+  "colour": "#0d2f9e",
+  "front": "front1995",
+  "film": true,
+  "disk": {
+   "from": "api/word",
+   "as": "WORD55",
+   "ems": false,
+   "mouse": true,
+   "mb": 20
+  },
+  "lead": "OCTOBER.DOC, saved on October 4, 1990. It is a Word document, and Word itself does not understand it any more.",
+  "says": [
+   [
+    0.35,
+    "It begins with 31 BE. That is how Word for DOS started every letter."
+   ],
+   [
+    2.5,
+    "So it needs DOS and Word 5.5. Microsoft still gives that one away."
+   ]
+  ],
+  "steps": [
+   {
+    "type": "cd word55\n",
+    "wait": 0.5
+   },
+   {
+    "type": "copy monthly.sty a:\\monthly.sty\n",
+    "wait": 1
+   },
+   {
+    "type": "word a:\\october.doc\n",
+    "until": "SUMMARY",
+    "open": true
+   }
+  ],
+  "proof": "nights/word/opened.png",
+  "play": true,
+  "done": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the letter. Read on with the arrow keys, it is really Word.",
+  "fetched": "Word belongs to Microsoft, so no copy of it lies here. Your browser gets it from Microsoft and puts the disk together itself.",
+  "night": "nights/word",
+  "card": "A monthly report from an encyclopedia that no longer exists",
+  "why": "The report as it was meant to look, with its headings, its numbers and no warning left."
  }
 ]

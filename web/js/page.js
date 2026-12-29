@@ -1,4 +1,5 @@
 // The page: a photograph of a computer with a living one inside its tube.
+import { volume, loud } from './sound.js'
 import { load, warm, machine, follow, rest } from './machine.js'
 import { Tube } from './tube.js'
 import { floppy } from './fat.js'
@@ -94,19 +95,20 @@ async function start(f, wrong = null) {
   const c = wrong || f, bytes = f.bytes || await load(f.path)
   const mine = await machine({ disk: c.disk, floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
   if (file !== f) return mine.off()
-  m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = false
+  m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = $('#loud').hidden = false
   if (wrong) { say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main'), ...nextButtons()) ; return }
   const goal = f.proof && await flat(f.proof)
-  watch(f, mine, goal)
-  await follow(m, f.steps, s => { if (s.open) headline('This file is open.', true); if (s.say) say(s.say) })
+  if (goal) watch(f, mine, goal)
+  const all = await follow(m, f.steps, s => { if (s.open) headline('This file is open.', true); if (s.say) say(s.say) })
+  if (!goal && all) opened(f)
 }
 
 // the page checks itself: does the visitor's screen show what the agent's screen showed?
 async function watch(f, mine, goal) {
-  if (!goal) return
   for (let calm = 0; !mine.dead && calm < 5; ) { await rest(160); calm = picture && unlike(picture, goal) < SAME ? calm + 1 : 0 }
   if (mine.dead) return
-  await rest(600); mine.held = true; mine.pause(); opened(f)
+  await rest(600); if (!f.play) { mine.held = true; mine.pause() }
+  opened(f)
 }
 async function flat(url) {
   const b = await createImageBitmap(await (await fetch(url)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d')
@@ -117,6 +119,7 @@ function opened(f) {
   if (head.textContent !== 'This file is open.') headline('This file is open.', true)
   if (f.sealed) { say(f.sealed.before); note.innerHTML = `<pre>${f.sealed.text}</pre><small>${f.sealed.after}</small>`; note.hidden = false }
   else if (f.done) say(f.done)
+  if (f.play) hands(true)
   offer(...(f.wrong ? [button(f.wrong.label, () => { note.hidden = true; offer(); start(f, f.wrong) }, 'main')] : []), ...nextButtons())
 }
 const nextButtons = () => [button('How it got there', () => $('#night').scrollIntoView())]
@@ -124,7 +127,12 @@ function again(f) { note.hidden = true; offer(); start(f) }
 
 // ---- the visitor's own hands
 function hands(yes) { m?.hands(yes); stage.classList.toggle('typing', yes) }
-function takeOver() { if (!m) return; if (m.held) { m.held = false; m.go() } hands(true); $('#tube').focus() }
+function takeOver() {
+  if (!m) return
+  if (m.held) { m.held = false; m.go() }
+  hands(true); $('#tube').focus({ preventScroll: true })
+  if (file.tap && matchMedia('(pointer: coarse)').matches) m.press(file.tap)      // a phone has no space bar
+}
 addEventListener('pointerdown', e => { if (!e.target.closest('#tube, #big')) hands(big.open) })
 
 function enlarge(p) {
@@ -133,6 +141,7 @@ function enlarge(p) {
   const k = Math.min(innerWidth / 4, innerHeight / 3); c.style.width = k * 4 + 'px'; c.style.height = k * 3 + 'px'
 }
 $('#full').onclick = () => { big.open = true; big.el.hidden = false; takeOver(); picture && enlarge(picture) }
+$('#loud').onclick = e => { volume(!loud); e.target.textContent = loud ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', loud) }
 $('#small').onclick = () => { big.open = false; big.el.hidden = true; hands(false) }
 
 fit(); await show(SHELF[0]); yours({ shelf: SHELF, live: !location.hostname.endsWith('github.io'), open: f => { stage.scrollIntoView(); show(f, { straight: true }) } })

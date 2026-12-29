@@ -4,7 +4,8 @@ export const SHOPS = [
   ['https://files.scene.org/browse/mirrors/hornet/music/programs/', 'Hornet archive at scene.org: music programs of the 1990s (trackers in trackers/, players in players/)'],
   ['https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe', 'Microsoft itself: Word 5.5 for DOS (1991), given away free since 1999, one package'],
   ['https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP', 'GW-BASIC, Microsoft\'s BASIC of 1983, open source since 2020, built from that source'],
-  ['https://raw.githubusercontent.com/microsoft/MS-DOS/main/', 'Microsoft\'s own MS-DOS repository: programs and samples of DOS 1.25 and 2.0 in v1.25/bin/ and v2.0/bin/ (single files only, no folder listing)'],
+  ['https://codeberg.org/tkchia/GW-BASIC/raw/branch/master/', 'the texts that belong to that GW-BASIC: README.md and LICENSE (single files only)'],
+  ['https://raw.githubusercontent.com/microsoft/MS-DOS/main/', 'Microsoft\'s own MS-DOS repository: programs and samples of DOS 1.25 and 2.0 in v1.25/bin/ and v2.0/bin/ (single files only, no folder listing; LICENSE is in the main folder)'],
   ['https://www.nic.funet.fi/pub/msdos/', 'Finnish University Network, open since 1990: free programs and shareware for DOS in folders by subject, 00Index in every folder says what is what'],
   ['https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/', 'FreeDOS files at ibiblio: the free DOS and its tools'],
 ]

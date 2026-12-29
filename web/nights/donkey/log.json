@@ -1,0 +1,688 @@
+{
+ "file": "DONKEY.BAS",
+ "size": 3584,
+ "date": "1982-05-07",
+ "began": "2026-12-29T16:07:45.978Z",
+ "note": "",
+ "steps": [
+  {
+   "at": 4,
+   "thought": "I think the leading FF and tokenized text mark this as a protected GW-BASIC program, so I’ll first check the available BASIC interpreter and its documentation.",
+   "did": "get",
+   "with": {
+    "url": "https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP",
+    "as": "gwbasic"
+   },
+   "got": "On the bench as GWBASIC: 2 files. DEVEL/GWBASIC/GWBASIC.EXE 51296, DEVEL/GWBASIC/GWBASICA.EXE 51760"
+  },
+  {
+   "at": 5,
+   "thought": "I think the leading FF and tokenized text mark this as a protected GW-BASIC program, so I’ll first check the available BASIC interpreter and its documentation.",
+   "did": "get",
+   "with": {
+    "url": "https://codeberg.org/tkchia/GW-BASIC/raw/branch/master/README.md",
+    "as": "gwreadme"
+   },
+   "got": "On the bench as GWREADME: 1 files. README.MD 5352"
+  },
+  {
+   "at": 6,
+   "thought": "I think the leading FF and tokenized text mark this as a protected GW-BASIC program, so I’ll first check the available BASIC interpreter and its documentation.",
+   "did": "get",
+   "with": {
+    "url": "https://codeberg.org/tkchia/GW-BASIC/raw/branch/master/LICENSE",
+    "as": "gwlicense"
+   },
+   "got": "On the bench as GWLICENS: 1 files. LICENSE 1162"
+  },
+  {
+   "at": 7,
+   "thought": "The package has two interpreter variants, so I’ll read the project notes to learn which one best matches IBM’s 1982 BASIC and how protected files are handled.",
+   "did": "read",
+   "with": {
+    "file": "GWREADME/README.MD"
+   },
+   "got": "# Microsoft GW-BASIC Interpreter Source Code\n\n[![AppVeyor build status](https://ci.appveyor.com/api/projects/status/a0u2ebtona9n4rav/branch/tkchia/devel)](https://ci.appveyor.com/project/tkchia/gw-basic/branch/tkchia/devel)\n\nThis repo contains the original source-code for Microsoft's GW-BASIC interpreter, as of 1983,\nadjusted for assembling with JWasm or available versions of the Microsoft Macro Assembler,\nplus additional \"OEM\" modules needed to complete the interpreter.\n\nThere is also a still-experimental subproject (`GWBASICA.EXE`) to re-introduce features to\nGW-BASIC which were only present in post-1983 BASIC interpreters.\n\n## Announcement blog (from Microsoft)\nhttps://devblogs.microsoft.com/commandline/microsoft-open-sources-gw-basic/\n\n## Progress\n\n### Assembling\n\nAll files can now be assembled with Microsoft MASM 5.1A.\nThis is the version that currently seems to match the code most "
+  },
+  {
+   "at": 7,
+   "thought": "The package has two interpreter variants, so I’ll read the project notes to learn which one best matches IBM’s 1982 BASIC and how protected files are handled.",
+   "did": "read",
+   "with": {
+    "file": "GWLICENS/LICENSE"
+   },
+   "got": "    MIT License\n\n    Copyright (c) Microsoft Corporation.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS"
+  },
+  {
+   "at": 9,
+   "thought": "The bytes point strongly to IBM BASICA 1.10, but GW-BASIC is the permitted compatible starting point, so I’ll try its standard 1983 interpreter with the program on the floppy.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASIC 2026",
+    "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+    "programs": [
+     "GWBASIC/DEVEL/GWBASIC/GWBASIC.EXE"
+    ]
+   },
+   "got": "That did not work: GWBASIC/DEVEL/GWBASIC/GWBASIC.EXE is not on the bench. There: GWBASIC, GWREADME, GWLICENS"
+  },
+  {
+   "at": 10,
+   "thought": "The build rejected the nested path, so I’ll inspect the unpacked package’s actual layout before naming the executable again.",
+   "did": "browse",
+   "with": {
+    "url": "GWBASIC"
+   },
+   "got": "That did not work: that address is not on the list of places"
+  },
+  {
+   "at": 12,
+   "thought": "The package listing shows the executable under its archive name, so I’ll use that exact bench path rather than adding an extra package directory.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASIC 2026",
+    "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+    "programs": [
+     "DEVEL/GWBASIC/GWBASIC.EXE"
+    ]
+   },
+   "got": "That did not work: DEVEL/GWBASIC/GWBASIC.EXE is not on the bench. There: GWBASIC, GWREADME, GWLICENS"
+  },
+  {
+   "at": 14,
+   "thought": "I’ll try the package-qualified path shown by the bench listing, since the executable is inside the fetched GWBASIC package.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASIC 2026",
+    "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+    "programs": [
+     "GWBASIC:DEVEL/GWBASIC/GWBASIC.EXE"
+    ]
+   },
+   "got": "That did not work: GWBASIC:DEVEL/GWBASIC/GWBASIC.EXE is not on the bench. There: GWBASIC, GWREADME, GWLICENS"
+  },
+  {
+   "at": 15,
+   "thought": "The path syntax is still unclear, so I’ll read the executable entry directly to determine the bench’s expected file identifier.",
+   "did": "read",
+   "with": {
+    "file": "GWBASIC/DEVEL/GWBASIC/GWBASIC.EXE"
+   },
+   "got": "MZ`.e..............................................................................................................................................................................................................................................................................................yy||.PF<2(z{......Q.R.....,.0.{.)...H.3.I.k.R....I...NEXT without FOR.Syntax error.RETURN without GOSUB.Out of DATA.Illegal function call.Overflow.Out of memory.Undefined line number.Subscript out of range.Duplicate Definition.Division by zero.Illegal direct.Type mismatch.Out of string space.String too long.String formula too complex.Can't continue.Undefined user function.No RESUME.RESUME without error.Unprintable error.Missing operand.Line buffer overflow.Device Timeout.Device Fault.FOR Without NEXT.Out of Paper.?.WHILE without WEND.WEND without WHILE.FIELD overflow.Internal error.Bad file number.File"
+  },
+  {
+   "at": 17,
+   "thought": "The executable is readable at that identifier, so I’ll retry the build with the same path now that it has been resolved.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASIC 2026",
+    "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+    "programs": [
+     "GWBASIC/DEVEL/GWBASIC/GWBASIC.EXE"
+    ]
+   },
+   "got": "That did not work: GWBASIC/DEVEL/GWBASIC/GWBASIC.EXE is not on the bench. There: GWBASIC, GWREADME, GWLICENS"
+  },
+  {
+   "at": 22,
+   "thought": "The build tool appears to expect package names rather than nested paths, so I’ll pass the GWBASIC package itself and let it install its contents.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASIC 2026",
+    "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+    "programs": [
+     "GWBASIC"
+    ]
+   },
+   "got": "Computer 1 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 27,
+   "thought": "The computer is ready with the package installed; I’ll locate the interpreter and confirm where DOS placed the original floppy file.",
+   "did": "type",
+   "with": {
+    "text": "dir /s\na:\ndir\n",
+    "wait": 3
+   },
+   "got": "The screen (letters, 80x25):\nGWBASIC              <DIR>  05-06-91 12:00p\n         0 file(s)              0 bytes\n\nDirectory of C:\\GWBASIC\\DEVEL\\GWBASIC\n\n.                    <DIR>  05-06-91 12:00p\n..                   <DIR>  05-06-91 12:00p\nGWBASIC  EXE        51,296  10-05-26  4:07p\nGWBASICA EXE        51,760  10-05-26  4:07p\n         2 file(s)        103,056 bytes\n\nTotal files listed:\n        11 file(s)        302,799 bytes\n        12 dir(s)      20,232,192 bytes free\nC:\\>a:\nA:\\>dir\n Volume in drive A is DISK\n Volume Serial Number is 1991-1991\n\n Directory of A:\\\n\nDONKEY   BAS         3,584  05-07-82  4:00p\n         1 file(s)          3,584 bytes\n         0 dir(s)       1,454,080 bytes free\nA:\\>"
+  },
+  {
+   "at": 34,
+   "thought": "DONKEY.BAS is intact on A:, so I’ll launch GW-BASIC with that filename and see whether it accepts the protected token stream.",
+   "did": "type",
+   "with": {
+    "text": "c:\\gwbasic\\devel\\gwbasic\\gwbasic donkey.bas\n",
+    "wait": 5
+   },
+   "got": "The screen (letters, 40x25):\nIBM\n\n           Personal Computer\n\n        .......................\n        .       DONKEY        .\n        .                     .\n        .    Version 1.10     .\n        .......................\n\n   (C) Copyright IBM Corp 1981, 1982\n\n      Press space bar to continue"
+  },
+  {
+   "at": 39,
+   "thought": "The title screen is authentic and readable; I’ll press the space bar once to reach the game’s own instructions and verify the program beyond its opening screen.",
+   "did": "press",
+   "with": {
+    "key": "space",
+    "wait": 3
+   },
+   "got": "The screen shows a picture, 320x200, attached."
+  },
+  {
+   "at": 47,
+   "thought": "The game is now visibly running with its road, car, donkey, score panels, and controls, so this screen proves the file opened correctly.",
+   "did": "opened",
+   "with": {
+    "facts": [
+     "Donkey 1",
+     "Driver 0",
+     "Press Space Bar to switch lanes",
+     "Press ESC to exit",
+     "A donkey stands in the right lane above the car"
+    ],
+    "proof": "The protected BASIC program has reached its playable Donkey screen with the original graphics, scores, and control instructions.",
+    "picture": 0,
+    "heard": false
+   },
+   "got": "It is open, and somebody who only saw the screen agrees. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero."
+  },
+  {
+   "at": 61,
+   "thought": "I’ll record the shortest replay: start the interpreter from A: with DONKEY.BAS, then press space to display the playable screen.",
+   "did": "recipe",
+   "with": {
+    "steps": [
+     {
+      "type": "a:\n",
+      "wait": 1
+     },
+     {
+      "type": "c:\\gwbasic\\devel\\gwbasic\\gwbasic donkey.bas\n",
+      "wait": 5
+     },
+     {
+      "press": "space",
+      "wait": 3
+     }
+    ]
+   },
+   "got": "Replayed from zero, and after 13 s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build 3 other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with \"failed\" or \"opened\" and one plain sentence about what happened on the screen. Then settle the permission and say good_night."
+  },
+  {
+   "at": 66,
+   "thought": "The replay succeeded; I’ll now test the adjacent GWBASICA variant to see whether its post-1983 additions change how this 1982 program runs.",
+   "did": "build",
+   "with": {
+    "name": "GW-BASICA 2026",
+    "idea": "Test the adjacent enhanced GW-BASIC interpreter against the same protected IBM Donkey program.",
+    "programs": [
+     "GWBASIC"
+    ]
+   },
+   "got": "Computer 2 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 73,
+   "thought": "I’ll replay the same loading steps with GWBASICA.EXE as the only change.",
+   "did": "type",
+   "with": {
+    "text": "a:\nc:\\gwbasic\\devel\\gwbasic\\gwbasicA donkey.bas\n",
+    "wait": 5
+   },
+   "got": "The screen (letters, 40x25):\nIBM\n\n           Personal Computer\n\n        .......................\n        .       DONKEY        .\n        .                     .\n        .    Version 1.10     .\n        .......................\n\n   (C) Copyright IBM Corp 1981, 1982\n\n      Press space bar to continue"
+  },
+  {
+   "at": 78,
+   "thought": "The enhanced variant shows the same authentic title, so I’ll advance once to verify its playable screen too.",
+   "did": "press",
+   "with": {
+    "key": "space",
+    "wait": 3
+   },
+   "got": "The screen shows a picture, 320x200, attached."
+  },
+  {
+   "at": 83,
+   "thought": "GWBASICA also renders the complete game correctly, so I’ll mark this comparison as opened rather than mistaking compatibility for a failure.",
+   "did": "opened",
+   "with": {
+    "facts": [
+     "Donkey 1",
+     "Driver 0",
+     "Press Space Bar to switch lanes",
+     "Press ESC to exit"
+    ],
+    "proof": "The enhanced GWBASICA variant also reaches the same playable Donkey screen with intact graphics and text.",
+    "picture": 0,
+    "heard": false
+   },
+   "got": "Noted. 2 more, a different kind of computer than the ones before."
+  },
+  {
+   "at": 87,
+   "thought": "For a genuinely older comparison, I’ll inspect Microsoft’s published DOS 1.25 and 2.0 program files for an original BASIC interpreter rather than guessing at filenames.",
+   "did": "get",
+   "with": {
+    "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/main/v1.25/bin/BASICA.COM",
+    "as": "basica125"
+   },
+   "got": "On the bench as BASICA12: 1 files. BASICA.COM 16768"
+  },
+  {
+   "at": 87,
+   "thought": "For a genuinely older comparison, I’ll inspect Microsoft’s published DOS 1.25 and 2.0 program files for an original BASIC interpreter rather than guessing at filenames.",
+   "did": "get",
+   "with": {
+    "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/main/v2.0/bin/BASIC.COM",
+    "as": "basic20"
+   },
+   "got": "That did not work: the place answered 404"
+  },
+  {
+   "at": 87,
+   "thought": "For a genuinely older comparison, I’ll inspect Microsoft’s published DOS 1.25 and 2.0 program files for an original BASIC interpreter rather than guessing at filenames.",
+   "did": "get",
+   "with": {
+    "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/main/LICENSE",
+    "as": "msdoslicense"
+   },
+   "got": "On the bench as MSDOSLIC: 1 files. LICENSE 1074"
+  },
+  {
+   "at": 92,
+   "thought": "Microsoft’s DOS 1.25 BASICA.COM is available and is the closest older interpreter, so I’ll test that exact binary against the protected file.",
+   "did": "build",
+   "with": {
+    "name": "MS BASICA 1.25",
+    "idea": "Test Microsoft's older DOS 1.25 BASICA interpreter with the protected 1982 Donkey program.",
+    "programs": [
+     "BASICA12"
+    ]
+   },
+   "got": "Computer 3 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 100,
+   "thought": "I’ll run the older BASICA from A: with the same filename and observe whether its older token or screen support accepts the program.",
+   "did": "type",
+   "with": {
+    "text": "a:\nc:\\basica12\\basica donkey.bas\n",
+    "wait": 5
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>a:\nA:\\>c:\\basica12\\basica donkey.bas"
+  },
+  {
+   "at": 107,
+   "thought": "The older interpreter has not returned a prompt or drawn anything yet, so I’ll give it a little longer before deciding whether it is loading or stuck.",
+   "did": "wait",
+   "with": {
+    "seconds": 5
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>a:\nA:\\>c:\\basica12\\basica donkey.bas"
+  },
+  {
+   "at": 109,
+   "thought": "The DOS 1.25 interpreter remains stuck at the command line without opening the file, so I’ll record that older-version failure.",
+   "did": "failed",
+   "with": {
+    "why": "Microsoft BASICA from DOS 1.25 stayed on the typed command with no title screen, error, or DOS prompt.",
+    "picture": 0
+   },
+   "got": "Noted. 1 more, a different kind of computer than the ones before."
+  },
+  {
+   "at": 110,
+   "thought": "For the final independent comparison, I’ll look for another permitted BASIC implementation, preferably an older IBM-compatible BASICA rather than another GW-BASIC build.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/"
+   },
+   "got": "Anonymous.FTP/\nFinnish/\nInfo/\nMirrors/\nSimtel/\naudio/\nbusiness/\ncommunications/\ngames/\ngraphics/\ninterfaces/\nlanguages/\nmagazines/\nmisc/\npacking/\npc-sig/\nprinters/\nprogramming/\nscience/\nsound/\nstarter/\ntext/\nutilities/\nwindows/\n0Dir.lst\n0Dir.zip\n0Newest.1st\n0Newest.100\n0Newest1.1st\n0Newest2.1st\n0Sorted\n0Upload.inf\n00Index.all\n00Index.zip\n0000-This-area-is-no-longer-updated\n0001-It_is_remains_as_a_historical_collection"
+  },
+  {
+   "at": 113,
+   "thought": "The languages and programming directories are the plausible places for a different BASIC, so I’ll inspect their indexes for an interpreter with explicit redistribution terms.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/languages/"
+   },
+   "got": "asmutil/\nbasic/\nc/\nforth/\nlisp/\nmisclang/\noberon/\npascal/\nqbasic/\nqpascal/\nsmalltalk/\nturbo_c/\nturbopas/\n00Index"
+  },
+  {
+   "at": 113,
+   "thought": "The languages and programming directories are the plausible places for a different BASIC, so I’ll inspect their indexes for an interpreter with explicit redistribution terms.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/programming/"
+   },
+   "got": "borland/\ncase/\ncompression/\ndisasm/\ndjgpp/\ngcc/\ninstall/\nmicrosft/\nmouse/\npgmutil/\n00Index"
+  },
+  {
+   "at": 115,
+   "thought": "There is a dedicated BASIC directory, so I’ll read its index and file list to choose a genuinely different interpreter.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/languages/basic/"
+   },
+   "got": "00Index\nadvbas40.zip\nasylib11.zip\nubas821.zip\nubmpqs32.zip"
+  },
+  {
+   "at": 115,
+   "thought": "There is a dedicated BASIC directory, so I’ll read its index and file list to choose a genuinely different interpreter.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/languages/basic/00Index"
+   },
+   "got": "\n00Index\t\tThis file (msdos/languages/basic/00Index)\nadvbas40.zip\tAdvanced Basic utils for QB4 & IBM compilers\nasylib11.zip    AsyLIB, communications functions for QB 4.x\nubas821.zip\tHigh precision math-oriented BASIC interpreter\nubmpqs32.zip\tUBASIC prime factorization pgm for 386/486\nvsprtv10.zip\n"
+  },
+  {
+   "at": 117,
+   "thought": "UBASIC is a different interpreter, though math-oriented and unlikely to support IBM graphics tokens; I’ll fetch it and inspect its own documentation before using the last comparison.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/languages/basic/ubas821.zip",
+    "as": "ubasic"
+   },
+   "got": "On the bench as UBASIC: 60 files. 8QUEEN.UB 1162, ALGBREQN.UB 4907, ALGEQ.UB 2784, APRT-CL.UB 11522, BERNOULL.UB 1347, CAUCHY.UB 1600, CONFRA.UB 430, DET.UB 977, DETI.UB 1578, DETP.ASM 5816, DETP.UBB 589, DETR.UB 1431, ECM1.ASM 2741, ECM1.UBB 1204, ECM2.ASM 1601, ECM2.UBB 427, ECMJAC.UB 10138, ECMX.UB 19216, EULER.UB 687, GENSHI.UB 625, GENSHIP.UB 648, HANOI.UB 1232, IMAGQF.UB 839, IMQF.UB 1013, KNIGHT.UB 1092, LLL.UB 5738, LUCAS.UB 373, MAILLET.UB 1459, MAILLET3.UB 2768, MAILLET4.UB 2257, MAKEUBB.BAT 50, MPQS#10.ASM 17603, MPQS#10.UBB 2126, MPQSX.UB 20470, PI.UB 576, POLFACT.UB 15805, POLFACT1.UB 2840, POLFACT2.UB 5423, PRTEST1.UB 12099, RATDEP.UB 6199, README.IBM 4432, REALQF.UB 2818, RHO.UB 2530, RK.UB 540, SIMPSON.UB 838, SQRT_MOD.UB 1102, UB.MAC 3458, UBCONST7.DAT 32222, UBH.UB 1009, UBHELP.COM 4430, UBHELP.DOC 2592, UBHELP.TBL 3514, UBHELP.XXX 123620, UBIBM.EXE 99664, UBIBM32.EXE 1"
+  },
+  {
+   "at": 118,
+   "thought": "I’ll read UBASIC’s IBM notes to confirm its command syntax and redistribution terms before testing it.",
+   "did": "read",
+   "with": {
+    "file": "UBASIC/README.IBM"
+   },
+   "got": "    ---------------------------------------------------------\n         UPDATE REPORT for UBASIC 8.21  January 24,1991\n    ---------------------------------------------------------\n    New features\n    ------------\n    Extended memories of 386DX/SX machines are supported as\n    optional arrays.\n    Also disk files of 86/286 machines are supported as optional\n    arrays.  See \"EMA-array\" in UBHELP.XXX\n    (This function was mentioned in the documents.  But it\n    cannot be used until now.)\n\n    On-line help is supported.  See UBHELP.DOC for the usage.\n\n    ---------------------------------------------------------\n         UPDATE REPORT for UBASIC 8.12  August 1,1990\n    ---------------------------------------------------------\n    New features\n    ------------\n    Rational arithmetic: ex. 1//2+1//3 is 5//6\n    Manipulation of strings:\n       Usual functions like LEFT,MID,RIGHT are availabl"
+  },
+  {
+   "at": 123,
+   "thought": "UBASIC uses its own internal token format and is therefore a useful incompatible-family check; I’ll build it and try loading DONKEY.BAS without altering the file.",
+   "did": "build",
+   "with": {
+    "name": "UBASIC 8.21",
+    "idea": "Test the independent math-oriented UBASIC interpreter to distinguish GW-BASIC compatibility from generic BASIC loading.",
+    "programs": [
+     "UBASIC"
+    ]
+   },
+   "got": "Computer 4 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 130,
+   "thought": "I’ll start UBIBM from A: and then issue its own LOAD command for the original file.",
+   "did": "type",
+   "with": {
+    "text": "a:\nc:\\ubasic\\ubibm\n",
+    "wait": 4
+   },
+   "got": "The screen (letters, 80x25):\nWords for long variables 542 (Words for internal calculation 542)\nUsable text area  = 40031 bytes\nOK\n\n   load \" dir \"* auto   list     run    save \" xref   append   edit   cont"
+  },
+  {
+   "at": 136,
+   "thought": "UBASIC is running normally, so I’ll ask it to load A:DONKEY.BAS and watch for its actual format error.",
+   "did": "type",
+   "with": {
+    "text": "load \"donkey.bas\"\n",
+    "wait": 4
+   },
+   "got": "The screen (letters, 80x25):\nWords for long variables 542 (Words for internal calculation 542)\nUsable text area  = 40031 bytes\nOK\nload \"donkey.bas\"\nSyntax error\n\n   load \" dir \"* auto   list     run    save \" xref   append   edit   cont"
+  },
+  {
+   "at": 138,
+   "thought": "UBASIC rejects the protected GW-BASIC token stream with “Syntax error,” confirming that a generic BASIC interpreter is not sufficient.",
+   "did": "failed",
+   "with": {
+    "why": "UBASIC 8.21 started normally but answered Syntax error when asked to load DONKEY.BAS.",
+    "picture": 0
+   },
+   "got": "Noted. That is enough proof. Settle the permission if you have not, then say good_night."
+  },
+  {
+   "at": 140,
+   "thought": "The successful interpreter is MIT-licensed, so I’ll record the exact permission sentence from its license before closing the night’s work.",
+   "did": "permission",
+   "with": {
+    "file": "GWLICENS/LICENSE",
+    "words": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:"
+   },
+   "got": "Checked, the words stand there. This computer may stay on the shelf."
+  },
+  {
+   "at": 143,
+   "thought": "The proof, replay, comparisons, and permission are settled; I’ll leave a concise note about the protected format and the interpreter that opened it.",
+   "did": "good_night",
+   "with": {
+    "learned": "DONKEY.BAS is a protected tokenized IBM BASICA/GW-BASIC program despite its 1982 Version 1.10 banner; the standard GWBASIC.EXE loads it directly from A: and space reaches the playable screen. GWBASICA also works, DOS 1.25 BASICA hangs at launch, and UBASIC 8.21 reports Syntax error."
+   },
+   "got": "Good night."
+  }
+ ],
+ "attempts": [
+  {
+   "n": 1,
+   "phase": "search",
+   "name": "GW-BASIC 2026",
+   "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+   "programs": [
+    {
+     "as": "GWBASIC",
+     "url": "https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "dir /s\na:\ndir\n",
+     "wait": 3
+    },
+    {
+     "type": "c:\\gwbasic\\devel\\gwbasic\\gwbasic donkey.bas\n",
+     "wait": 5
+    },
+    {
+     "press": "space",
+     "wait": 3
+    }
+   ],
+   "result": "opened",
+   "why": "The protected BASIC program has reached its playable Donkey screen with the original graphics, scores, and control instructions.",
+   "screen": "",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 28
+  },
+  {
+   "n": 2,
+   "phase": "controls",
+   "name": "GW-BASICA 2026",
+   "idea": "Test the adjacent enhanced GW-BASIC interpreter against the same protected IBM Donkey program.",
+   "programs": [
+    {
+     "as": "GWBASIC",
+     "url": "https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "a:\nc:\\gwbasic\\devel\\gwbasic\\gwbasicA donkey.bas\n",
+     "wait": 5
+    },
+    {
+     "press": "space",
+     "wait": 3
+    }
+   ],
+   "result": "opened",
+   "why": "The enhanced GWBASICA variant also reaches the same playable Donkey screen with intact graphics and text.",
+   "screen": "",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 20
+  },
+  {
+   "n": 3,
+   "phase": "controls",
+   "name": "MS BASICA 1.25",
+   "idea": "Test Microsoft's older DOS 1.25 BASICA interpreter with the protected 1982 Donkey program.",
+   "programs": [
+    {
+     "as": "BASICA12",
+     "url": "https://raw.githubusercontent.com/microsoft/MS-DOS/main/v1.25/bin/BASICA.COM"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "a:\nc:\\basica12\\basica donkey.bas\n",
+     "wait": 5
+    },
+    {
+     "wait": 5
+    }
+   ],
+   "result": "failed",
+   "why": "Microsoft BASICA from DOS 1.25 stayed on the typed command with no title screen, error, or DOS prompt.",
+   "screen": "C:\\>a:\nA:\\>c:\\basica12\\basica donkey.bas",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 19
+  },
+  {
+   "n": 4,
+   "phase": "controls",
+   "name": "UBASIC 8.21",
+   "idea": "Test the independent math-oriented UBASIC interpreter to distinguish GW-BASIC compatibility from generic BASIC loading.",
+   "programs": [
+    {
+     "as": "UBASIC",
+     "url": "https://www.nic.funet.fi/pub/msdos/languages/basic/ubas821.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "a:\nc:\\ubasic\\ubibm\n",
+     "wait": 4
+    },
+    {
+     "type": "load \"donkey.bas\"\n",
+     "wait": 4
+    }
+   ],
+   "result": "failed",
+   "why": "UBASIC 8.21 started normally but answered Syntax error when asked to load DONKEY.BAS.",
+   "screen": "Words for long variables 542 (Words for internal calculation 542)\nUsable text area  = 40031 bytes\nOK\nload \"donkey.bas\"\nSyntax error\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n   load \" dir \"* auto   list     run    save \" xref   append   edit   cont",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 17
+  }
+ ],
+ "cost": 0.16375140000000007,
+ "kept": {
+  "name": "GW-BASIC 2026",
+  "proof": "The protected BASIC program has reached its playable Donkey screen with the original graphics, scores, and control instructions.",
+  "heard": false,
+  "witness": {
+   "agree": true,
+   "sees": "Donkey\n1\n\nDriver\n0\n\nPress Space\nBar to switch\nlanes\n\nPress ESC\nto exit",
+   "facts": [
+    {
+     "fact": "Donkey 1",
+     "verdict": "same"
+    },
+    {
+     "fact": "Driver 0",
+     "verdict": "same"
+    },
+    {
+     "fact": "Press Space Bar to switch lanes",
+     "verdict": "same"
+    },
+    {
+     "fact": "Press ESC to exit",
+     "verdict": "same"
+    },
+    {
+     "fact": "A donkey stands in the right lane above the car",
+     "verdict": "not shown"
+    }
+   ],
+   "summary": "All four text lines are preserved across different line breaks, but the donkey’s position is not shown.",
+   "own": [
+    "donkey",
+    "driver",
+    "press",
+    "switch",
+    "lanes",
+    "exit"
+   ]
+  },
+  "n": 1,
+  "idea": "Run the protected tokenized IBM Donkey BASIC program with the compatible GW-BASIC interpreter.",
+  "programs": [
+   {
+    "as": "GWBASIC",
+    "url": "https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP"
+   }
+  ],
+  "setup": {
+   "ems": false,
+   "mouse": false,
+   "mb": 20
+  },
+  "recipe": [
+   {
+    "type": "a:\n",
+    "wait": 1
+   },
+   {
+    "type": "c:\\gwbasic\\devel\\gwbasic\\gwbasic donkey.bas\n",
+    "wait": 5
+   },
+   {
+    "press": "space",
+    "wait": 3
+   }
+  ],
+  "replay": {
+   "after": 12.5,
+   "same": 100
+  },
+  "permission": {
+   "file": "GWLICENS/LICENSE",
+   "words": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:"
+  }
+ },
+ "done": {
+  "opened": true,
+  "learned": "DONKEY.BAS is a protected tokenized IBM BASICA/GW-BASIC program despite its 1982 Version 1.10 banner; the standard GWBASIC.EXE loads it directly from A: and space reaches the playable screen. GWBASICA also works, DOS 1.25 BASICA hangs at launch, and UBASIC 8.21 reports Syntax error."
+ },
+ "seconds": 143
+}

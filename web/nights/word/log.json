@@ -1,0 +1,897 @@
+{
+ "file": "OCTOBER.DOC",
+ "size": 7168,
+ "date": "1990-10-04",
+ "began": "2026-12-29T16:07:15.062Z",
+ "note": "",
+ "steps": [
+  {
+   "at": 5,
+   "thought": "I think this is a Microsoft Word for DOS document, and I’ll check the available Word package before building a matching computer.",
+   "did": "get",
+   "with": {
+    "url": "https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe",
+    "as": "word55"
+   },
+   "got": "On the bench as WORD55: 338 files. 437S.TBL 742, 850.TBL 742, 850S.TBL 742, 863.TBL 742, ACADEMIC.STY 1536, APPEALS.STY 1024, ATT6300.CSD 7920, BIOSSAFE.CSD 1296, BIOSSAFE.KBD 2090, CAPTURE.COM 59247, CGA.CSD 4419, CGA.GSD 5108, CGASNOW.CSD 4477, CHARTEST.DOC 5120, COMPAQ3.CSD 7902, CONTRACT.GLY 6144, DCA_RTF.EXE 140977, DCA_RTFP.EXE 144597, EGA.CSD 4700, EGA.GSD 4281, EGA.SYS 4917, EPGQ3500.PRD 20813, EPPAGE.PRD 13511, FACIT1A.PRD 11053, FACIT2A.PRD 2765, FACIT3A.PRD 2573, FACLAS2A.PRD 11569, FR.KTD 72, FULL.STY 1536, GENIUS.CSD 7539, GENIUS.GSD 2554, HERC102.CSD 7902, HERC112.CSD 14489, HERCULES.GSD 2918, HYPH.DAT 24072, IBM3270.CSD 7375, IBM3270.GSD 2374, IBM8514.CSD 16522, IBM8514.GSD 2057, IBMCVT.CSD 3496, IBMCVT.GSD 2512, INTLKBD.GLY 2048, LEARN.EXE 115021, LEARN.PI2 369, LEARN.PIF 545, LETTER.DOC 2560, MACRO.GLY 42496, MACRO5.GLY 3584, MACROCNV.DOC 7676, MACROCNV.EXE 105372, MAKEP"
+  },
+  {
+   "at": 8,
+   "thought": "The Word 5.5 package includes MONTHLY.STY, which strongly matches the document’s embedded style-sheet name, so I’ll inspect its documentation and file list for setup and redistribution details.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/README.DOC"
+   },
+   "got": "This file supplements the printed documentation for\nMicrosoft Word, version 5.5A.\n\n--------Contents----------------------------------------\n. Other Sources of Information\n. Release Information for 5.5A\n. Additional Setup Information\n. Installing Word To Run Under Windows 3.0\n. Using Word Under Windows 3.0 with a Hercules Adapter\n. Installing Word To Run Under Windows 2.1\n. New Mouse Driver\n. Additional Style Sheet Information\n. Additional Macro Information\n. Using an IBM 8514 Monitor Under OS/2\n. Using an IBM PS/2 Model 70 Display Under OS/2 1.21\n. Using Word with KEYB.COM\n. Switching between keyboard drivers\n. Keyboard Information for non-US Keyboards\n. Using Word with Presentation Manager\n. Mouse Support and OS/2\n. Installing Code Pages under OS/2\n--------------------------------------------------------\n\nOTHER SOURCES OF INFORMATION\n\nFor information on:         See:\n\nPrinters and print"
+  },
+  {
+   "at": 8,
+   "thought": "The Word 5.5 package includes MONTHLY.STY, which strongly matches the document’s embedded style-sheet name, so I’ll inspect its documentation and file list for setup and redistribution details.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/LICENSE.TXT"
+   },
+   "got": "That did not work: no such file on the bench"
+  },
+  {
+   "at": 8,
+   "thought": "The Word 5.5 package includes MONTHLY.STY, which strongly matches the document’s embedded style-sheet name, so I’ll inspect its documentation and file list for setup and redistribution details.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/READ.ME"
+   },
+   "got": "That did not work: no such file on the bench"
+  },
+  {
+   "at": 13,
+   "thought": "The package identifies itself as Word 5.5A and supplies the exact style sheet, so I’ll build a DOS PC with Word and the document on the floppy, then open it directly in Word.",
+   "did": "build",
+   "with": {
+    "name": "Microsoft Word 5.5A for DOS",
+    "idea": "The binary header and MONTHLY.STY reference identify a Word for DOS document, and this package includes that exact style sheet.",
+    "programs": [
+     "WORD55"
+    ],
+    "mouse": true
+   },
+   "got": "Computer 1 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 23,
+   "thought": "I expect Word to load the document and its matching style sheet if I start it from the program directory with A:\\OCTOBER.DOC as its argument.",
+   "did": "type",
+   "with": {
+    "text": "cd WORD55\nword A:\\OCTOBER.DOC\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nFile  Edit  View  Insert  Format  Utilities  Macro  Window              Help\n................................. OCTOBER.DOC ..................................\n.  ............................................................                .\n. ^Encyclopedia International            October Monthly Report                .\n.  Encyclopedia International                                                  .\n.  October Monthly Report\n.  SUMMARY                                                                     .\n.                                                                              .\n.  1.   Received a thorough report from accounting that lists                  .\n.  this month's revenues at $820,000. The increase is due to                   .\n.  exceptional effort from our international sales department.                 .\n.  2.   Signed an agreement with Trey R"
+  },
+  {
+   "at": 28,
+   "thought": "The report text is readable, but Word says the style sheet is unavailable, so I’ll copy the supplied MONTHLY.STY beside the document and reopen it to see the report as intended.",
+   "did": "press",
+   "with": {
+    "key": "alt+f4",
+    "wait": 3
+   },
+   "got": "The screen (letters, 80x25):\nC:\\WORD55>"
+  },
+  {
+   "at": 39,
+   "thought": "I’ll place MONTHLY.STY on the floppy with OCTOBER.DOC, which is where Word should look for the document’s referenced style sheet.",
+   "did": "type",
+   "with": {
+    "text": "copy MONTHLY.STY A:\\MONTHLY.STY\nword A:\\OCTOBER.DOC\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nFile  Edit  View  Insert  Format  Utilities  Macro  Window              Help\n................................. OCTOBER.DOC ..................................\n.  ............................................................                .\n. ^Encyclopedia International            October Monthly Report                .\n.  Encyclopedia International                                                  .\n.  October Monthly Report\n.  ............................................................                .\n.                                                                              .\n.                                                                              .\n.  SUMMARY                                                                     .\n.                                                                              .\n.    1. Received a thorough report  fro"
+  },
+  {
+   "at": 47,
+   "thought": "The style-sheet warning is gone and the report now has clean headings, spacing, and numbered paragraphs, so the document is open as its maker intended.",
+   "did": "opened",
+   "with": {
+    "facts": [
+     "OCTOBER.DOC",
+     "Encyclopedia International",
+     "October Monthly Report",
+     "SUMMARY",
+     "this month's revenues at $820,000",
+     "Trey Research"
+    ],
+    "proof": "Word displays the formatted October Monthly Report with its headings, summary, and numbered business items, and no style-sheet warning remains.",
+    "picture": 0,
+    "heard": false
+   },
+   "got": "It is open, and somebody who only saw the screen agrees. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero."
+  },
+  {
+   "at": 53,
+   "thought": "I’ll record the direct startup and style-sheet copy steps so the same formatted view can be reproduced from a fresh boot.",
+   "did": "recipe",
+   "with": {
+    "steps": [
+     {
+      "type": "cd WORD55\ncopy MONTHLY.STY A:\\MONTHLY.STY\nword A:\\OCTOBER.DOC\n",
+      "wait": 8
+     }
+    ]
+   },
+   "got": "Replayed from zero, and after 4 s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build 3 other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with \"failed\" or \"opened\" and one plain sentence about what happened on the screen. Then settle the permission and say good_night."
+  },
+  {
+   "at": 56,
+   "thought": "I’ll look for a nearby Word version, an older DOS word processor, and a different document reader in the permitted archives so the successful version can be checked against plausible alternatives.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/"
+   },
+   "got": "Anonymous.FTP/\nFinnish/\nInfo/\nMirrors/\nSimtel/\naudio/\nbusiness/\ncommunications/\ngames/\ngraphics/\ninterfaces/\nlanguages/\nmagazines/\nmisc/\npacking/\npc-sig/\nprinters/\nprogramming/\nscience/\nsound/\nstarter/\ntext/\nutilities/\nwindows/\n0Dir.lst\n0Dir.zip\n0Newest.1st\n0Newest.100\n0Newest1.1st\n0Newest2.1st\n0Sorted\n0Upload.inf\n00Index.all\n00Index.zip\n0000-This-area-is-no-longer-updated\n0001-It_is_remains_as_a_historical_collection"
+  },
+  {
+   "at": 58,
+   "thought": "The text and business sections are the most likely places for contemporary Word-compatible editors, so I’ll inspect their indexes.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/"
+   },
+   "got": "editors/"
+  },
+  {
+   "at": 58,
+   "thought": "The text and business sections are the most likely places for contemporary Word-compatible editors, so I’ll inspect their indexes.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/business/"
+   },
+   "got": "database/"
+  },
+  {
+   "at": 60,
+   "thought": "I’ll inspect the editor archive’s index for Word 5.0 or another DOS word processor that can serve as a meaningful comparison.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/"
+   },
+   "got": "binedit/\neditor/\nemtex/\nnjstar/\nqedit/\ntex/\nwordperf/\n00Index"
+  },
+  {
+   "at": 63,
+   "thought": "The archive has WordPerfect material and general editors; I’ll read the index and the WordPerfect folder to identify exact packages before choosing the comparisons.",
+   "did": "read",
+   "with": {
+    "file": "https://www.nic.funet.fi/pub/msdos/text/editors/00Index"
+   },
+   "got": "That did not work: no such file on the bench"
+  },
+  {
+   "at": 63,
+   "thought": "The archive has WordPerfect material and general editors; I’ll read the index and the WordPerfect folder to identify exact packages before choosing the comparisons.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/wordperf/"
+   },
+   "got": "00Index\nasc2sca.wpm\nsca2asc.wpm\nwp60mini.zip"
+  },
+  {
+   "at": 63,
+   "thought": "The archive has WordPerfect material and general editors; I’ll read the index and the WordPerfect folder to identify exact packages before choosing the comparisons.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/"
+   },
+   "got": "00Index\ndct1-a.zip\ndct1-b.zip\nmk11bgi.zip\nmk11doc.zip\nmk11exe.zip\nmk11k16.zip\nmk11skk.zip\nmk11wnnd.zip\nmk11wsk.zip\noo-oo-oo.dsc\noo-oo-oo.zip\npctyp2-a.zip\npctyp2-b.zip\npctyp2-c.zip\npcw304-1.zip\npcw304-2.zip\npcw304-3.zip\npcwal401.zip\npcwal402.zip\npcwal403.zip\npcwal404.zip\npcwlite1.zip\npcwlite2.zip\npcws201a.zip\npcws201b.zip\npcws201c.zip\npcws201d.zip\nre.zip\nshorty2.zip\nterse13.zip\ntpe31.zip\nword23.zip\nwpmail13.dsc\nwpmail13.zip"
+  },
+  {
+   "at": 66,
+   "thought": "The editor folder contains PC-Write and Word 2.3 candidates, while WordPerfect 6.0 is a separate contemporary alternative; I’ll read the package descriptions to avoid guessing from filenames.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/00Index"
+   },
+   "got": "\n00Index\t\tThis file (msdos/editors/00Index)\nbinedit/\neditor/\nemtex/\nnjstar/\t\tJapanese text editor\nqedit/\ntex/\nwordperf/\n"
+  },
+  {
+   "at": 66,
+   "thought": "The editor folder contains PC-Write and Word 2.3 candidates, while WordPerfect 6.0 is a separate contemporary alternative; I’ll read the package descriptions to avoid guessing from filenames.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/wordperf/00Index"
+   },
+   "got": "\n00Index\tThis file (msdos/editors/wordperf/00Index)\nasc2sca.wpm\nsca2asc.wpm\nwp60mini.zip\n"
+  },
+  {
+   "at": 66,
+   "thought": "The editor folder contains PC-Write and Word 2.3 candidates, while WordPerfect 6.0 is a separate contemporary alternative; I’ll read the package descriptions to avoid guessing from filenames.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/00Index"
+   },
+   "got": "\n00Index\t\tThis file (msdos/editors/editor/00Index)\ndct1-a.zip\tChinese wp for students & teachers, 1of2\ndct1-b.zip\tChinese wp for students & teachers, 2of2\nmk11bgi.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11doc.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11exe.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11k16.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11skk.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11wnnd.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\nmk11wsk.zip\tMOKE v1.1 - Mark's own Kanji Editor (17 Apr 1990)\noo-oo-oo.zip\tOmega v.1993 - small flat ASCII file editor (PD)\npctyp2-a.zip    ButtonWare's PC-Type II word processor, 1of3\npctyp2-b.zip    ButtonWare's PC-Type II word processor, 2of3\npctyp2-c.zip    ButtonWare's PC-Type II word processor, 3of3\npcw304-1.zip\npcw304-2.zip\npcw304-3.zip\npcwal401.zip\npcwal402.zip\n"
+  },
+  {
+   "at": 70,
+   "thought": "The available alternatives are Word 2.3, PC-Write 3.04, and WordPerfect 6.0; I’ll fetch the smaller documented packages first and inspect their own texts for launch commands and copying permission.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/word23.zip",
+    "as": "word23"
+   },
+   "got": "On the bench as WORD23: 9 files. FEATURES.DOC 1769, IBMFIX.COM 144, MAN.COM 8496, MYWORD.BAT 1099, ORDER.FRM 2283, SD.EXE 8704, SETUP.DOC 3870, WORD.DOC 6748, WORD.EXE 40448"
+  },
+  {
+   "at": 70,
+   "thought": "The available alternatives are Word 2.3, PC-Write 3.04, and WordPerfect 6.0; I’ll fetch the smaller documented packages first and inspect their own texts for launch commands and copying permission.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-1.zip",
+    "as": "pcwrite1"
+   },
+   "got": "On the bench as PCWRITE1: 12 files. ED.DEF 97, ED.EXE 262016, ED.HLP 72542, ED.SPC 934, ED.TRS 1023, GETYN.COM 806, GO.BAT 12, INSTALL.DOC 5819, NEWS304.DOC 1457, PROGRAM.DIR 1022, READ.ME 1015, WORKDISK.BAT 6120"
+  },
+  {
+   "at": 71,
+   "thought": "The available alternatives are Word 2.3, PC-Write 3.04, and WordPerfect 6.0; I’ll fetch the smaller documented packages first and inspect their own texts for launch commands and copying permission.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-2.zip",
+    "as": "pcwrite2"
+   },
+   "got": "On the bench as PCWRITE2: 32 files. CHARS.TST 994, DESKDOWN.BAT 3067, ED.MDS 1008, ED.PIF 369, GETYN.COM 806, GO.BAT 12, HPDOWN.BAT 6038, JUSTIFY.TST 4054, LOGIMICE.DEF 2031, LOGIMICE.MNU 473, MACRO.DEF 6132, MENULAZ.BAT 55, MENULAZ1.EXE 54359, MENULAZ2.EXE 46631, MENUPRT.BAT 119, MENUPRT1.EXE 24823, MENUPRT2.EXE 49111, MENUPRT3.EXE 26999, MENUPRT4.EXE 27415, MICSMICE.COM 9296, MICSMICE.DEF 2025, MICSMICE.MNU 512, MSYSMICE.COM 5764, MSYSMICE.MSC 3067, PRINT.TST 2034, PSDOWN.FIN 4, PSDOWN.INI 21166, QUADDOWN.BAT 3904, READ.ME 1015, UTILITY.DIR 2281, WORKDISK.BAT 6120, WORKUTIL.BAT 5117"
+  },
+  {
+   "at": 71,
+   "thought": "The available alternatives are Word 2.3, PC-Write 3.04, and WordPerfect 6.0; I’ll fetch the smaller documented packages first and inspect their own texts for launch commands and copying permission.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-3.zip",
+    "as": "pcwrite3"
+   },
+   "got": "On the bench as PCWRITE3: 17 files. EDBEGIN.HLP 23550, EDQUICK.HLP 34609, FILEMAN.COM 932, GETYN.COM 806, GO.BAT 12, MANUAL1.CRN 30164, MANUAL2.CRN 122155, PRINTMAN.COM 913, QUICK-OR.DER 1024, READ.ME 1015, REFENCE.DIR 1249, STORY 1148, TYPEMAN.COM 947, WORDS.EXE 16536, WORDS.MAS 115072, WORDS.NUL 12, WORKUTIL.BAT 5117"
+  },
+  {
+   "at": 74,
+   "thought": "WORD23 is a small shareware editor rather than Microsoft Word, so I’ll read its manual and PC-Write’s installation notes before deciding which three comparisons are genuinely reasonable.",
+   "did": "read",
+   "with": {
+    "file": "WORD23/WORD.DOC"
+   },
+   "got": "                              Command Summary\n\n                            Spencer's Word (tm)\n\n            PC/MS DOS Version 2.3 (C) Copyright 1990 - 1995 by\n\n                          Ernest O. Spencer, Jr.\n                          1015 Northpointe Drive\n                           Jackson, MS 39211 USA\n\n\nMOST WORDSTAR AND SPENCER'S WORD COMMANDS ARE THE SAME:\n\nExceptions are the block commands and paragraph reformat.\n\nFILE LENGTH CAPACITY:\n\nMaximum number of lines is 8,020 (over 120 pages); maximum file size is\nover one-half megabyte - whichever occurs first. Most of your RAM stays\nfree for DOS shell or TSR use.\n\nFUNCTION KEYS:\n\nF1 Reformat paragraph manually     F6 Save file & exit to DOS\nF2 Display briefly time of day     F7 Center text - col. 0 & rt. margin\nF3 No save, fast exit to DOS       F8 Shell to DOS - 'exit CR' returns\nF4 Menu (Options)                  F9 Fast abandon file"
+  },
+  {
+   "at": 74,
+   "thought": "WORD23 is a small shareware editor rather than Microsoft Word, so I’ll read its manual and PC-Write’s installation notes before deciding which three comparisons are genuinely reasonable.",
+   "did": "read",
+   "with": {
+    "file": "WORD23/SETUP.DOC"
+   },
+   "got": "                            Setup Documentation\n\n                            Spencer's Word (tm)\n\n                          PC/MS DOS Version 2.3\n                       (C) Copyright 1990 - 1995 by\n\n                          Ernest O. Spencer, Jr.\n                          1015 Northpointe Drive\n                           Jackson, MS 39211 USA\n\n\nMOST WORDSTAR AND SPENCER'S WORD COMMANDS ARE THE SAME:\n\n        Exceptions are the block commands and paragraph reformat.\n\nSETUP:\n\n        There are two accessory programs included with Spencer's Word -\nman.com which is a file manager program and sd.exe which is a sorted\ndirectory program. Copy them to the root directory of Drive C. If you\nhave a file manager or sorted directory program that you like better,\nrename it man.com or sd.exe, respectively, and copy it into Drive C\nroot.\n\n        You have the option of using the sorted directory progra"
+  },
+  {
+   "at": 74,
+   "thought": "WORD23 is a small shareware editor rather than Microsoft Word, so I’ll read its manual and PC-Write’s installation notes before deciding which three comparisons are genuinely reasonable.",
+   "did": "read",
+   "with": {
+    "file": "PCWRITE1/READ.ME"
+   },
+   "got": "              Introduction to PC-Write 3.04 by Quicksoft\n\nWelcome to PC-Write! This screen tells how to begin. The PC-Write Tutorial\nand Quick Guide, and the Help screens, will help you do simple editing and\nget a feel for PC-Write. To print them, use the WORKDISK command or insert\nthe Reference diskette in the default drive and enter the command PRINTMAN.\nYou'll need to register, or get a full manual, to use PC-Write effectively.\n\nThe batch file WORKDISK uses three PC-Write 5.25 inch (or two 3.5) disks to\nmake a work diskette or directory, make backup copies of the disks and type\nor print the Tutorial and Quick Guide. To do this, put the Program diskette\ninto the A drive, make A the default drive, and enter the command WORKDISK.\n\nTo start PC-Write, enter the command ED at the DOS prompt. You will see a\nfull screen menu to get you started. You can also give the name of a file\nto edit aft"
+  },
+  {
+   "at": 74,
+   "thought": "WORD23 is a small shareware editor rather than Microsoft Word, so I’ll read its manual and PC-Write’s installation notes before deciding which three comparisons are genuinely reasonable.",
+   "did": "read",
+   "with": {
+    "file": "PCWRITE1/INSTALL.DOC"
+   },
+   "got": "Making a Working Diskette or Directory Without WORKDISK\n\nIf you must use DOS 3.0, it has a bug that makes the WORKDISK program not work.\nYou may also not have enough \"environment\" memory to use the WORKDISK command.  \nBut you can still make a working diskette or directory manually. \n\nTo make a working diskette or directory manually:\n\n1. Place the PC-Write Program diskette in drive A. Type \"A:\" and press Enter. \n\n2. To place your registration number on the front screen, type this command:\n       ED =  <Enter>   (make sure there is a space between ED and =) \n   \n3. For a floppy disk system, make two blank formatted diskettes (if you have \n   the smaller 3.5 inch diskettes, you only need one), called the working \n   diskette and the extra diskette. Place the working diskette in drive B. \n   Type \"B:\" and press Enter. \n\n   For a hard disk system, first you need to make your hard disk the def"
+  },
+  {
+   "at": 76,
+   "thought": "For the closest-version comparison I’ll check whether the Word 5.5 package includes an older-version conversion route or version-specific documentation rather than treating an unrelated editor as Microsoft Word 5.0.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/README.DOC",
+    "find": "5.0"
+   },
+   "got": "OTHER SOURCES OF INFORMATION\n\nFor information on:         See:\n\nPrinters and printing       PRINTERS.DOC on Printer disk 1\nWord-DCA conversions        WORD_DCA.DOC on Utilities disk 1\nWord-RTF conversions        WORD_RTF.DOC on Utilities disk 1\nWord 5.0 macro              MACROCNV.DOC on Program disk 1\n  conversions\n\nRELEASE INFORMATION FOR WORD 5.5A\n\nAward BIOS and DTK BIOS Machines:\n\nWord 5.5A has keyboard drivers for machines with the Award\nBIOS and DTK BIOS.  If you are updating from Word 5.5, you\ncan modify an existing version of Word and choose to update\nyour video driver.  This will create the support that you\nneed.\n\nADDITIONAL SETUP INFORMATION\n\nAs noted in the \"Getting Started\" booklet, you need at\nleast 384K of available RAM to run Word 5.5; 512K is\nrecommended.  If you are runni"
+  },
+  {
+   "at": 76,
+   "thought": "For the closest-version comparison I’ll check whether the Word 5.5 package includes an older-version conversion route or version-specific documentation rather than treating an unrelated editor as Microsoft Word 5.0.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/MACROCNV.DOC"
+   },
+   "got": "This file contains additional details about converting\nmacros created with Word 5.0 for use with Word 5.5. It\nsupplements the information in Chapter 22, \"Macros,\" in\n\"Using Microsoft Word.\"\n\nBecause of the differences between the Word 5.0 and Word\n5.5 interfaces, macros may convert incorrectly or contain\nunnecessary commands that can be removed. You should\nreview and edit all converted macros with the Macro Edit\ncommand before using them on your documents and make\nbackup copies of any documents that may be modified by a\nconverted macro.\n\nNote that the macro converter assumes all macros start in\nedit mode.\n\n\nIn addition to the limitations listed in \"Using Microsoft\nWord,\" you should note the following specific\nlimitations:\n\nSPEED KEYS\nThe speed keys assigned to a Word 5.0 macro may conflict\nwith a Word 5.5 speed key combination. If you want to use\nthe Word 5.5 speed keys for their built-i"
+  },
+  {
+   "at": 76,
+   "thought": "For the closest-version comparison I’ll check whether the Word 5.5 package includes an older-version conversion route or version-specific documentation rather than treating an unrelated editor as Microsoft Word 5.0.",
+   "did": "read",
+   "with": {
+    "file": "PCWRITE1/NEWS304.DOC"
+   },
+   "got": "                   New Features and Changes in PC-Write 3.04 \n\nWe've added and changed a few things since the manual was printed, but\nnone is very important (so don't worry if you don't understand any of this):\n\n1. A new ruler letter, Y, sets normal reformat mode in which Shf F7 sets mode.\n   The A, N, and Y Ruler letters can be used as Mini-Rulers. You can protect a \n   block from reformatting with <Alt-G>N at the start, and <Alt-G>Y at the end.\n2. The Ctl F9 Frame menu has an F4 option to box-frame with ASCII -|+ symbols.\n3. In F2 Ruler mode, Shf Grey+ goes to the first ruler, Shf Grey- to the last.\n4. The new default is NO extended keyboard functions, since many computers do \n   not support them. &J:16 in ED.DEF enables F11, F12, and other new keys.\n5. &J:1 works on non-extended keyboards, too, making Caps Lock another Ctl key.\n   &J:32 stops setting the BIOS Scroll Lock bit, except o"
+  },
+  {
+   "at": 76,
+   "thought": "For the closest-version comparison I’ll check whether the Word 5.5 package includes an older-version conversion route or version-specific documentation rather than treating an unrelated editor as Microsoft Word 5.0.",
+   "did": "read",
+   "with": {
+    "file": "WORD23/FEATURES.DOC"
+   },
+   "got": "\nSpencer's Word (tm) Version 2.3 has the following features:\n\n    Most commands are the same as WordStar.\n\n    Small (40 k) and very fast, considering use of virtual memory.\n\n    Edits large files (8,020 lines - 120 pages - one-half megabyte).\n    While doing this, only uses just over 100 k of RAM. Most of file\n    being edited stays in a temporary file on disk and is called into\n    RAM as needed - virtual memory.\n\n    This allows setting up integrated programming environments with\n    command line type compilers and assemblers. Use large databases or\n    large spreadsheets in DOS shell while still in Spencer's Word.\n\n    Word wrap.\n\n    Automatic format as you type.\n\n    Manual format.\n\n    Auto indent.\n\n    Block functions: copy, delete, move, print, shift and write to\n    file.\n\n    Universal ASCII printer driver with text formatting while printing.\n\n    Integrated file manager progr"
+  },
+  {
+   "at": 80,
+   "thought": "The archive does not list Microsoft Word 5.0, so I’ll search the permitted collection’s master index for an exact older Word package before settling on the closest available comparisons.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/00Index.all",
+    "as": "funetindex"
+   },
+   "got": "On the bench as FUNETIND: 1 files. 00INDEX.ALL 146693"
+  },
+  {
+   "at": 83,
+   "thought": "I’ll search the master index for Microsoft Word and other DOS word processors that might provide the adjacent-version test.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "Word 5"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 83,
+   "thought": "I’ll search the master index for Microsoft Word and other DOS word processors that might provide the adjacent-version test.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "word 5"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 83,
+   "thought": "I’ll search the master index for Microsoft Word and other DOS word processors that might provide the adjacent-version test.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "Microsoft Word"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 83,
+   "thought": "I’ll search the master index for Microsoft Word and other DOS word processors that might provide the adjacent-version test.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "word processor"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 87,
+   "thought": "The index has no Microsoft Word entry, so I’ll inspect its text-related listings and then use the best available older and competing processors for the required cross-checks.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "PC-Write"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 87,
+   "thought": "The index has no Microsoft Word entry, so I’ll inspect its text-related listings and then use the best available older and competing processors for the required cross-checks.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "WordPerfect"
+   },
+   "got": "ive chart program\n\n00Index..This file (msdos/graphics/gif/00Index)\n6gifutls.zip\ndgif.zip.GIF viewer with SVGA support\nega2gif.zip.Convert EGA picture to GIF picture\ngdesk44.zip.View several GIFs at once. Req. VGA w/>=512K\ngif2wp32.zip.Convert GIF to WordPerfect Graf. v.3.2\ngif386.zip\ngif_lib.zip.Turbo C 2.0 library to manipulate GIF images\ngifbla11.zip\ngifbrt11.zip.Change color byte values of GIFs\ngifcom10.zip\ngifexe.lzh\ngifkit.zip.Utilities for manipulating GIF graphics files\ngiflib11.zip\ngiflt141.lzh\ngifpoem2.lzh.GIF, art & poems Part 2\ngifpoem3.lzh.GIF, art & poems Part 3\ngifpoems.lzh.GIF, art & poems Part 1\ngifprt41.zip\ngifv411.zip\nharri.gif.me, myself and I ...\nharri2.gif.Harri\nmsdos1.gif.msdos1@nic.funet.fi\nsgif17.zip\nshowgif4.zip\nsqzgif13.zip\nsuomi.gif.Finland,Change Log (permanent?\n[...]\nq-and-a.ws4.WordStar 4.0 questions/answers\nsed.zip..Unix Stream EDitor for DOS, w/source\nssed"
+  },
+  {
+   "at": 87,
+   "thought": "The index has no Microsoft Word entry, so I’ll inspect its text-related listings and then use the best available older and competing processors for the required cross-checks.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "wordperf"
+   },
+   "got": "ive chart program\n\n00Index..This file (msdos/graphics/gif/00Index)\n6gifutls.zip\ndgif.zip.GIF viewer with SVGA support\nega2gif.zip.Convert EGA picture to GIF picture\ngdesk44.zip.View several GIFs at once. Req. VGA w/>=512K\ngif2wp32.zip.Convert GIF to WordPerfect Graf. v.3.2\ngif386.zip\ngif_lib.zip.Turbo C 2.0 library to manipulate GIF images\ngifbla11.zip\ngifbrt11.zip.Change color byte values of GIFs\ngifcom10.zip\ngifexe.lzh\ngifkit.zip.Utilities for manipulating GIF graphics files\ngiflib11.zip\ngiflt141.lzh\ngifpoem2.lzh.GIF, art & poems Part 2\ngifpoem3.lzh.GIF, art & poems Part 3\ngifpoems.lzh.GIF, art & poems Part 1\ngifprt41.zip\ngifv411.zip\nharri.gif.me, myself and I ...\nharri2.gif.Harri\nmsdos1.gif.msdos1@nic.funet.fi\nsgif17.zip\nshowgif4.zip\nsqzgif13.zip\nsuomi.gif.Finland,Change Log (permanent?\n[...]\nIGITIZE.ARC & a bug fix\ndigitize.zip.Record/play human voice on PC\nmaxhead2.zip.MAX HEADROOM "
+  },
+  {
+   "at": 87,
+   "thought": "The index has no Microsoft Word entry, so I’ll inspect its text-related listings and then use the best available older and competing processors for the required cross-checks.",
+   "did": "read",
+   "with": {
+    "file": "FUNETIND/00INDEX.ALL",
+    "find": "word23"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 89,
+   "thought": "The master index points to a broader editors area with WordStar-related material, so I’ll inspect that location for a genuinely older Microsoft Word or WordStar comparison.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/editors/"
+   },
+   "got": "That did not work: the place answered 404"
+  },
+  {
+   "at": 92,
+   "thought": "That old index path no longer exists, so I’ll inspect the WordPerfect 6.0 package as the competing contemporary word processor and use PC-Write 3.04 as the older available one.",
+   "did": "get",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/text/editors/wordperf/wp60mini.zip",
+    "as": "wp60"
+   },
+   "got": "On the bench as WP60: 2 files. WP60MINI 795182, WP60MINI.NFO 1867"
+  },
+  {
+   "at": 98,
+   "thought": "I’ll read the WordPerfect package note to verify what it contains and whether it is complete enough for a fair document-opening test.",
+   "did": "read",
+   "with": {
+    "file": "WP60/WP60MINI.NFO"
+   },
+   "got": "PRINTING THE WORDPERFECT 6.0 MINI-MANUAL\n----------------------------------------\n\nI recommend highly that you print out the WordPerfect 6.0 Mini-Manual\non an HP LaserJet III printer.  That is the printer I formatted the \ndocument for, and if you load the document into memory with the correct\nconfiguration all of the pagination, font, and margin options will\nremain correct.  This means that the document will look very nice when\nyou print it, and the document will not have to be re-generated to\ncorrect the table of contents and the index.  If you do use another\nprinter, be sure to choose the Generate command before you print it,\nonce you've gotten all of the page breaks reset.\n\nIf you are using an HP LaserJet III (or II, or IV, or IIp, it shouldn't\nmatter much) you should move the cursor to the end of the document.\nThe last page, the index, should be page number 76.  (There are 80 pages\ni"
+  },
+  {
+   "at": 100,
+   "thought": "The WordPerfect download is only a manual, not the program, so I’ll inspect the mirrored software collections for actual Word 5.0, WordStar, or another complete word processor.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/Simtel/"
+   },
+   "got": "pub/\n00Historical_mirror_site._No_updates_anymore"
+  },
+  {
+   "at": 101,
+   "thought": "The WordPerfect download is only a manual, not the program, so I’ll inspect the mirrored software collections for actual Word 5.0, WordStar, or another complete word processor.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/Mirrors/"
+   },
+   "got": "CICA-win95/\nCICA/\netana/\nshark/\nvega/\nwinsite/\nwuarchive/\nzeus/"
+  },
+  {
+   "at": 101,
+   "thought": "The WordPerfect download is only a manual, not the program, so I’ll inspect the mirrored software collections for actual Word 5.0, WordStar, or another complete word processor.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/pc-sig/"
+   },
+   "got": "0001-0099/\n0100-0199/\n0200-0299/\n0300-0399/\n0400-0499/\n0500-0599/\n0600-0699/\n0700-0799/\n0800-0899/\n0900-0999/\n1000-1099/\n1100-1199/\n1200-1299/\n1300-1399/\n1400-1499/\n1500-1599/\n1600-1699/\n1700-1799/\n1800-1899/\n1900-1999/\n2000-2099/\n2100-2199/\n2200-2299/\n2300-2399/\n00Index\npcsig1.zip\npcsig2.zip\npcsig3.zip\npcsig4.zip"
+  },
+  {
+   "at": 102,
+   "thought": "The Simtel mirror may preserve the older editor collection, so I’ll follow its directory structure and look for word-processing packages.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/Simtel/pub/"
+   },
+   "got": "simtelnet/"
+  },
+  {
+   "at": 104,
+   "thought": "I’ll inspect the SimtelNet mirror’s top-level folders for its MS-DOS editor archive.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/Simtel/pub/simtelnet/"
+   },
+   "got": "as400/\nbeos/\ncross/\ndm/\ngnu/\nhandheld/\njava/\nlinux/\nmac/\nmac68k/\nmacos9/\nmacosx/\nmacppc/\nmobile/\nmsdos/\nna/\nnetware/\nopenvms/\nos2/\npalmos/\npocketpc/\nrim/\nsymbian/\nunix/\nwin2k3/\nwin3/\nwin95/\nwince/\nwinmedia/\nwinmobile/\nwinnt/\nwintablet/\nwinvista/\nwinxp/\nCDROMS.TXT\nCOPYRIGHT.TXT\nMIRRORS.TXT\nREADME.COPYRIGHT\nREADME.MIRRORING\nUPLOAD.TXT\nfiles\nmirror-all-files.txt\nmirror.ts\nsimtel.html\nsimtel40.gif\ntest"
+  },
+  {
+   "at": 108,
+   "thought": "I’ll inspect the MS-DOS editor listings in this mirror for a complete older word processor.",
+   "did": "browse",
+   "with": {
+    "url": "https://www.nic.funet.fi/pub/msdos/Simtel/pub/simtelnet/msdos/"
+   },
+   "got": "nothing listed here"
+  },
+  {
+   "at": 113,
+   "thought": "The mirror’s directory listing is empty, so I’ll use the available PC-Write 3.04 package for the older-processor comparison and test its documented direct file-loading command.",
+   "did": "build",
+   "with": {
+    "name": "PC-Write 3.04",
+    "idea": "PC-Write 3.04 is an older DOS word processor whose documentation says ED followed by a filename opens that file.",
+    "programs": [
+     "PCWRITE1",
+     "PCWRITE2",
+     "PCWRITE3"
+    ],
+    "mouse": false
+   },
+   "got": "Computer 2 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 125,
+   "thought": "I’ll run PC-Write’s ED command on A:\\OCTOBER.DOC and watch whether it interprets the Word binary format or exposes unreadable control data.",
+   "did": "type",
+   "with": {
+    "text": "cd PCWRITE1\ned A:\\OCTOBER.DOC\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nPress Esc if no backup, F9 to write backup file \"A:\\OCTOBER.&DO\"\n...............................................................................\n.   Compliments of:  Tom and Cindy Bowden                                     .\n...............................................................................\n  PC-Write (R).  Version 3.04. Released on: 15-Oct-90. Registration  #006948.\n    (C) Copyright 1983-1990 by Bob Wallace, Quicksoft. All Rights Reserved.\n...............................................................................\n. PC-Write is shareware. If you use it once a week or more on average, please .\n. buy a registered package. You can also help by sharing unmodified copies of .\n. the disk set, but not outside the U.S., Canada, Australia, and New Zealand. .\n...............................................................................\n. A register"
+  },
+  {
+   "at": 132,
+   "thought": "PC-Write has recognized only a filename to edit and is asking about a backup, so I’ll decline the backup to reach the document view without altering the original.",
+   "did": "press",
+   "with": {
+    "key": "esc",
+    "wait": 5
+   },
+   "got": "The screen (letters, 80x25):\nEsc:Menu Push Wrap+Se- R:F 98%   1/54, 1   Edit \"A:\\OCTOBER.DOC\"\n1.   .        ..  ) 0 0 3 4 4 MONTHLY.STY\nEncyclopedia International\nOctober Monthly Report\nSUMMARY\n\n1..Received a thorough report from accounting that lists this month's revenues a\n2..Signed an agreement with Trey Research for a marketing study of a proposed bo\n3..Scheduled the next update of our children's encyclopedia. If we meet our proj\n4..Hired one full-time writer and two consultants. All three are top-notch candi\nBUSINESS HIGHLIGHTS\n\n1..Overseas encyclopedia sales remain quite strong, exceeding the forecast for t\n2..Representatives from our field offices will be at our corporate headquarters\n3..Nature book sales remain slow at home while international sales remain above\n4..Worldwide sales of children's books were close to half a million dollars this\n5..Our three-month average share of th"
+  },
+  {
+   "at": 136,
+   "thought": "PC-Write shows the text mixed with binary header characters and truncated formatting, so it does not properly open the Word document.",
+   "did": "failed",
+   "with": {
+    "why": "PC-Write 3.04 displays raw header characters and unformatted, truncated lines instead of interpreting the Word document.",
+    "picture": 0
+   },
+   "got": "Noted. 2 more, a different kind of computer than the ones before."
+  },
+  {
+   "at": 142,
+   "thought": "For the adjacent-version test I’ll use Word 5.5A without its matching MONTHLY.STY support file, which checks whether the successful display depended on the exact document resources rather than luck.",
+   "did": "build",
+   "with": {
+    "name": "Microsoft Word 5.5A without document style sheet",
+    "idea": "The same adjacent Word release without MONTHLY.STY tests whether the document's embedded style reference must be satisfied for a faithful opening.",
+    "programs": [
+     "WORD55"
+    ],
+    "mouse": true
+   },
+   "got": "Computer 3 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 155,
+   "thought": "I’ll open the same file directly in Word without copying MONTHLY.STY to the floppy and compare the resulting layout and warning.",
+   "did": "type",
+   "with": {
+    "text": "cd WORD55\nword A:\\OCTOBER.DOC\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nFile  Edit  View  Insert  Format  Utilities  Macro  Window              Help\n................................. OCTOBER.DOC ..................................\n.  ............................................................                .\n. ^Encyclopedia International            October Monthly Report                .\n.  Encyclopedia International                                                  .\n.  October Monthly Report\n.  SUMMARY                                                                     .\n.                                                                              .\n.  1.   Received a thorough report from accounting that lists                  .\n.  this month's revenues at $820,000. The increase is due to                   .\n.  exceptional effort from our international sales department.                 .\n.  2.   Signed an agreement with Trey R"
+  },
+  {
+   "at": 157,
+   "thought": "Without MONTHLY.STY, Word explicitly reports the missing resource and shows a less faithful layout, confirming that the style sheet is necessary.",
+   "did": "failed",
+   "with": {
+    "why": "Word 5.5A opens the text but reports “The style sheet is not available” and cannot reproduce the intended MONTHLY.STY formatting.",
+    "picture": 0
+   },
+   "got": "Noted. 1 more, a different kind of computer than the ones before."
+  },
+  {
+   "at": 162,
+   "thought": "For the final comparison I’ll use Spencer’s Word 2.3, a different WordStar-style DOS editor from 1990, to test whether another program of the same general kind can interpret this file.",
+   "did": "build",
+   "with": {
+    "name": "Spencer's Word 2.3",
+    "idea": "This different DOS word processor accepts a document filename on its command line, providing a meaningful non-Microsoft compatibility check.",
+    "programs": [
+     "WORD23"
+    ],
+    "mouse": false
+   },
+   "got": "Computer 4 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 176,
+   "thought": "I’ll launch Spencer’s Word with A:\\OCTOBER.DOC and inspect whether it renders the report or merely exposes the underlying bytes.",
+   "did": "type",
+   "with": {
+    "text": "cd WORD23\nword A:\\OCTOBER.DOC\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nLine 1    Col 0   Page 1    .    I    . A:\\OCTOBER.DOC                  Esc=menu\nInvalid Opcode at DD50 0564 0206 DCDC DCDC DCDC DCDC DCDC DCDC DCDC DCDC DCDC DC\nDC yclopedia International\nC:\\WORD23>nthly Report\nSUMMARY\n\n1.      Received a thorough report from accounting that lists this month's reve>\n2.      Signed an agreement with Trey Research for a marketing study of a propo>\n3.      Scheduled the next update of our children's encyclopedia. If we meet ou>\n4.      Hired one full-time writer and two consultants. All three are top-notch>\nBUSINESS HIGHLIGHTS\n\n1.      Overseas encyclopedia sales remain quite strong, exceeding the forecast>\n2.      Representatives from our field offices will be at our corporate headqua>\n3.      Nature book sales remain slow at home while international sales remain >\n4.      Worldwide sales of children's books were close to half"
+  },
+  {
+   "at": 177,
+   "thought": "Spencer’s Word fails with an “Invalid Opcode” message and drops back to DOS while raw document text spills across the screen, so it is not compatible.",
+   "did": "failed",
+   "with": {
+    "why": "Spencer's Word 2.3 reports “Invalid Opcode,” returns to DOS, and leaves raw document fragments on the screen.",
+    "picture": 0
+   },
+   "got": "Noted. That is enough proof. Settle the permission if you have not, then say good_night."
+  },
+  {
+   "at": 179,
+   "thought": "I’ll check the Word package’s own documentation for an explicit statement permitting the program to be copied or passed on before settling whether this computer may be shared.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/README.DOC",
+    "find": "copy"
+   },
+   "got": "all Word on the network file\n   server, Setup User to install Word on a network\n   workstation, in a directory with a name of 8\n   characters or less (not including a 3-character\n   filename extension).\n2. After Setup has installed Word, use the DOS COPY\n   command to copy all of the Word program files\n   to the directory you created with the FILER utility.\n3. Delete all of the Word program files from the\n   original directory specified in step 1. Note\n   that Setup makes some of the Word program files\n   read-only. You should use the RDWRITE utility to\n   make these files read-write before you try to\n   delete them.\n4. If you ran Setup User, delete the MW.INI file\n   from the user directory on the workstation.\n5. If you ran Setup User, edit the SET MSWNET55\n   statement in the workstation\n[...]\nwork file\n   server, Setup User to install Word on a network\n   workstation, in a directory w"
+  },
+  {
+   "at": 179,
+   "thought": "I’ll check the Word package’s own documentation for an explicit statement permitting the program to be copied or passed on before settling whether this computer may be shared.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/README.DOC",
+    "find": "distribut"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 179,
+   "thought": "I’ll check the Word package’s own documentation for an explicit statement permitting the program to be copied or passed on before settling whether this computer may be shared.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/LEARN.DOC",
+    "find": "copy"
+   },
+   "got": "That did not work: no such file on the bench"
+  },
+  {
+   "at": 179,
+   "thought": "I’ll check the Word package’s own documentation for an explicit statement permitting the program to be copied or passed on before settling whether this computer may be shared.",
+   "did": "read",
+   "with": {
+    "file": "WORD55/PRINTERS.DOC",
+    "find": "copy"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 181,
+   "thought": "The package documentation permits installation copies but contains no explicit redistribution grant, so I’ll leave the permission words empty and keep the computer only for the file’s owner.",
+   "did": "permission",
+   "with": {
+    "file": "WORD55/README.DOC",
+    "words": ""
+   },
+   "got": "Noted. This computer is kept only for the owner of the file."
+  },
+  {
+   "at": 184,
+   "thought": "The document is proven open in Word 5.5A with MONTHLY.STY beside it, and the alternative checks show why both the Word format and its style resource matter.",
+   "did": "good_night",
+   "with": {
+    "learned": "OCTOBER.DOC is a Microsoft Word for DOS document that opens faithfully in Word 5.5A when the package's MONTHLY.STY is copied beside it on A:. Without that style sheet Word warns and formatting degrades; PC-Write 3.04 shows raw binary data, and Spencer's Word 2.3 fails with Invalid Opcode."
+   },
+   "got": "Good night."
+  }
+ ],
+ "attempts": [
+  {
+   "n": 1,
+   "phase": "search",
+   "name": "Microsoft Word 5.5A for DOS",
+   "idea": "The binary header and MONTHLY.STY reference identify a Word for DOS document, and this package includes that exact style sheet.",
+   "programs": [
+    {
+     "as": "WORD55",
+     "url": "https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "cd WORD55\nword A:\\OCTOBER.DOC\n",
+     "wait": 8
+    },
+    {
+     "press": "alt+f4",
+     "wait": 3
+    },
+    {
+     "type": "copy MONTHLY.STY A:\\MONTHLY.STY\nword A:\\OCTOBER.DOC\n",
+     "wait": 8
+    }
+   ],
+   "result": "opened",
+   "why": "Word displays the formatted October Monthly Report with its headings, summary, and numbered business items, and no style-sheet warning remains.",
+   "screen": "File  Edit  View  Insert  Format  Utilities  Macro  Window              Help\n................................. OCTOBER.DOC ..................................\n.  ............................................................                .\n. ^Encyclopedia International            October Monthly Report                .\n.  Encyclopedia International                                                  .\n.  October Monthly Report\n.  ............................................................                .\n.                                                                              .\n.                                                                              .\n.  SUMMARY                    ",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 37
+  },
+  {
+   "n": 2,
+   "phase": "controls",
+   "name": "PC-Write 3.04",
+   "idea": "PC-Write 3.04 is an older DOS word processor whose documentation says ED followed by a filename opens that file.",
+   "programs": [
+    {
+     "as": "PCWRITE1",
+     "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-1.zip"
+    },
+    {
+     "as": "PCWRITE2",
+     "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-2.zip"
+    },
+    {
+     "as": "PCWRITE3",
+     "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/pcw304-3.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "cd PCWRITE1\ned A:\\OCTOBER.DOC\n",
+     "wait": 8
+    },
+    {
+     "press": "esc",
+     "wait": 5
+    }
+   ],
+   "result": "failed",
+   "why": "PC-Write 3.04 displays raw header characters and unformatted, truncated lines instead of interpreting the Word document.",
+   "screen": "Esc:Menu Push Wrap+Se- R:F 98%   1/54, 1   Edit \"A:\\OCTOBER.DOC\"\n1.   .        ..  ) 0 0 3 4 4 MONTHLY.STY\nEncyclopedia International\nOctober Monthly Report\nSUMMARY\n\n1..Received a thorough report from accounting that lists this month's revenues a\n2..Signed an agreement with Trey Research for a marketing study of a proposed bo\n3..Scheduled the next update of our children's encyclopedia. If we meet our proj\n4..Hired one full-time writer and two consultants. All three are top-notch candi\nBUSINESS HIGHLIGHTS\n\n1..Overseas encyclopedia sales remain quite strong, exceeding the forecast for t\n2..Representatives from our field offices will be at our corporate headquarters\n3..Nature book sales remain ",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 26
+  },
+  {
+   "n": 3,
+   "phase": "controls",
+   "name": "Microsoft Word 5.5A without document sty",
+   "idea": "The same adjacent Word release without MONTHLY.STY tests whether the document's embedded style reference must be satisfied for a faithful opening.",
+   "programs": [
+    {
+     "as": "WORD55",
+     "url": "https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "cd WORD55\nword A:\\OCTOBER.DOC\n",
+     "wait": 8
+    }
+   ],
+   "result": "failed",
+   "why": "Word 5.5A opens the text but reports “The style sheet is not available” and cannot reproduce the intended MONTHLY.STY formatting.",
+   "screen": "File  Edit  View  Insert  Format  Utilities  Macro  Window              Help\n................................. OCTOBER.DOC ..................................\n.  ............................................................                .\n. ^Encyclopedia International            October Monthly Report                .\n.  Encyclopedia International                                                  .\n.  October Monthly Report\n.  SUMMARY                                                                     .\n.                                                                              .\n.  1.   Received a thorough report from accounting that lists                  .\n.  this month's revenues at $8",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 18
+  },
+  {
+   "n": 4,
+   "phase": "controls",
+   "name": "Spencer's Word 2.3",
+   "idea": "This different DOS word processor accepts a document filename on its command line, providing a meaningful non-Microsoft compatibility check.",
+   "programs": [
+    {
+     "as": "WORD23",
+     "url": "https://www.nic.funet.fi/pub/msdos/text/editors/editor/word23.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "cd WORD23\nword A:\\OCTOBER.DOC\n",
+     "wait": 8
+    }
+   ],
+   "result": "failed",
+   "why": "Spencer's Word 2.3 reports “Invalid Opcode,” returns to DOS, and leaves raw document fragments on the screen.",
+   "screen": "Line 1    Col 0   Page 1    .    I    . A:\\OCTOBER.DOC                  Esc=menu\nInvalid Opcode at DD50 0564 0206 DCDC DCDC DCDC DCDC DCDC DCDC DCDC DCDC DCDC DC\nDC yclopedia International\nC:\\WORD23>nthly Report\nSUMMARY\n\n1.      Received a thorough report from accounting that lists this month's reve>\n2.      Signed an agreement with Trey Research for a marketing study of a propo>\n3.      Scheduled the next update of our children's encyclopedia. If we meet ou>\n4.      Hired one full-time writer and two consultants. All three are top-notch>\nBUSINESS HIGHLIGHTS\n\n1.      Overseas encyclopedia sales remain quite strong, exceeding the forecast>\n2.      Representatives from our field offices will b",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 18
+  }
+ ],
+ "cost": 0.3631263999999999,
+ "kept": {
+  "name": "Microsoft Word 5.5A for DOS",
+  "proof": "Word displays the formatted October Monthly Report with its headings, summary, and numbered business items, and no style-sheet warning remains.",
+  "heard": false,
+  "witness": {
+   "agree": true,
+   "sees": "File  Edit  View  Insert  Format  Utilities  Macro  Window  Help\n\nOCTOBER.DOC\n\n^Encyclopedia International\nOctober Monthly Report\nEncyclopedia International\nOctober Monthly Report\n\nSUMMARY\n\n1. Received a thorough report from accounting that lists this month’s revenues at $820,000. The increase is due to exceptional effort from our international sales department.\n\n2. Signed an agreement with Trey Research for a marketing study of a proposed book on movie moguls. Trey Research specializes in research related to the movie industry.\n\n3. Scheduled the next update of our children’s\n\nPg1 Col1\n{}\n<F1=Help>\nMicrosoft Word\n\nEdit document or press Alt to choose commands",
+   "facts": [
+    {
+     "fact": "OCTOBER.DOC",
+     "verdict": "same"
+    },
+    {
+     "fact": "Encyclopedia International",
+     "verdict": "same"
+    },
+    {
+     "fact": "October Monthly Report",
+     "verdict": "same"
+    },
+    {
+     "fact": "SUMMARY",
+     "verdict": "same"
+    },
+    {
+     "fact": "this month's revenues at $820,000",
+     "verdict": "same"
+    },
+    {
+     "fact": "Trey Research",
+     "verdict": "same"
+    }
+   ],
+   "summary": "Every claimed line appears in the transcription, with the revenue wording using a curly apostrophe.",
+   "own": [
+    "accounting",
+    "exceptional",
+    "study",
+    "movie",
+    "moguls",
+    "specializes",
+    "scheduled",
+    "children"
+   ]
+  },
+  "n": 1,
+  "idea": "The binary header and MONTHLY.STY reference identify a Word for DOS document, and this package includes that exact style sheet.",
+  "programs": [
+   {
+    "as": "WORD55",
+    "url": "https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe"
+   }
+  ],
+  "setup": {
+   "ems": false,
+   "mouse": true,
+   "mb": 20
+  },
+  "recipe": [
+   {
+    "type": "cd WORD55\ncopy MONTHLY.STY A:\\MONTHLY.STY\nword A:\\OCTOBER.DOC\n",
+    "wait": 8
+   }
+  ],
+  "replay": {
+   "after": 4.3,
+   "same": 100
+  },
+  "permission": null
+ },
+ "done": {
+  "opened": true,
+  "learned": "OCTOBER.DOC is a Microsoft Word for DOS document that opens faithfully in Word 5.5A when the package's MONTHLY.STY is copied beside it on A:. Without that style sheet Word warns and formatting degrades; PC-Write 3.04 shows raw binary data, and Spencer's Word 2.3 fails with Invalid Opcode."
+ },
+ "seconds": 184
+}

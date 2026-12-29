@@ -10,7 +10,7 @@ for shape in sys.argv[2:]:
         # the light of the screen belongs on the plastic, not on its own glass: the glass is kept dark in the light pass
         rows = g["grid"]; edge = rows[0] + [r[-1] for r in rows] + rows[-1][::-1] + [r[0] for r in rows][::-1]; cx = sum(p[0] for p in edge) / len(edge); cy = sum(p[1] for p in edge) / len(edge)
         grow = lambda p: ((cx + (p[0] - cx) * 1.022) * W, (cy + (p[1] - cy) * 1.024) * H)
-        glow = Image.open(src("-glow.png")).convert("RGB"); mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).polygon([grow(p) for p in edge], fill=255); mask = mask.filter(ImageFilter.GaussianBlur(W / 55)).point(lambda v: 255 if v > 127 else 0).filter(ImageFilter.GaussianBlur(W / 1200))      # the big blur rounds the corners
+        glow = Image.open(src("-glow.png")).convert("RGB"); mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).polygon([grow(p) for p in edge], fill=255); mask = mask.filter(ImageFilter.GaussianBlur(W / (260 if name == "donkey" else 55))).point(lambda v: 255 if v > 127 else 0).filter(ImageFilter.GaussianBlur(W / 1200))      # the big blur rounds the corners, as far as those of the glass are round
         glow.paste((0, 0, 0), (0, 0), mask); glow.resize((W // 2, H // 2), Image.LANCZOS).save(to("pic", "-glow.jpg"), quality=84, optimize=True)
         json.dump(dict(w=W, h=H, grid=g["grid"]), open(to("pic", ".json"), "w"), separators=(",", ":")); print(base, "photograph", W, H)
     f = os.path.join(OUT, base + "-f")
