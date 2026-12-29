@@ -82,7 +82,7 @@ async function dress() {
     .decode()
     .then(() => my === turn && tube.photo(photo))
     .catch(() => {})
-  if (file.film) film.src = `film/${file.id}-${shape}.mp4`
+  if (file.film && shape === 'wide') film.src = `film/${file.id}-wide.mp4` // a phone shows the finished computer at once
 }
 
 // ---- the picture on the glass, and the light it throws on the plastic
@@ -192,7 +192,7 @@ async function filmed(f, nearly = () => {}) {
   const next = load(pic('.jpg')).then(() => {
     still.src = pic('.jpg')
   })
-  if (f.film && !calm && (await rolling())) {
+  if (f.film && shape === 'wide' && !calm && (await rolling())) {
     const ended = new Promise(r => film.addEventListener('ended', r, { once: true }))
     film.style.opacity = 1
     for (const [t, s] of f.says || []) setTimeout(() => file === f && stage.classList.contains('building') && say(s), t * 1000)
