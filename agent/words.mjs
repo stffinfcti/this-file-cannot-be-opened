@@ -8,9 +8,7 @@ const letters = b => clean(b.toString('latin1')).replace(/\n/g, '.')
 
 // the first look at a file, before anything is built
 export function facts({ name, bytes, date }) {
-  const words = [...bytes.toString('latin1').matchAll(/[\x20-\x7e]{6,}/g)]
-    .map(m => m[0].trim())
-    .filter(s => /[a-z]{3}/i.test(s))
+  const words = [...bytes.toString('latin1').matchAll(/[\x20-\x7e]{6,}/g)].map(m => m[0].trim()).filter(s => /[a-z]{3}/i.test(s))
   const some = words.slice(0, 14).map(s => JSON.stringify(s.slice(0, 80)))
   const more = words.length > 14 ? ` and ${words.length - 14} more` : ''
   return [
@@ -28,7 +26,8 @@ export function kind({ name, bytes }, mine) {
   return `a file of the type .${type}, its first bytes ${hex(bytes.subarray(0, 8))} (${letters(bytes.subarray(0, 48))})`
 }
 
-export const system = attempts => `You open old computer files that nothing opens any more. You do not convert them. You find out what made the file and build the computer that still can: a PC with DOS, the right old program, the right version of it.
+export const system =
+  attempts => `You open old computer files that nothing opens any more. You do not convert them. You find out what made the file and build the computer that still can: a PC with DOS, the right old program, the right version of it.
 You work alone at night. You have one bench, ${attempts} attempts, and these places that still give old programs away. Nothing else is allowed:
 ${SHOPS.map(([url, what]) => `- ${url}\n  ${what}`).join('\n')}
 How you work:
@@ -49,6 +48,7 @@ Before every step say in one plain sentence what you think. No lists, no heading
 export function first(file, note, remembered) {
   let text = `The file for tonight:\n${facts(file)}`
   if (note) text += '\n\nA note came with the file. It stays sealed until you say the file is open, then somebody else compares.'
-  if (remembered.length) text += `\n\nFrom your notebook, written after earlier nights. It may help, and it may be about something else:\n${remembered.map(n => '- ' + n.text).join('\n')}`
+  if (remembered.length)
+    text += `\n\nFrom your notebook, written after earlier nights. It may help, and it may be about something else:\n${remembered.map(n => '- ' + n.text).join('\n')}`
   return text
 }

@@ -5,8 +5,12 @@
 // Found by looking at 77 patterns side by side: where nothing is played, the lock itself becomes visible.
 import fs from 'node:fs'
 
-const [, , from, to] = process.argv, b = fs.readFileSync(from)
-const orders = b.readUInt16LE(32), instruments = b.readUInt16LE(34), patterns = b.readUInt16LE(36), list = 96 + orders + instruments * 2
+const [, , from, to] = process.argv,
+  b = fs.readFileSync(from)
+const orders = b.readUInt16LE(32),
+  instruments = b.readUInt16LE(34),
+  patterns = b.readUInt16LE(36),
+  list = 96 + orders + instruments * 2
 for (let i = 0; i < patterns; i++) {
   const at = b.readUInt16LE(list + i * 2) * 16
   if (at) for (let j = 2, n = b.readUInt16LE(at); j < n; j++) b[at + j] ^= (j ^ (j << 2)) & 255

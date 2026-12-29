@@ -9,12 +9,24 @@ import { spawn } from 'node:child_process'
 import { Readable } from 'node:stream'
 import { ROOT, INBOX, MOST, at, has, read, waiting, lay, spent, busy } from '../agent/inbox.mjs'
 
-const WEB = path.join(ROOT, 'web'), DAY_MONEY = +(process.env.DAY_MONEY || 2.5)
+const WEB = path.join(ROOT, 'web'),
+  DAY_MONEY = +(process.env.DAY_MONEY || 2.5)
 const LIMIT = { perVisitor: 2, waiting: 12 }
 const WORD = 'https://download.microsoft.com/download/word97win/Wd55_be/97/WIN98/EN-US/Wd55_ben.exe'
 const TYPES = {
-  html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', txt: 'text/plain; charset=utf-8',
-  json: 'application/json', wasm: 'application/wasm', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4', mp3: 'audio/mpeg', woff2: 'font/woff2',
+  html: 'text/html; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  mjs: 'text/javascript; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  json: 'application/json',
+  wasm: 'application/wasm',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  mp4: 'video/mp4',
+  mp3: 'audio/mpeg',
+  woff2: 'font/woff2',
 }
 const type = file => TYPES[file.split('.').pop()] || 'application/octet-stream'
 
@@ -32,7 +44,12 @@ function page(req, res, url) {
     return res.end('This page cannot be opened either.')
   }
   const tag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`
-  const head = { 'content-type': type(file), etag: tag, 'accept-ranges': 'bytes', 'cache-control': /\.(html|js|css|json)$/.test(file) ? 'no-cache' : 'public, max-age=600' }
+  const head = {
+    'content-type': type(file),
+    etag: tag,
+    'accept-ranges': 'bytes',
+    'cache-control': /\.(html|js|css|json)$/.test(file) ? 'no-cache' : 'public, max-age=600',
+  }
   if (req.headers['if-none-match'] === tag) return res.writeHead(304, head).end()
   const send = (code, more, part) => {
     res.writeHead(code, { ...head, ...more })
@@ -40,7 +57,8 @@ function page(req, res, url) {
   }
   const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '')
   if (!range) return send(200, { 'content-length': st.size })
-  const start = range[1] ? +range[1] : Math.max(0, st.size - +range[2]), end = range[1] && range[2] ? Math.min(+range[2], st.size - 1) : st.size - 1
+  const start = range[1] ? +range[1] : Math.max(0, st.size - +range[2]),
+    end = range[1] && range[2] ? Math.min(+range[2], st.size - 1) : st.size - 1
   if (start > end || start >= st.size) return res.writeHead(416, { 'content-range': `bytes */${st.size}` }).end()
   send(206, { 'content-range': `bytes ${start}-${end}/${st.size}`, 'content-length': end - start + 1 }, { start, end })
 }
@@ -58,14 +76,20 @@ async function word(res) {
 const visitors = new Map()
 const who = req => {
   const address = req.headers['fly-client-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress
-  return crypto.createHash('sha256').update(new Date().toDateString() + address).digest('hex').slice(0, 16)
+  return crypto
+    .createHash('sha256')
+    .update(new Date().toDateString() + address)
+    .digest('hex')
+    .slice(0, 16)
 }
 
 // A file is left. It gets a number that only its owner knows, and the agent starts at once when it can.
 async function leave(req, res, url) {
-  const me = who(req), before = visitors.get(me) || 0
+  const me = who(req),
+    before = visitors.get(me) || 0
   if (before >= LIMIT.perVisitor) return json(res, 429, { error: `Only ${LIMIT.perVisitor} files a day from one visitor, sorry.` })
-  if (waiting().length >= LIMIT.waiting) return json(res, 429, { error: 'So many files are waiting that there is no room for another one. Try again tomorrow.' })
+  if (waiting().length >= LIMIT.waiting)
+    return json(res, 429, { error: 'So many files are waiting that there is no room for another one. Try again tomorrow.' })
   const parts = []
   let size = 0
   for await (const c of req) if ((size += c.length) <= MOST) parts.push(c) // read to the end even when it is too much, or the visitor never hears why
@@ -80,7 +104,11 @@ async function leave(req, res, url) {
 function wake() {
   if (process.env.ASLEEP || spent() >= DAY_MONEY) return
   const words = fs.openSync(path.join(INBOX, 'shift.txt'), 'a')
-  spawn(process.execPath, [path.join(ROOT, 'agent/shift.mjs'), 'day'], { cwd: ROOT, detached: true, stdio: ['ignore', words, words] }).unref()
+  spawn(process.execPath, [path.join(ROOT, 'agent/shift.mjs'), 'day'], {
+    cwd: ROOT,
+    detached: true,
+    stdio: ['ignore', words, words],
+  }).unref()
 }
 
 // /api/file/ID            how far it is
@@ -89,26 +117,41 @@ function status(res, id, thing) {
   if (!/^[\w-]{16}$/.test(id) || !has(id, 'file.json')) return json(res, 404, { error: 'Nobody left a file under this number.' })
   const file = read(id)
   if (thing) {
-    const now = thing === 'now.png', f = thing === 'file' ? at(id, file.name) : at(id, 'night', path.basename(thing))
+    const now = thing === 'now.png',
+      f = thing === 'file' ? at(id, file.name) : at(id, 'night', path.basename(thing))
     if (thing !== 'file' && !/^((try-\d+|opened|now)\.png|disk\.img\.gz|log\.json)$/.test(thing)) return json(res, 404, { error: 'no' })
     if (!fs.existsSync(f)) return json(res, 404, { error: 'not yet' })
-    res.writeHead(200, { 'content-type': thing === 'file' ? type('') : type(f), 'cache-control': now ? 'no-store' : 'private, max-age=3600', 'x-content-type-options': 'nosniff', ...(thing === 'file' && { 'content-disposition': 'attachment' }) })
+    res.writeHead(200, {
+      'content-type': thing === 'file' ? type('') : type(f),
+      'cache-control': now ? 'no-store' : 'private, max-age=3600',
+      'x-content-type-options': 'nosniff',
+      ...(thing === 'file' && { 'content-disposition': 'attachment' }),
+    })
     return fs.createReadStream(f).pipe(res)
   }
-  const done = has(id, 'done'), log = read(id, 'night/log.json'), queue = waiting()
+  const done = has(id, 'done'),
+    log = read(id, 'night/log.json'),
+    queue = waiting()
   json(res, 200, {
-    name: file.name, size: file.size, saved: fs.statSync(at(id, file.name)).mtimeMs,
+    name: file.name,
+    size: file.size,
+    saved: fs.statSync(at(id, file.name)).mtimeMs,
     state: done ? 'done' : log && !log.broke && busy() ? 'working' : 'waiting',
-    before: done ? 0 : queue.indexOf(id), soon: busy(),
-    now: log?.now || null, thought: log?.thought || '', steps: log?.steps.length || 0,
+    before: done ? 0 : queue.indexOf(id),
+    soon: busy(),
+    now: log?.now || null,
+    thought: log?.thought || '',
+    steps: log?.steps.length || 0,
     tries: (log?.attempts || []).map(t => ({ n: t.n, name: t.name, result: t.result, why: t.why })),
-    kept: log?.kept || null, gave_up: log?.done?.gave_up || null,
+    kept: log?.kept || null,
+    gave_up: log?.done?.gave_up || null,
   })
 }
 
 http
   .createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://x'), p = url.pathname
+    const url = new URL(req.url, 'http://x'),
+      p = url.pathname
     try {
       if (p === '/api/word' && req.method === 'GET') return await word(res)
       if (p === '/api/leave' && req.method === 'POST') return await leave(req, res, url)

@@ -3,21 +3,66 @@
 import { floppy } from './fat.js'
 
 const pack = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())
-const letters = b => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s) }
+const letters = b => {
+  let s = ''
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000))
+  return btoa(s)
+}
 const safe = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const words = b => new TextDecoder().decode(b)
 const day = d => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' })
 
 // file: { name, bytes, saved, colour, front, steps, tap, by, disk (raw bytes), night }      part(path): the bytes of one of this site's own files
 export async function carry(file, part) {
-  const [v86, bios, vga, wasm, box, grid, big, small, ...ours] = await Promise.all(['lib/v86.js', 'lib/seabios.bin', 'lib/vgabios.bin', 'lib/v86.wasm', `pic/${file.front}.webp`, `pic/${file.front}.json`, 'type/redaction.woff2', 'type/libre-franklin.woff2', 'js/screen.js', 'js/sound.js', 'js/machine.js', 'js/carried.js'].map(part))
+  const [v86, bios, vga, wasm, box, grid, big, small, ...ours] = await Promise.all(
+    [
+      'lib/v86.js',
+      'lib/seabios.bin',
+      'lib/vgabios.bin',
+      'lib/v86.wasm',
+      `pic/${file.front}.webp`,
+      `pic/${file.front}.json`,
+      'type/redaction.woff2',
+      'type/libre-franklin.woff2',
+      'js/screen.js',
+      'js/sound.js',
+      'js/machine.js',
+      'js/carried.js',
+    ].map(part),
+  )
   // our own modules in one piece, the emulator beside them
-  const code = ours.map(words).join('\n').replace(/^import .*$/gm, '').replace(/^export (?=(const|let|function|async|class)\b)/gm, '')
+  const code = ours
+    .map(words)
+    .join('\n')
+    .replace(/^import .*$/gm, '')
+    .replace(/^export (?=(const|let|function|async|class)\b)/gm, '')
   const engine = `(function(){"use strict";${words(v86).replace(/export\s*\{\s*([\w$]+) as V86\s*,\s*([\w$]+) as get_charmap\s*\};?\s*$/, 'globalThis.V86=$1;globalThis.get_charmap=$2;')}})()`
-  const p = JSON.parse(words(grid)).grid.flat(), x = p.map(a => a[0]), y = p.map(a => a[1]), x0 = Math.min(...x) - .004, y0 = Math.min(...y) - .004, x1 = Math.max(...x) + .004, y1 = Math.max(...y) + .004, pc = v => (v * 100).toFixed(2) + '%'
-  const blocks = { engine: new TextEncoder().encode(engine), code: new TextEncoder().encode(code), wasm, bios, vga, disk: file.disk, floppy: floppy([{ path: file.name, data: file.bytes, date: new Date(file.saved) }]), old: file.bytes }
-  const packed = await Promise.all(Object.entries(blocks).map(async ([id, b]) => `<script type="text/plain" id="${id}">${letters(await pack(b))}</script>`))
-  const ink = file.ink || '#fff', info = JSON.stringify({ name: file.name, steps: file.steps, tap: file.tap }).replaceAll('<', '\\u003c')
+  const face = JSON.parse(words(grid)), // where the glass is in the picture of the monitor, and how much of the picture is empty above it
+    empty = face.top || 0,
+    p = face.grid.flat(),
+    x = p.map(a => a[0]),
+    y = p.map(a => a[1]),
+    x0 = Math.min(...x) - 0.004,
+    y0 = Math.min(...y) - 0.004,
+    x1 = Math.max(...x) + 0.004,
+    y1 = Math.max(...y) + 0.004,
+    pc = v => (v * 100).toFixed(2) + '%',
+    down = v => pc(v / (1 - empty))
+  const blocks = {
+    engine: new TextEncoder().encode(engine),
+    code: new TextEncoder().encode(code),
+    wasm,
+    bios,
+    vga,
+    disk: file.disk,
+    floppy: floppy([{ path: file.name, data: file.bytes, date: new Date(file.saved) }]),
+    old: file.bytes,
+  }
+  const packed = await Promise.all(
+    Object.entries(blocks).map(async ([id, b]) => `<script type="text/plain" id="${id}">${letters(await pack(b))}</script>`),
+  )
+  const ink = file.ink || '#fff',
+    info = JSON.stringify({ name: file.name, steps: file.steps, tap: file.tap }).replaceAll('<', '\\u003c')
   return `<!doctype html>
 <!--
   ${safe(file.name)}, and the computer that opens it.
@@ -28,7 +73,18 @@ export async function carry(file, part) {
   To whoever finds this when browsers do not show such pages any more: the long blocks at the end are gzip, written as base64.
   "old" is the file itself, byte for byte. "disk" is a hard disk (FAT16, DOS, the program). "floppy" is a 1.44 MB floppy disk with the
   file on it. "bios", "vga" and "wasm" are the PC. Any emulator of an IBM PC will start from "disk". Then type:
-${file.steps.flatMap(s => s.type ? s.type.split('\n').filter(Boolean).map(l => '      ' + safe(l)) : s.press ? ['      (press ' + safe(s.press) + ')'] : []).join('\n')}
+${file.steps
+  .flatMap(s =>
+    s.type
+      ? s.type
+          .split('\n')
+          .filter(Boolean)
+          .map(l => '      ' + safe(l))
+      : s.press
+        ? ['      (press ' + safe(s.press) + ')']
+        : [],
+  )
+  .join('\n')}
 
   Inside: v86 (Fabian Hemmer, BSD-2-Clause), SeaBIOS and its VGA BIOS (LGPL-3.0), FreeDOS (GPL-2.0), Jemm (artistic licence),
   the typefaces Redaction and Libre Franklin (OFL). The program on the disk belongs to its makers.
@@ -40,9 +96,9 @@ ${file.steps.flatMap(s => s.type ? s.type.split('\n').filter(Boolean).map(l => '
 @font-face { font-family: Franklin; src: url(data:font/woff2;base64,${letters(small)}) format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: ${file.colour}; color: ${ink}; font: 400 17px/1.5 Franklin, sans-serif; -webkit-font-smoothing: antialiased; display: grid; align-content: center; justify-items: center; gap: 2.2vh; padding: 3vh 5vw; }
-#pc { position: relative; width: min(86vw, 74vh); }
-#pc img { display: block; width: 100%; position: relative; pointer-events: none; }
-#tube { position: absolute; left: ${pc(x0)}; top: ${pc(y0)}; width: ${pc(x1 - x0)}; height: ${pc(y1 - y0)}; background: #000; }
+#pc { position: relative; width: min(86vw, ${(74 / (1 - empty)).toFixed(1)}vh); aspect-ratio: ${(1 / (1 - empty)).toFixed(4)}; }
+#pc img { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+#tube { position: absolute; left: ${pc(x0)}; top: ${down(y0 - empty)}; width: ${pc(x1 - x0)}; height: ${down(y1 - y0)}; background: #000; }
 #glass { position: absolute; left: 2%; top: 2.2%; width: 96%; height: 95.6%; outline: 0; cursor: pointer; }
 :fullscreen #glass { inset: 0; margin: auto; width: min(100vw, 133.33vh); height: min(100vh, 75vw); }
 #words { width: min(88vw, 1040px); display: flex; gap: 18px 56px; align-items: center; justify-content: space-between; }

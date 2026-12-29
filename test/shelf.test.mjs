@@ -12,10 +12,16 @@ const shelf = JSON.parse(fs.readFileSync(WEB + 'files/shelf.json'))
 
 // the pixels of a PNG that pc/png.mjs has written
 function pixels(file) {
-  const b = fs.readFileSync(file), parts = []
-  for (let p = 33; p < b.length; p += b.readUInt32BE(p) + 12) if (b.toString('latin1', p + 4, p + 8) === 'IDAT') parts.push(b.subarray(p + 8, p + 8 + b.readUInt32BE(p)))
-  const w = b.readUInt32BE(16), h = b.readUInt32BE(20), raw = zlib.inflateSync(Buffer.concat(parts)), data = new Uint8ClampedArray(w * h * 4)
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 3; c++) data[(y * w + x) * 4 + c] = raw[y * (w * 3 + 1) + 1 + x * 3 + c]
+  const b = fs.readFileSync(file),
+    parts = []
+  for (let p = 33; p < b.length; p += b.readUInt32BE(p) + 12)
+    if (b.toString('latin1', p + 4, p + 8) === 'IDAT') parts.push(b.subarray(p + 8, p + 8 + b.readUInt32BE(p)))
+  const w = b.readUInt32BE(16),
+    h = b.readUInt32BE(20),
+    raw = zlib.inflateSync(Buffer.concat(parts)),
+    data = new Uint8ClampedArray(w * h * 4)
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) for (let c = 0; c < 3; c++) data[(y * w + x) * 4 + c] = raw[y * (w * 3 + 1) + 1 + x * 3 + c]
   return { w, h, data }
 }
 
@@ -32,7 +38,8 @@ for (const f of shelf.filter(f => typeof f.disk === 'string')) {
       if (s.wait) await rest(s.wait * 1000)
     }
     if (f.proof) {
-      const goal = pixels(WEB + f.proof), end = Date.now() + 60000
+      const goal = pixels(WEB + f.proof),
+        end = Date.now() + 60000
       while (unlike(pc.frame(), goal) >= SAME && Date.now() < end) await rest(200)
       assert.ok(unlike(pc.frame(), goal) < SAME, 'the screen shows what the agent saw')
     }

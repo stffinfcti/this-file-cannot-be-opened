@@ -8,7 +8,11 @@ import { browse } from './shops.mjs'
 import { witness } from './witness.mjs'
 import { clean } from './words.mjs'
 
-const plain = t => String(t).replace(/[^\x20-\x7e]+/g, ' ').replace(/\s+/g, ' ').trim()
+const plain = t =>
+  String(t)
+    .replace(/[^\x20-\x7e]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 // night: { file, note, out, log, bench, limits, phase, kept, done, others, say }
 export function tools(night) {
@@ -16,7 +20,12 @@ export function tools(night) {
   const left = () => limits.tries - bench.built
 
   // after the file is open, a few other computers have to show that it was not luck
-  const another = () => ({ text: ++night.others >= limits.others ? 'Noted. That is enough proof. Settle the permission if you have not, then say good_night.' : `Noted. ${limits.others - night.others} more, a different kind of computer than the ones before.` })
+  const another = () => ({
+    text:
+      ++night.others >= limits.others
+        ? 'Noted. That is enough proof. Settle the permission if you have not, then say good_night.'
+        : `Noted. ${limits.others - night.others} more, a different kind of computer than the ones before.`,
+  })
 
   return {
     browse: {
@@ -30,7 +39,12 @@ export function tools(night) {
       takes: { url: 'string', as: 'string' },
       async run(a) {
         const { as, files } = await bench.fetch(a.url, a.as)
-        return { text: `On the bench as ${as}: ${files.length} files. ${files.slice(0, 60).map(f => f.path + ' ' + f.data.length).join(', ')}` }
+        return {
+          text: `On the bench as ${as}: ${files.length} files. ${files
+            .slice(0, 60)
+            .map(f => f.path + ' ' + f.data.length)
+            .join(', ')}`,
+        }
       },
     },
 
@@ -42,7 +56,12 @@ export function tools(night) {
         if (!f) throw Error('no such file on the bench')
         const text = clean(Buffer.from(f.data).toString('latin1').replace(/\r/g, ''))
         if (!a.find) return { text: text.slice(0, 5000) }
-        const word = new RegExp(String(a.find).toLowerCase().replace(/[^a-z0-9 ]/g, '.'), 'g')
+        const word = new RegExp(
+          String(a.find)
+            .toLowerCase()
+            .replace(/[^a-z0-9 ]/g, '.'),
+          'g',
+        )
         const places = [...text.toLowerCase().matchAll(word)].slice(0, 5).map(m => text.slice(Math.max(0, m.index - 250), m.index + 550))
         return { text: places.join('\n[...]\n') || 'that word is not in it' }
       },
@@ -55,7 +74,14 @@ export function tools(night) {
         await bench.close('failed', 'given up for the next idea', false)
         if (left() <= 0) return { text: `No attempts left tonight. Use ${night.kept ? 'good_night' : 'give_up'}.` }
         if (night.phase === 'recipe') return { text: 'First the recipe.' }
-        return bench.build({ name: String(a.name || '').slice(0, 60), idea: a.idea, programs: a.programs || [], ems: !!a.expanded_memory, mouse: !!a.mouse, phase: night.phase })
+        return bench.build({
+          name: String(a.name || '').slice(0, 60),
+          idea: a.idea,
+          programs: a.programs || [],
+          ems: !!a.expanded_memory,
+          mouse: !!a.mouse,
+          phase: night.phase,
+        })
       },
     },
 
@@ -93,7 +119,8 @@ export function tools(night) {
       does: 'This computer cannot open the file. Say what happened on the screen in one short plain sentence, for the notebook. "picture": 1 to 9 if one of the nine pictures of the last sheet shows the failure best, 0 for the screen as it stands.',
       takes: { why: 'string', picture: 'integer?' },
       async run(a) {
-        const now = bench.running(), p = now.frames?.[a.picture - 1]
+        const now = bench.running(),
+          p = now.frames?.[a.picture - 1]
         if (p) now.shown = png(p)
         await bench.close('failed', a.why)
         return night.phase === 'controls' ? another() : { text: `Noted and thrown away. ${left()} attempts left.` }
@@ -104,8 +131,11 @@ export function tools(night) {
       does: 'The file is open and you can prove it with one screen. "facts": two to six short facts that can be read on exactly this screen (a title, a name, a number, a sentence), nothing that was on another screen and nothing about the program. "proof": one sentence for the notebook. "picture": 1 to 9 if the proof is on one of the nine pictures of the last sheet, 0 for the screen as it stands. "heard": true if the file is something to listen to; then the sound card must really be playing it at this moment.',
       takes: { facts: 'array', proof: 'string', picture: 'integer?', heard: 'boolean?' },
       async run(a) {
-        const now = bench.running(), p = now.frames?.[a.picture - 1], frame = p || now.pc.frame()
-        if (a.heard && now.pc.sound().now < QUIET) return { text: 'Not proven. The sound card has played nothing but silence in the last seconds.' }
+        const now = bench.running(),
+          p = now.frames?.[a.picture - 1],
+          frame = p || now.pc.frame()
+        if (a.heard && now.pc.sound().now < QUIET)
+          return { text: 'Not proven. The sound card has played nothing but silence in the last seconds.' }
         now.shown = png(frame)
         const seen = await witness({
           claim: (a.facts || []).join('\n') || a.proof,
@@ -113,15 +143,24 @@ export function tools(night) {
           picture: grow(frame),
           letters: p || now.pc.scr.graphical ? '' : now.pc.text(),
           bytes: file.bytes,
-          programs: now.programs.flatMap(p => bench.packages.get(p.as).files.map(f => f.data).filter(d => Buffer.compare(Buffer.from(d), file.bytes))),
+          programs: now.programs.flatMap(p =>
+            bench.packages
+              .get(p.as)
+              .files.map(f => f.data)
+              .filter(d => Buffer.compare(Buffer.from(d), file.bytes)),
+          ),
         })
         const { same, different, hidden, cost, ...found } = seen
         log.cost += cost
-        say(`  witness: ${same} the same, ${different} different, ${hidden} not shown. ${seen.summary}${note ? '' : ` From the file itself: ${seen.own.slice(0, 12).join(', ') || 'nothing'}`}`)
+        say(
+          `  witness: ${same} the same, ${different} different, ${hidden} not shown. ${seen.summary}${note ? '' : ` From the file itself: ${seen.own.slice(0, 12).join(', ') || 'nothing'}`}`,
+        )
         if (!seen.agree) {
           log.steps.push({ at: night.clock(), witness: found })
           const alone = !note && seen.own.length < 2 ? ' Almost nothing on it comes from the file itself, it could be any other file.' : ''
-          return { text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\nIt was held against ${note ? 'the sealed note' : 'your claim'}: ${same} facts agree, ${different} are different, ${hidden} cannot be seen there.${alone} Either the screen with the proof comes at another moment, or this computer shows the file wrongly.` }
+          return {
+            text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\nIt was held against ${note ? 'the sealed note' : 'your claim'}: ${same} facts agree, ${different} are different, ${hidden} cannot be seen there.${alone} Either the screen with the proof comes at another moment, or this computer shows the file wrongly.`,
+          }
         }
         const near = night.phase === 'controls' ? 0 : await bench.restless()
         await bench.close('opened', a.proof)
@@ -131,7 +170,9 @@ export function tools(night) {
         log.found = { n, name, idea, programs, setup, proof: a.proof, heard: !!a.heard, witness: found }
         fs.writeFileSync(path.join(out, 'opened.png'), shown)
         night.phase = 'recipe'
-        return { text: `It is open, and somebody who only saw the screen agrees${note ? ' and so does the sealed note' : ''}. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero.` }
+        return {
+          text: `It is open, and somebody who only saw the screen agrees${note ? ' and so does the sealed note' : ''}. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero.`,
+        }
       },
     },
 
@@ -140,15 +181,21 @@ export function tools(night) {
       takes: { steps: 'steps' },
       async run(a) {
         if (night.phase !== 'recipe') return { text: 'The recipe comes after "opened".' }
-        const steps = (a.steps || []).slice(0, 40), r = await bench.replay(night.kept, steps)
-        if (r.after === null) return { text: `The replay never showed the proof picture again (closest ${r.alike.toFixed(0)} % the same). At the end the screen said: ${r.screen.slice(0, 600) || '(a picture)'}\nWrite a better recipe.` }
+        const steps = (a.steps || []).slice(0, 40),
+          r = await bench.replay(night.kept, steps)
+        if (r.after === null)
+          return {
+            text: `The replay never showed the proof picture again (closest ${r.alike.toFixed(0)} % the same). At the end the screen said: ${r.screen.slice(0, 600) || '(a picture)'}\nWrite a better recipe.`,
+          }
         if (r.silent) return { text: 'The replay showed the same picture, but nothing was heard. Write a better recipe.' }
         fs.writeFileSync(path.join(out, 'disk.img.gz'), zlib.gzipSync(night.kept.disk, { level: 9 }))
         log.kept = { ...log.found, recipe: steps, replay: { after: +r.after.toFixed(1), same: +r.alike.toFixed(2) } }
         delete log.found
         night.phase = 'controls'
         say(`  replayed from zero: the same picture after ${r.after.toFixed(1)} s`)
-        return { text: `Replayed from zero, and after ${r.after.toFixed(0)} s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build ${limits.others} other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with "failed" or "opened" and one plain sentence about what happened on the screen. Then settle the permission and say good_night.` }
+        return {
+          text: `Replayed from zero, and after ${r.after.toFixed(0)} s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build ${limits.others} other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with "failed" or "opened" and one plain sentence about what happened on the screen. Then settle the permission and say good_night.`,
+        }
       },
     },
 
@@ -163,9 +210,14 @@ export function tools(night) {
           return { text: 'Noted. This computer is kept only for the owner of the file.' }
         }
         // the words must come from the package that is kept, or, for single files, from the same project
-        const { as, name, pack, file: f } = bench.find(a.file), project = url => new URL(url).pathname.split('/').slice(0, 3).join('/')
-        if (f && !log.kept.programs.some(p => p.as === as || (pack.files.length === 1 && project(p.url) === project(pack.url)))) return { text: 'That is the package of another computer. The words have to come from the one that is kept, or from the place it came from.' }
-        if (!f || words.length < 12 || !plain(Buffer.from(f.data).toString('latin1')).toLowerCase().includes(words.toLowerCase())) return { text: 'Those words do not stand in that file. Copy them exactly, or leave them empty.' }
+        const { as, name, pack, file: f } = bench.find(a.file),
+          project = url => new URL(url).pathname.split('/').slice(0, 3).join('/')
+        if (f && !log.kept.programs.some(p => p.as === as || (pack.files.length === 1 && project(p.url) === project(pack.url))))
+          return {
+            text: 'That is the package of another computer. The words have to come from the one that is kept, or from the place it came from.',
+          }
+        if (!f || words.length < 12 || !plain(Buffer.from(f.data).toString('latin1')).toLowerCase().includes(words.toLowerCase()))
+          return { text: 'Those words do not stand in that file. Copy them exactly, or leave them empty.' }
         log.kept.permission = { file: `${as}/${name}`, words }
         return { text: 'Checked, the words stand there. This computer may stay on the shelf.' }
       },
@@ -177,7 +229,8 @@ export function tools(night) {
       async run(a) {
         if (!log.kept) return { text: 'Not yet.' }
         if (log.kept.permission === undefined) return { text: 'First settle the permission.' }
-        if (night.others + (bench.now ? 1 : 0) < Math.min(2, limits.others) && left() > 0) return { text: 'One more computer first, a different one.' }
+        if (night.others + (bench.now ? 1 : 0) < Math.min(2, limits.others) && left() > 0)
+          return { text: 'One more computer first, a different one.' }
         await bench.close('failed', 'closed for the night', false)
         night.done = { opened: true, learned: a.learned }
         return { text: 'Good night.' }
@@ -199,7 +252,14 @@ export function tools(night) {
 // the same table in the form the model reads; "?" marks what may be left out
 const TYPES = {
   array: { type: 'array', items: { type: 'string' } },
-  steps: { type: 'array', items: { type: 'object', properties: { type: { type: 'string' }, press: { type: 'string' }, wait: { type: 'number' } }, required: ['wait'] } },
+  steps: {
+    type: 'array',
+    items: {
+      type: 'object',
+      properties: { type: { type: 'string' }, press: { type: 'string' }, wait: { type: 'number' } },
+      required: ['wait'],
+    },
+  },
 }
 export const described = table =>
   Object.entries(table).map(([name, { does, takes }]) => {
@@ -209,7 +269,11 @@ export const described = table =>
       function: {
         name,
         description: does,
-        parameters: { type: 'object', properties: Object.fromEntries(args.map(([k, t]) => [k, TYPES[t] || { type: t }])), required: args.filter(x => x[2]).map(x => x[0]) },
+        parameters: {
+          type: 'object',
+          properties: Object.fromEntries(args.map(([k, t]) => [k, TYPES[t] || { type: t }])),
+          required: args.filter(x => x[2]).map(x => x[0]),
+        },
       },
     }
   })

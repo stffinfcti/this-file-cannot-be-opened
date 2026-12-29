@@ -12,14 +12,24 @@ import { remember, write, lessons } from './notebook.mjs'
 import { system, first, facts, kind } from './words.mjs'
 import { short } from '../web/js/fat.js'
 
-const [, , FILE, NOTE] = process.argv, env = process.env
-const id = path.basename(FILE).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const [, , FILE, NOTE] = process.argv,
+  env = process.env
+const id = path
+  .basename(FILE)
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
 const out = env.OUT || path.join(env.KEEP || 'keep', id)
 const mine = !!env.PRIVATE // the file belongs to somebody: nothing of its content goes into the notebook
 const limits = { tries: +(env.TRIES || 14), others: +(env.CONTROLS || 3), dollars: +(env.BUDGET || 3), turns: 90 }
 
 const saved = fs.statSync(FILE).mtime
-const file = { name: path.basename(FILE), short: short(path.basename(FILE)).filter(Boolean).join('.'), bytes: fs.readFileSync(FILE), saved, date: saved.toISOString().slice(0, 10) }
+const file = {
+  name: path.basename(FILE),
+  short: short(path.basename(FILE)).filter(Boolean).join('.'),
+  bytes: fs.readFileSync(FILE),
+  saved,
+  date: saved.toISOString().slice(0, 10),
+}
 const note = NOTE ? fs.readFileSync(NOTE, 'latin1').slice(0, 2500) : ''
 
 // one night per file at a time: two of them would write into the same log
@@ -40,15 +50,27 @@ function alive(pid) {
   }
 }
 
-const began = Date.now(), clock = () => Math.round((Date.now() - began) / 1000)
+const began = Date.now(),
+  clock = () => Math.round((Date.now() - began) / 1000)
 const say = (...a) => console.log(String(clock()).padStart(4) + 's', ...a)
 const line = (s, most) => String(s).replace(/\s+/g, ' ').slice(0, most)
-const log = { file: file.name, size: file.bytes.length, date: file.date, began: new Date().toISOString(), note, steps: [], attempts: [], cost: 0, tokens: [0, 0, 0] }
+const log = {
+  file: file.name,
+  size: file.bytes.length,
+  date: file.date,
+  began: new Date().toISOString(),
+  note,
+  steps: [],
+  attempts: [],
+  cost: 0,
+  tokens: [0, 0, 0],
+}
 const save = () => fs.writeFileSync(path.join(out, 'log.json'), JSON.stringify(log, null, 1))
 
 const bench = new Bench(file, out, log)
 const night = { file, note, out, log, bench, limits, say, clock, phase: 'search', kept: null, done: null, others: 0 }
-const table = tools(night), spec = described(table)
+const table = tools(night),
+  spec = described(table)
 
 // an old program can bring down the whole computer; that is a result, not the end of the night
 process.on('uncaughtException', e => {
@@ -114,7 +136,8 @@ function worth(notes) {
 
 async function use(call, thought) {
   const name = call.function.name
-  let a = {}, got
+  let a = {},
+    got
   try {
     a = JSON.parse(call.function.arguments || '{}')
   } catch {}
@@ -138,7 +161,8 @@ async function use(call, thought) {
 function shorten() {
   for (const m of talk.slice(2, -6)) {
     if (Array.isArray(m.content)) m.content = '(an older picture of the screen)'
-    else if (m.role === 'tool' && m.content.length > 700) m.content = m.content.slice(0, 500) + ' [...] (shortened; look again if you need the rest)'
+    else if (m.role === 'tool' && m.content.length > 700)
+      m.content = m.content.slice(0, 500) + ' [...] (shortened; look again if you need the rest)'
   }
 }
 
@@ -150,7 +174,8 @@ async function stop(why) {
 
 // The notebook gets what was learned, and every failure, so that the next night does not have to repeat it.
 async function learn() {
-  const page = mine ? path.basename(path.dirname(path.resolve(out))) : id, notes = lessons(page, kind(file, mine), log, mine)
+  const page = mine ? path.basename(path.dirname(path.resolve(out))) : id,
+    notes = lessons(page, kind(file, mine), log, mine)
   await write(notes).then(
     () => say(`  ${notes.length} notes in the notebook`),
     e => say('  the notebook did not take it:', e.message),

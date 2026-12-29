@@ -11,8 +11,19 @@ import * as box from './box.mjs'
 import { ROOT, MOST, at, has, read, note, all, waiting, lay, spent, lock } from './inbox.mjs'
 import { carry } from '../web/js/carry.js'
 
-const env = process.env, HOME = env.HOME_URL || '', task = process.argv[2] || 'night', day = task === 'day'
-const LIMIT = { files: +(env.FILES || 6), night: +(env.MONEY || 2.5), day: +(env.DAY_MONEY || 2.5), each: +(env.BUDGET || 0.7), minutes: 40, days: 7, tries: 3 }
+const env = process.env,
+  HOME = env.HOME_URL || '',
+  task = process.argv[2] || 'night',
+  day = task === 'day'
+const LIMIT = {
+  files: +(env.FILES || 6),
+  night: +(env.MONEY || 2.5),
+  day: +(env.DAY_MONEY || 2.5),
+  each: +(env.BUDGET || 0.7),
+  minutes: 40,
+  days: 7,
+  tries: 3,
+}
 const say = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 
 if (!lock()) {
@@ -27,9 +38,10 @@ if (task === 'night') {
   tidy()
   await fromBox().catch(e => say('nothing from Box tonight:', e.message))
 }
-const seen = new Set(), next = () => (day || task === 'night' ? waiting().find(id => !seen.has(id)) : seen.size ? null : task)
+const seen = new Set(),
+  next = () => (day || task === 'night' ? waiting().find(id => !seen.has(id)) : seen.size ? null : task)
 let dollars = 0
-for (let id; (id = next()); ) {
+for (let id; (id = next());) {
   if (day ? spent() >= LIMIT.day : seen.size >= LIMIT.files || dollars >= LIMIT.night) {
     say('enough for now, the rest waits for the next night')
     break
@@ -58,22 +70,30 @@ function tidy() {
 // takes every file out of the folder that has not been here before
 async function fromBox() {
   if (!(await box.there())) return
-  const items = await box.list(await box.folder(box.FOLDER)), names = new Set(items.map(x => x.name))
-  const known = new Set(all().map(id => read(id).box).filter(Boolean))
+  const items = await box.list(await box.folder(box.FOLDER)),
+    names = new Set(items.map(x => x.name))
+  const known = new Set(
+    all()
+      .map(id => read(id).box)
+      .filter(Boolean),
+  )
   for (const f of items) {
     const been = known.has(f.id) || names.has(f.name + ', open') || names.has(f.name + ', still closed')
     if (f.type !== 'file' || f.name === box.HELP || been) continue
     if (f.size > MOST) say('too big for a floppy disk:', f.name)
-    else lay(f.name, await box.take(f.id), f.content_modified_at, { box: f.id }), say('from Box:', f.name)
+    else (lay(f.name, await box.take(f.id), f.content_modified_at, { box: f.id }), say('from Box:', f.name))
   }
 }
 
 async function work(id) {
-  const file = read(id), out = at(id, 'night')
+  const file = read(id),
+    out = at(id, 'night')
   fs.rmSync(out, { recursive: true, force: true })
   fs.mkdirSync(out)
   say('on the bench:', id, path.extname(file.name))
-  const code = await night(at(id, file.name), out), log = read(id, 'night/log.json'), cost = log?.cost || 0
+  const code = await night(at(id, file.name), out),
+    log = read(id, 'night/log.json'),
+    cost = log?.cost || 0
   if (!log?.done) {
     // the model or the bench broke down: the file keeps its place, but not for ever
     file.broken = (file.broken || 0) + 1
@@ -106,7 +126,9 @@ function night(file, out) {
 
 // Back into the owner's Box: a folder beside the old file, with the screen, the notes and the whole computer in one page.
 async function toBox(id, file, log) {
-  const k = log?.kept, name = `${file.title}, ${k ? 'open' : 'still closed'}`, place = await box.folder(name, await box.folder(box.FOLDER))
+  const k = log?.kept,
+    name = `${file.title}, ${k ? 'open' : 'still closed'}`,
+    place = await box.folder(name, await box.folder(box.FOLDER))
   if (k) {
     const part = async p => new Uint8Array(fs.readFileSync(path.join(ROOT, 'web', p)))
     const html = await carry(
@@ -130,12 +152,21 @@ async function toBox(id, file, log) {
 }
 
 function letter(id, file, log) {
-  const k = log?.kept, line = s => String(s || '').replace(/\s+/g, ' ').trim(), out = [file.title, '']
+  const k = log?.kept,
+    line = s =>
+      String(s || '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    out = [file.title, '']
   if (k) {
     out.push(`It is open. ${line(k.proof)}`, '')
     out.push('The computer.html is the whole computer with your file in it. Save it and open it in any browser, it needs no internet.', '')
     out.push(`Opened by: ${k.name}`, ...k.programs.map(p => `Program from: ${p.url}`))
-    out.push(k.permission ? `Its makers say: "${k.permission.words}"` : 'Its makers do not say that it may be passed on, so keep this computer to yourself.')
+    out.push(
+      k.permission
+        ? `Its makers say: "${k.permission.words}"`
+        : 'Its makers do not say that it may be passed on, so keep this computer to yourself.',
+    )
     out.push('', 'How to do it by hand, on any PC with DOS, with the file on a floppy disk in drive A:')
     for (const s of k.recipe) {
       if (s.type) for (const l of s.type.replaceAll('\\n', '\n').split('\n')) l && out.push('   ' + l)

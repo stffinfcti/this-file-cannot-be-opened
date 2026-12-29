@@ -10,7 +10,9 @@ const MOST = 1_400_000 // what fits on a floppy disk
 
 // shelf: the computers that are here; open: shows a file on the stage; live: there is an agent behind this page
 export function yours({ shelf, open, live }) {
-  const zone = $('#drop'), pick = $('#pick'), answer = $('#answer')
+  const zone = $('#drop'),
+    pick = $('#pick'),
+    answer = $('#answer')
   const say = (...nodes) => {
     answer.replaceChildren(...nodes.map(n => (typeof n === 'string' ? el('p', '', n) : n)))
     answer.hidden = false
@@ -18,8 +20,13 @@ export function yours({ shelf, open, live }) {
 
   async function take(f) {
     if (!f) return
-    if (f.size > MOST) return say(`<b>${safe(f.name)}</b> has ${Math.round(f.size / 1024).toLocaleString('en-US')} KB. Everything here has to fit on a floppy disk.`)
-    const bytes = new Uint8Array(await f.arrayBuffer()), name = short(f.name).filter(Boolean).join('.'), known = knows(f.name, bytes)
+    if (f.size > MOST)
+      return say(
+        `<b>${safe(f.name)}</b> has ${Math.round(f.size / 1024).toLocaleString('en-US')} KB. Everything here has to fit on a floppy disk.`,
+      )
+    const bytes = new Uint8Array(await f.arrayBuffer()),
+      name = short(f.name).filter(Boolean).join('.'),
+      known = knows(f.name, bytes)
     const computer = known?.id && shelf.find(s => s.id === known.id)
     if (computer) {
       say(`${known.says} That computer is still here. Your file stays on your machine.`)
@@ -34,12 +41,18 @@ export function yours({ shelf, open, live }) {
       give.disabled = true
       give.textContent = 'On its way'
       const where = `api/leave?name=${encodeURIComponent(f.name)}&saved=${f.lastModified}`
-      const r = await fetch(where, { method: 'POST', body: bytes }).then(r => r.json()).catch(() => ({ error: 'The connection broke. Your file is still with you.' }))
+      const r = await fetch(where, { method: 'POST', body: bytes })
+        .then(r => r.json())
+        .catch(() => ({ error: 'The connection broke. Your file is still with you.' }))
       if (r.error) return say(first, safe(r.error))
       answer.hidden = true
       location.hash = 'night=' + r.id
     }
-    say(first, 'The agent can try. For that the file goes to its Sprite, and pictures of the old screen go to the model that reads them, nowhere else. Its notebook keeps what it learned about this kind of file, never what the file says. You get a link that only you know, and after a week everything is deleted.', give)
+    say(
+      first,
+      'The agent can try. For that the file goes to its Sprite, and pictures of the old screen go to the model that reads them, nowhere else. Its notebook keeps what it learned about this kind of file, never what the file says. You get a link that only you know, and after a week everything is deleted.',
+      give,
+    )
   }
 
   pick.onchange = () => {
@@ -62,17 +75,58 @@ export function yours({ shelf, open, live }) {
 export const OWN = { id: 'own', colour: '#5a2384', front: 'front1995' }
 
 // everything that belongs to the story of the file on the shelf is taken off; what stays is the computer
-const BARE = { mine: true, film: false, when: null, path: null, says: null, proof: null, sealed: null, night: null, others: null, wrong: null, story: null, why: null, may: null, fetched: null, touch: null, tap: null, play: true }
+const BARE = {
+  mine: true,
+  film: false,
+  when: null,
+  path: null,
+  says: null,
+  proof: null,
+  sealed: null,
+  night: null,
+  others: null,
+  wrong: null,
+  story: null,
+  why: null,
+  may: null,
+  fetched: null,
+  touch: null,
+  tap: null,
+  play: true,
+}
 
 function onShelf(computer, { name, bytes, saved, says }) {
   const put = s => s?.replaceAll('{NAME}', name.toLowerCase()).replaceAll('{BASE}', name.split('.')[0].toLowerCase())
-  return { ...computer, ...BARE, name, bytes, saved, lead: `${safe(name)}. ${safe(says)}`, done: computer.own.done, steps: computer.own.steps.map(s => ({ ...s, type: put(s.type) })) }
+  return {
+    ...computer,
+    ...BARE,
+    name,
+    bytes,
+    saved,
+    lead: `${safe(name)}. ${safe(says)}`,
+    done: computer.own.done,
+    steps: computer.own.steps.map(s => ({ ...s, type: put(s.type) })),
+  }
 }
 
 // a file the agent has opened, on the computer it built for it
 export function fromNight(id, s) {
   const steps = s.kept.recipe.map(x => ({ ...x, type: x.type?.replaceAll('\\n', '\n'), wait: (x.wait || 1) * 1.2 }))
   steps.at(-1).open = true
-  const place = `api/file/${id}`, name = short(s.name).filter(Boolean).join('.')
-  return { ...OWN, ...BARE, name, saved: s.saved, by: s.kept.name, path: `${place}/file`, disk: `${place}/disk.img.gz`, night: place, steps, closed: 'Switching it on.', lead: `${safe(s.name)}, on the computer that ${safe(s.kept.name)} needs.`, done: `${safe(s.kept.name)} opened it. The keyboard is yours now.` }
+  const place = `api/file/${id}`,
+    name = short(s.name).filter(Boolean).join('.')
+  return {
+    ...OWN,
+    ...BARE,
+    name,
+    saved: s.saved,
+    by: s.kept.name,
+    path: `${place}/file`,
+    disk: `${place}/disk.img.gz`,
+    night: place,
+    steps,
+    closed: 'Switching it on.',
+    lead: `${safe(s.name)}, on the computer that ${safe(s.kept.name)} needs.`,
+    done: `${safe(s.kept.name)} opened it. The keyboard is yours now.`,
+  }
 }

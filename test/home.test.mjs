@@ -28,7 +28,9 @@ test('sends a part of a film when only a part is wanted', async () => {
 
 test('takes a file, keeps its date, and gives it back only under its number', async () => {
   const saved = Date.parse('1991-08-06T12:00:00Z')
-  const { id } = await (await at(`/api/leave?name=${encodeURIComponent('../../LETTER 1.WP')}&saved=${saved}`, { method: 'POST', body: 'WPC, dear all' })).json()
+  const { id } = await (
+    await at(`/api/leave?name=${encodeURIComponent('../../LETTER 1.WP')}&saved=${saved}`, { method: 'POST', body: 'WPC, dear all' })
+  ).json()
   assert.match(id, /^[\w-]{16}$/)
   const s = await (await at('/api/file/' + id)).json()
   assert.deepEqual([s.name, s.size, s.saved, s.state, s.before], ['LETTER 1.WP', 13, saved, 'waiting', 0])
@@ -46,5 +48,14 @@ test('says no to too much', async () => {
 
 test('the agent may only go to the places on its list', () => {
   assert.ok(allowed('https://www.nic.funet.fi/pub/msdos/graphics/00Index'))
-  for (const u of ['http://www.nic.funet.fi/pub/msdos/', 'https://www.nic.funet.fi/pub/', 'https://www.nic.funet.fi/pub/msdos/../../etc/passwd', 'https://a@www.nic.funet.fi/pub/msdos/', 'https://example.org/', 'file:///etc/passwd', 'not an address']) assert.ok(!allowed(u), u)
+  for (const u of [
+    'http://www.nic.funet.fi/pub/msdos/',
+    'https://www.nic.funet.fi/pub/',
+    'https://www.nic.funet.fi/pub/msdos/../../etc/passwd',
+    'https://a@www.nic.funet.fi/pub/msdos/',
+    'https://example.org/',
+    'file:///etc/passwd',
+    'not an address',
+  ])
+    assert.ok(!allowed(u), u)
 })

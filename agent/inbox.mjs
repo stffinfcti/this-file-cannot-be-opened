@@ -29,7 +29,12 @@ export const waiting = () =>
     .sort((a, b) => (read(a).left < read(b).left ? -1 : 1))
 
 export function lay(title, data, saved, more = {}) {
-  const id = crypto.randomBytes(12).toString('base64url'), name = path.basename(title).replace(/[^\w.\- ]/g, '_').slice(0, 60) || 'FILE'
+  const id = crypto.randomBytes(12).toString('base64url'),
+    name =
+      path
+        .basename(title)
+        .replace(/[^\w.\- ]/g, '_')
+        .slice(0, 60) || 'FILE'
   const date = new Date(+saved || saved || Date.now())
   fs.mkdirSync(at(id))
   fs.writeFileSync(at(id, name), data)
@@ -39,7 +44,8 @@ export function lay(title, data, saved, more = {}) {
 }
 
 // what the model has cost today, so that a day with many visitors does not eat the nights
-const PURSE = path.join(INBOX, 'spent.json'), today = () => new Date().toISOString().slice(0, 10)
+const PURSE = path.join(INBOX, 'spent.json'),
+  today = () => new Date().toISOString().slice(0, 10)
 export function spent(more = 0) {
   let p = {}
   try {

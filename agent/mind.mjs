@@ -25,7 +25,8 @@ export async function ask(messages, { tools, must, room = 700 } = {}) {
     }
     const m = said.choices?.[0]?.message
     if (!m) continue
-    const use = said.usage || {}, calls = m.tool_calls || []
+    const use = said.usage || {},
+      calls = m.tool_calls || []
     return {
       message: { role: 'assistant', content: m.content || '', ...(calls.length && { tool_calls: calls }) },
       text: (m.content || '').trim(),
