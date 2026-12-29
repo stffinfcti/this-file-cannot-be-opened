@@ -50,9 +50,10 @@ async function leave(req, res, url) {
 }
 function status(res, id, rest) {
   const dir = path.join(INBOX, id); if (!/^[\w-]{16}$/.test(id) || !fs.existsSync(path.join(dir, 'file.json'))) return json(res, 404, { error: 'Nobody left a file under this number.' })
-  if (rest) { const f = path.join(dir, 'night', path.basename(rest)); if (!/^(try-\d+|opened)\.png$|^disk\.img\.gz$/.test(path.basename(rest)) || !fs.existsSync(f)) return json(res, 404, { error: 'no' }); res.writeHead(200, { 'content-type': rest.endsWith('png') ? 'image/png' : 'application/octet-stream', 'cache-control': 'private, max-age=3600' }); return fs.createReadStream(f).pipe(res) }
+  if (rest === 'file') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-disposition': 'attachment', 'cache-control': 'private, no-store' }); return fs.createReadStream(path.join(dir, JSON.parse(fs.readFileSync(path.join(dir, 'file.json'))).name)).pipe(res) }
+  if (rest) { const f = path.join(dir, 'night', path.basename(rest)); if (!/^(try-\d+|opened)\.png$|^disk\.img\.gz$|^log\.json$/.test(path.basename(rest)) || !fs.existsSync(f)) return json(res, 404, { error: 'no' }); res.writeHead(200, { 'content-type': TYPES[rest.split('.').pop()] || 'application/octet-stream', 'cache-control': 'private, max-age=3600' }); return fs.createReadStream(f).pipe(res) }
   const file = JSON.parse(fs.readFileSync(path.join(dir, 'file.json'))), log = path.join(dir, 'night', 'log.json'), done = fs.existsSync(path.join(dir, 'done')); let night = null; try { night = JSON.parse(fs.readFileSync(log)) } catch {}
-  json(res, 200, { ...file, state: done ? 'done' : night ? 'working' : 'waiting', before: done ? 0 : waiting().indexOf(id), night })
+  json(res, 200, { name: file.name, size: file.size, left: file.left, saved: fs.statSync(path.join(dir, file.name)).mtimeMs, state: done ? 'done' : night ? 'working' : 'waiting', before: done ? 0 : waiting().indexOf(id), night })
 }
 
 http.createServer(async (req, res) => {

@@ -33,6 +33,7 @@ export async function night(file, tryIt) {
     if (w) card.append(Object.assign(el('button', 'link', 'Switch it on'), { onclick: () => tryIt(w) }))
     row.append(card)
   }
+  if (log.remembered?.length) s.append(el('div', 'knew', `<h3>What it knew before it began</h3><p>From its notebook, written after earlier nights:</p><ul>${log.remembered.slice(0, 4).map(n => `<li>${safe(n.text)}</li>`).join('')}</ul>`))
   if (log.done?.learned) s.append(el('figure', 'learned', `<blockquote>${safe(log.done.learned)}</blockquote><figcaption>From the agent’s notebook, for the next file</figcaption>`))
   const all = el('details', 'steps', `<summary>Read the whole night, step by step</summary>`), list = el('ol')
   for (const x of log.steps) if (x.did) list.append(el('li', '', `<time>${clock(x.at)}</time><div>${x.thought ? `<p>${safe(x.thought)}</p>` : ''}<code>${safe(x.did)} ${safe(Object.values(x.with || {}).filter(v => typeof v !== 'object' && v !== '').join(' · ').replaceAll('\n', ' ⏎ ').slice(0, 220))}</code></div>`))

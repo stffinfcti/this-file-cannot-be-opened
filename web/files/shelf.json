@@ -44,7 +44,25 @@
   "night": "nights/doom",
   "card": "Ten seconds of Doom, played on June 24, 1995",
   "why": "It plays the ten seconds again, step for step, and ends with the same numbers as the player’s own note.",
-  "by": "Doom 1.9"
+  "by": "Doom 1.9",
+  "own": {
+   "steps": [
+    {
+     "type": "cd doom\n",
+     "wait": 0.5
+    },
+    {
+     "type": "copy a:{NAME}\n",
+     "wait": 0.9
+    },
+    {
+     "type": "doom -playdemo {BASE}\n",
+     "picture": true,
+     "open": true
+    }
+   ],
+   "done": "Doom plays the keys that were pressed back then. If somebody runs into walls, the recording was made for another level or another version."
+  }
  },
  {
   "id": "donkey",
@@ -82,7 +100,21 @@
   "done": "Bill Gates and Neil Konzen wrote it at four in the morning. The keyboard is yours now: press the space bar, and watch out for the donkey.",
   "night": "nights/donkey",
   "card": "The game that came with the first PC",
-  "by": "Microsoft’s GW-BASIC"
+  "by": "Microsoft’s GW-BASIC",
+  "own": {
+   "steps": [
+    {
+     "type": "a:\n",
+     "wait": 0.5
+    },
+    {
+     "type": "c:\\gwbasic\\devel\\gwbasic\\gwbasic {NAME}\n",
+     "wait": 3,
+     "open": true
+    }
+   ],
+   "done": "The keyboard is yours now. LIST shows the program, RUN starts it, SYSTEM ends BASIC."
+  }
  },
  {
   "id": "word",
@@ -132,7 +164,21 @@
   "night": "nights/word",
   "card": "A monthly report from an encyclopedia that no longer exists",
   "why": "The report as it was meant to look, with its headings, its numbers and no warning left.",
-  "by": "Word 5.5"
+  "by": "Word 5.5",
+  "own": {
+   "steps": [
+    {
+     "type": "cd word55\n",
+     "wait": 0.5
+    },
+    {
+     "type": "word a:\\{NAME}\n",
+     "wait": 4,
+     "open": true
+    }
+   ],
+   "done": "This is really Word 5.5, and the keyboard is yours. Read on with the arrow keys."
+  }
  },
  {
   "id": "song",
@@ -182,6 +228,27 @@
   "why": "The notes run, the bars jump, and the sound card really plays.",
   "by": "Cubic Player 1.7",
   "ink": "#1c1204",
-  "when": "in 1993"
+  "when": "in 1993",
+  "own": {
+   "steps": [
+    {
+     "type": "copy a:\\{NAME} c:\\cubic\n",
+     "wait": 1.2
+    },
+    {
+     "type": "cd cubic\n",
+     "wait": 0.4
+    },
+    {
+     "type": "cp {NAME}\n",
+     "wait": 8,
+     "open": true
+    },
+    {
+     "press": "g"
+    }
+   ],
+   "done": "Turn the sound up. The keys G and A change the picture."
+  }
  }
 ]

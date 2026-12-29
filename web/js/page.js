@@ -75,7 +75,7 @@ export async function show(f, { straight = false } = {}) {
   offer(button('Build the computer that can', build, 'main'))
   await dress()
   partsFor(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
-  if (!f.mine) night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
+  night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
   shelf(SHELF, SHELF.find(x => x.id === f.id), x => { stage.scrollIntoView(); show(x) })
   if (straight) build()
 }
@@ -128,7 +128,7 @@ function opened(f) {
   if (f.play) hands(true)
   offer(...(f.wrong ? [button(f.wrong.label, () => { note.hidden = true; offer(); start(f, f.wrong) }, 'main')] : []), ...nextButtons())
 }
-const nextButtons = () => [...(typeof file.disk === 'string' ? [button('Keep this computer', keep)] : []), button('How it got there', () => $('#night').scrollIntoView())]
+const nextButtons = () => [...(typeof file.disk === 'string' ? [button('Keep this computer', keep)] : []), ...(file.night ? [button('How it got there', () => $('#night').scrollIntoView())] : [])]
 
 // the whole computer as one page to take home; it is put together here and works without this site
 async function keep(e) {

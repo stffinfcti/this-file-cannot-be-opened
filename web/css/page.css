@@ -87,6 +87,11 @@ main .lead { margin-top: 1.3em; font-size: clamp(17px, 1.3vw, 20px); max-width: 
 .learned { margin: clamp(56px, 6vw, 100px) 0 0; max-width: 46rem; }
 .learned blockquote { margin: 0; font: 400 clamp(23px, 2.2vw, 34px)/1.3 Redaction, Georgia, serif; letter-spacing: -.008em; text-wrap: pretty; }
 .learned figcaption { margin-top: 16px; color: var(--quiet); font-size: 15px; }
+.knew { margin-top: clamp(48px, 5vw, 84px); max-width: 46rem; }
+.knew h3 { font: 700 20px/1.3 Franklin, sans-serif; letter-spacing: 0; margin-bottom: 6px; }
+.knew p { color: var(--quiet); font-size: 16px; }
+.knew ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.knew li { padding: 12px 0; border-top: 1px solid #e4e0d8; font-size: 16px; line-height: 1.5; color: #35312a; overflow-wrap: anywhere; }
 .steps { margin-top: 48px; }
 .steps summary { font-weight: 650; cursor: pointer; padding: 8px 0; }
 .steps ol { list-style: none; margin: 22px 0 0; padding: 0; max-width: 58rem; }
@@ -128,7 +133,11 @@ main .lead { margin-top: 1.3em; font-size: clamp(17px, 1.3vw, 20px); max-width: 
   #head { font-size: clamp(42px, 12.4vw, 66px); }
   #lead { font-size: 16px; margin-top: .9em; max-width: 24em; min-height: 0; }
   #acts { margin-top: 1.1em; }
-  #note { max-width: none; margin-top: 1em; padding: 13px 16px 11px; }
+  /* once the computer stands there, the rest lies on the desk in front of it */
+  .on #words { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .on #note { margin-top: auto; }
+  .on #words:has(#note[hidden]) #acts { margin-top: auto; }
+  #note { max-width: none; padding: 13px 16px 11px; }
   #note pre { font-size: 14px; margin-bottom: 7px; }
   .tries { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
   .try h3 { font-size: 17px; } .try p { font-size: 15px; }
