@@ -1,9 +1,9 @@
-# sound.py 95|81 OUT.wav   what one hears while the computer comes together. Every sound is a real recording by Joseph Sardin
+# sound.py 95|81 OUT.wav [PACE]   what one hears while the computer comes together. Every sound is a real recording by Joseph Sardin
 # (bigsoundbank.com, CC0): drawers of a metal cabinet, the lock of a suitcase, a seat belt, a floppy disk going into its drive.
 # The moments are those of film.py: a part is heard when it touches.
 import subprocess, sys
 import numpy as np
-SR = 48000; kind, out = sys.argv[1:3]; HERE = __file__.rsplit("/", 1)[0]; LONG = 6.0
+SR = 48000; kind, out = sys.argv[1:3]; PACE = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0; HERE = __file__.rsplit("/", 1)[0]; LONG = 6.0
 cache = {}
 def sound(n):
     if n not in cache: cache[n] = np.frombuffer(subprocess.run(["/opt/homebrew/bin/ffmpeg", "-loglevel", "error", "-i", f"{HERE}/sound/{n}.ogg", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
@@ -14,7 +14,7 @@ def hit(t, n, at, long=.35, loud=.3, pan=0, pitch=1.0, before=.012):
     x = sound(n); a = max(0, int((at - before) * SR)); s = x[a:a + int((long + before) * SR * pitch)].astype(np.float64)
     if pitch != 1: s = np.interp(np.arange(0, len(s) - 1, pitch), np.arange(len(s)), s)
     s = s - s.mean(); s *= loud / (np.abs(s).max() + 1e-9); fade = min(len(s) // 2, int(.6 * len(s))); s[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2; s[:96] *= np.linspace(0, 1, 96)
-    i = int((t - before / pitch) * SR); j = min(len(mix), i + len(s)); s = s[:j - i]; ang = (pan + 1) * np.pi / 4
+    i = int((t * PACE - before / pitch) * SR); j = min(len(mix), i + len(s)); s = s[:j - i]; ang = (pan + 1) * np.pi / 4
     mix[i:j, 0] += s * np.cos(ang) * 1.414; mix[i:j, 1] += s * np.sin(ang) * 1.414
 land = lambda t1, d: t1 + d * .6
 hit(.10, "1395", .233, .22, .10, .15)                                     # the disk is picked up
