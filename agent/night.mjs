@@ -1,108 +1,159 @@
-// The night shift. One file nobody can open any more, one empty workbench.
-//   node agent/night.mjs FILE [NOTE]      NOTE: a text that came with the file. It stays sealed: the agent is only told that it exists.
-// The model decides; the bench does. Every computer it builds is real, every failure is kept with its last picture.
-import fs from 'node:fs'; import path from 'node:path'; import { computer, rest, sheet, png, grow } from '../pc/pc.mjs'; import { dos } from '../pc/disk.mjs'; import { floppy, short } from '../web/js/fat.js'; import { unpack } from '../pc/unpack.mjs'; import { SHOPS, browse, get } from './shops.mjs'; import { ask } from './mind.mjs'; import { remember, write } from './notebook.mjs'; import { unlike, SAME } from '../web/js/same.js'; import zlib from 'node:zlib'
-const [, , FILE, NOTE] = process.argv, bytes = fs.readFileSync(FILE), NAME = short(path.basename(FILE)).filter(Boolean).join('.'), ID = path.basename(FILE).toLowerCase().replace(/[^a-z0-9]+/g, '-'), OUT = process.env.OUT || path.join(process.env.KEEP || 'keep', ID), PRIVATE = !!process.env.PRIVATE, BUDGET = +(process.env.BUDGET || 3); fs.mkdirSync(OUT, { recursive: true })
-// one night per file at a time: two of them would write into the same notebook
-const LOCK = path.join(OUT, 'pid'), alive = pid => { try { process.kill(pid, 0); return true } catch { return false } }; if (fs.existsSync(LOCK) && alive(+fs.readFileSync(LOCK, 'utf8'))) { console.log('somebody is already working on this file'); process.exit(1) } fs.writeFileSync(LOCK, String(process.pid)); process.on('exit', () => fs.rmSync(LOCK, { force: true }))
-const note = NOTE ? fs.readFileSync(NOTE, 'latin1').slice(0, 2500) : '', began = Date.now(), log = { file: path.basename(FILE), size: bytes.length, date: fs.statSync(FILE).mtime.toISOString().slice(0, 10), began: new Date().toISOString(), note, steps: [], attempts: [], cost: 0, tokens: [0, 0, 0] }
-const save = () => fs.writeFileSync(path.join(OUT, 'log.json'), JSON.stringify(log, null, 1)), say = (...a) => console.log(((Date.now() - began) / 1000).toFixed(0).padStart(4) + 's', ...a)
-const QUIET = 0.004, bench = new Map(); let now = null, tries = 0, done = null, phase = 'search', kept = null, controls = 0; const MAX = +(process.env.TRIES || 14), clean = s => String(s).replace(/[^\x20-\x7e\n]/g, '.')
-const facts = () => { const h = [...bytes.subarray(0, 64)].map(x => x.toString(16).padStart(2, '0')).join(' '), t = bytes.toString('latin1'), words = [...t.matchAll(/[\x20-\x7e]{6,}/g)].map(m => m[0].trim()).filter(s => /[a-z]{3}/i.test(s)); return `name ${path.basename(FILE)}, ${bytes.length} bytes, last changed ${log.date}\nfirst 64 bytes: ${h}\nas letters: ${clean(t.slice(0, 64)).replace(/\n/g, '.')}\nreadable pieces inside: ${words.length ? words.slice(0, 14).map(s => JSON.stringify(s.slice(0, 80))).join(', ') + (words.length > 14 ? ` and ${words.length - 14} more` : '') : 'none at all'}` }
-async function look(extra = '') {       // what the screen says; a picture goes to the model as a picture
-  if (now.crashed) extra += 'The whole computer has broken down and does not react any more. This is the last thing it showed. ';
-  const s = now.pc.sound(), t = now.pc.text(), heard = s.seconds ? ` The sound card has played ${s.seconds} s, in the last seconds ${s.now < QUIET ? 'only silence' : 'sound, loudness ' + s.now}.` : ''; now.pic = grow(now.pc.frame()); if (!now.pc.scr.graphical) return { text: `${extra}The screen (letters, ${now.pc.scr.cols}x${now.pc.scr.rows}):\n${clean(t.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n')).trim() || '(nothing)'}${heard}` }
-  return { text: `${extra}The screen shows a picture, ${now.pc.scr.w}x${now.pc.scr.h}, attached.${heard}`, image: now.pic }
+// One night at the bench. One file nobody can open any more, and an agent that has until the morning.
+//   node agent/night.mjs FILE [NOTE]
+// NOTE is a text that came with the file. It stays sealed: the agent is only told that it exists, and it is opened at the end
+// to compare it with the screen. Everything that happens is written into OUT (or keep/FILE): log.json, the last picture of every
+// computer, and the disk of the one that could.
+import fs from 'node:fs'
+import path from 'node:path'
+import { ask, image } from './mind.mjs'
+import { Bench } from './bench.mjs'
+import { tools, described } from './tools.mjs'
+import { remember, write } from './notebook.mjs'
+import { system, first, facts, kind } from './words.mjs'
+import { short } from '../web/js/fat.js'
+
+const [, , FILE, NOTE] = process.argv, env = process.env
+const id = path.basename(FILE).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const out = env.OUT || path.join(env.KEEP || 'keep', id)
+const mine = !!env.PRIVATE // the file belongs to somebody: nothing of its content goes into the notebook
+const limits = { tries: +(env.TRIES || 14), others: +(env.CONTROLS || 3), dollars: +(env.BUDGET || 3), turns: 90 }
+
+const saved = fs.statSync(FILE).mtime
+const file = { name: path.basename(FILE), short: short(path.basename(FILE)).filter(Boolean).join('.'), bytes: fs.readFileSync(FILE), saved, date: saved.toISOString().slice(0, 10) }
+const note = NOTE ? fs.readFileSync(NOTE, 'latin1').slice(0, 2500) : ''
+
+// one night per file at a time: two of them would write into the same log
+fs.mkdirSync(out, { recursive: true })
+const lock = path.join(out, 'pid')
+if (fs.existsSync(lock) && alive(+fs.readFileSync(lock, 'utf8'))) {
+  console.log('somebody is already working on this file')
+  process.exit(1)
 }
-const close = async (how, why, said = true) => {          // said: the sentence comes from the agent itself, not from a rule here
-   if (!now) return; const n = now.n, s = now.pc.sound(); if (!now.crashed) now.pc.go(); fs.writeFileSync(path.join(OUT, `try-${n}.png`), now.shown || now.pc.picture()); if (now.frames) fs.writeFileSync(path.join(OUT, `try-${n}-sheet.png`), sheet(now.frames)); log.attempts.push({ n, phase: now.phase, name: now.name, idea: now.idea, programs: now.programs, setup: now.setup, keys: now.keys, result: how, why, screen: clean(now.pc.text()).trim().slice(0, 700), sound: s, seconds: Math.round((Date.now() - now.t) / 1000), ...(!said && { cut: true }) }); await Promise.race([now.pc.stop(), rest(1500)]).catch(() => {}); now = null; save() }
-const TOOLS = {
-  browse: ['Look into a folder, or read a text file, at one of the places.', { url: 'string' }, async a => ({ text: await browse(a.url) })],
-  get: ['Fetch a package from one of the places onto the bench. It is unpacked by itself. "as" is a short name for it, one word.', { url: 'string', as: 'string' }, async a => { const b = await get(a.url), as = a.as.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'PROG', files = unpack(a.url.split('/').pop(), b); bench.set(as, { url: a.url, files, bytes: b.length }); return { text: `On the bench as ${as}: ${files.length} files. ${files.slice(0, 60).map(f => f.path + ' ' + f.data.length).join(', ')}` } }],
-  read: ['Read a text on the bench, such as a manual or a readme. "file" is NAME/FILE as listed by get. "find": a word to look for, or empty for the beginning.', { file: 'string', find: 'string' }, async a => { const [as, ...r] = String(a.file).toUpperCase().split('/'), f = bench.get(as)?.files.find(f => f.path === r.join('/')); if (!f) throw Error('no such file on the bench'); const t = clean(Buffer.from(f.data).toString('latin1').replace(/\r/g, '')); if (!a.find) return { text: t.slice(0, 5000) }; const at = [...t.toLowerCase().matchAll(new RegExp(String(a.find).toLowerCase().replace(/[^a-z0-9 ]/g, '.'), 'g'))].slice(0, 5).map(m => t.slice(Math.max(0, m.index - 250), m.index + 550)); return { text: at.join('\n[...]\n') || 'that word is not in it' } }],
-  build: ['Build a new computer: DOS on a hard disk, your programs in C:\\NAME, the old file on the floppy in drive A:. Ends the attempt before, if one is open. "name": what would stand on its label, only program and version, at most 24 letters, such as "Doom 1.8". "idea" is one short sentence: what you think will open the file and why.', { name: 'string', idea: 'string', programs: 'array', expanded_memory: 'boolean', mouse: 'boolean' }, async a => {
-    if (now) await close('failed', 'given up for the next idea', false); if (tries >= MAX) return { text: kept ? 'No attempts left tonight. Use good_night.' : 'No attempts left tonight. Use give_up.' }; if (phase === 'recipe') return { text: 'First the recipe.' }; const list = (a.programs || []).map(p => String(p).toUpperCase()); for (const p of list) if (!bench.has(p)) throw Error(`${p} is not on the bench. There: ${[...bench.keys()].join(', ') || 'nothing yet'}`)
-    const files = list.flatMap(p => bench.get(p).files.map(f => ({ ...f, path: p + '/' + f.path }))), total = files.reduce((s, f) => s + f.data.length, 0); tries++; const setup = { ems: !!a.expanded_memory, mouse: !!a.mouse, mb: Math.max(20, Math.ceil(total / 1e6 * 1.6 + 6)) }, disk = dos({ files, ...setup }), pc = await computer({ disk, floppy: disketteOf() })
-    now = { n: tries, phase, name: String(a.name || '').slice(0, 40), idea: a.idea, programs: list.map(p => ({ as: p, url: bench.get(p).url })), setup, pc, keys: [], moves: 0, t: Date.now(), disk }; await pc.until(s => /C:\\>/.test(s)); await rest(250); const l = await look(`Computer ${tries} is running. `); pc.pause(); return l }],
-  type: ['Type on the keyboard. \\n is Enter; a line without it at its end stands there and is not sent. Then see the screen after "wait" seconds (1 to 60).', { text: 'string', wait: 'number' }, a => act(async () => { const s = String(a.text).replaceAll('\\n', '\n'); await now.pc.type(s); now.keys.push({ type: s, wait: a.wait }) }, a.wait, /\n$/.test(String(a.text).replaceAll('\\n', '\n')) ? '' : 'The last line has not been sent, Enter was not pressed after it. ')],
-  press: ['Press one key or a combination like enter, esc, f3, alt+f, ctrl+c, down, space, y. Then see the screen after "wait" seconds.', { key: 'string', wait: 'number' }, a => act(async () => { await now.pc.press(a.key); now.keys.push({ press: a.key, wait: a.wait }) }, a.wait)],
-  picture: ['See the screen as a picture instead of letters (colours, highlighted menu lines).', {}, async () => { if (!now) throw Error('no computer is running'); return { text: 'The screen as a picture, attached.', image: grow(now.pc.frame()) } }],
-  watch: ['For things that move or pass quickly: let the computer run and get nine pictures on one sheet, in reading order, taken evenly over "seconds" (3 to 45).', { seconds: 'number' }, async a => { if (!now) throw Error('no computer is running'); const s = Math.min(45, Math.max(3, +a.seconds || 9)), f = []; now.pc.go(); for (let i = 0; i < 9; i++) { await rest(s * 1000 / 9); f.push(now.pc.frame()) } const l = await look(`Nine pictures, one every ${(s / 9).toFixed(1)} s, from top left to bottom right, attached. After them: `); now.pc.pause(); now.frames = f; now.keys.push({ wait: s }); return { text: l.text.replace(', attached.', '.'), image: sheet(f) } }],
-  wait: ['Let the computer run and look again after "seconds" (1 to 60).', { seconds: 'number' }, a => act(async () => { now.keys.push({ wait: a.seconds }) }, a.seconds)],
-  failed: ['This computer cannot open the file. Say what happened on the screen in one short plain sentence, for the notebook. "picture": 1 to 9 if one of the nine pictures of the last sheet shows the failure best, 0 for the screen as it stands.', { why: 'string', picture: 'integer' }, async a => { if (!now) throw Error('no computer is running'); const p = now.frames?.[a.picture - 1]; if (p) now.shown = png(p); await close('failed', a.why); if (phase === 'controls') return after(); return { text: `Noted and thrown away. ${MAX - tries} attempts left.` } }],
-  opened: ['The file is open and you can prove it with one screen. "facts": two to six short facts that can be read on exactly this screen (a title, a name, a number, a sentence), nothing that was on another screen and nothing about the program. "proof": one sentence for the notebook. "picture": 1 to 9 if the proof is on one of the nine pictures of the last sheet, 0 for the screen as it stands. "heard": true if the file is something to listen to; then the sound card must really be playing it at this moment.', { facts: 'array', proof: 'string', picture: 'integer', heard: 'boolean' }, async a => { if (!now) throw Error('no computer is running'); if (a.heard && now.pc.sound().now < QUIET) return { text: 'Not proven. The sound card has played nothing but silence in the last seconds.' }; const p = now.frames?.[a.picture - 1]; now.shown = p ? png(p) : now.pc.picture(); const seen = await witness((a.facts || []).join('\n') || a.proof, grow(p || now.pc.frame()), now.pc.scr.graphical || p ? '' : now.pc.text()); if (!seen.agree) { log.steps.push({ at: Math.round((Date.now() - began) / 1000), witness: seen }); return { text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\n${note ? 'It was held against the sealed note' : 'It was held against your claim'}: ${seen.facts.filter(f => f.verdict === 'same').length} facts agree, ${seen.facts.filter(f => f.verdict === 'different').length} are different, ${seen.facts.filter(f => f.verdict === 'not shown').length} cannot be seen there.${seen.own && seen.own.length < 2 ? ' Almost nothing on it comes from the file itself, it could be any other file.' : ''} Either the screen with the proof comes at another moment, or this computer shows the file wrongly.` } } const w = now; if (phase === 'controls') { await close('opened', a.proof); return after() }
-    fs.writeFileSync(path.join(OUT, 'opened.png'), w.shown); kept = { name: w.name, proof: a.proof, heard: !!a.heard, shot: w.shown, frame: p || w.pc.frame(), witness: seen, n: w.n, idea: w.idea, programs: w.programs, setup: w.setup, keys: w.keys, disk: w.disk }; await close('opened', a.proof); phase = 'recipe'; return { text: `It is open, and somebody who only saw the screen agrees${note ? ' and so does the sealed note' : ''}. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero.` } }],
-  recipe: ['The shortest list of steps that opens the file on a fresh copy of the computer. Every step has one of: "type" (text, \\n is Enter), "press" (a key), and always "wait" (seconds to wait after it).', { steps: 'steps' }, async a => {
-    if (phase !== 'recipe') return { text: 'The recipe comes after "opened".' }
-    const steps = (a.steps || []).slice(0, 40), pc = await computer({ disk: kept.disk, floppy: disketteOf() }), t = Date.now(); let hit = null, best = 1
-    const eye = setInterval(() => { const u = unlike(pc.frame(), kept.frame); best = Math.min(best, u); if (hit === null && u < SAME) hit = (Date.now() - t) / 1000 }, 250)
-    await pc.until(s => /C:\\>/.test(s)); await rest(300)
-    for (const s of steps) { if (s.type) await pc.type(String(s.type).replaceAll('\\n', '\n')); if (s.press) await pc.press(s.press); for (let w = Math.min(60, Math.max(.3, +s.wait || 1)); w > 0 && hit === null; w -= .25) await rest(250) }
-    for (let i = 0; i < 240 && hit === null; i++) await rest(250)
-    let loud = 1; if (hit !== null && kept.heard) { await rest(3500); loud = pc.sound().now }
-    clearInterval(eye); const screen = clean(pc.text()).trim(); await pc.stop()
-    if (loud < QUIET) return { text: 'The replay showed the same picture, but nothing was heard. Write a better recipe.' }
-    if (hit === null) return { text: `The replay never showed the proof picture again (closest ${(100 - best * 100).toFixed(0)} % the same). At the end the screen said: ${screen.slice(0, 600) || '(a picture)'}\nWrite a better recipe.` }
-    fs.writeFileSync(path.join(OUT, 'disk.img.gz'), zlib.gzipSync(kept.disk, { level: 9 })); log.kept = { ...kept, disk: undefined, shot: undefined, frame: undefined, keys: undefined, recipe: steps, replay: { after: +hit.toFixed(1), same: +(100 - best * 100).toFixed(2) } }; phase = 'controls'; save(); say(`  replayed from zero: the same picture after ${hit.toFixed(1)} s`)
-    return { text: `Replayed from zero, and after ${hit.toFixed(0)} s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build ${CONTROLS} other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with "failed" or "opened" and one plain sentence about what happened on the screen. Then settle the permission and say good_night.` } }],
-  permission: ['Before a computer may stay on the shelf: where do the makers of its program say that it may be passed on? "file" is NAME/FILE on the bench, "words" their exact words (one sentence, copied from there). If nothing in the package allows it, leave "words" empty; then the computer is kept only for the owner of this file.', { file: 'string', words: 'string' }, async a => {
-    if (!kept) return { text: 'That comes after the recipe.' }; const plain = t => String(t).replace(/[^\x20-\x7e]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(), words = plain(a.words), [as, ...r] = String(a.file).toUpperCase().split('/'), f = bench.get(as)?.files.find(f => f.path === r.join('/'))
-    const from = p => new URL(p).pathname.split('/').slice(0, 3).join('/'), its = kept.programs.some(p => p.as === as || (bench.get(as)?.files.length === 1 && from(p.url) === from(bench.get(as).url)))
-    if (words && f && !its) return { text: 'That is the package of another computer. The words have to come from the one that is kept, or from the place it came from.' }
-    if (words && (!f || words.length < 12 || !plain(Buffer.from(f.data).toString('latin1')).includes(words))) return { text: 'Those words do not stand in that file. Copy them exactly, or leave them empty.' }
-    log.kept.permission = words ? { file: `${as}/${r.join('/')}`, words: String(a.words).replace(/\s+/g, ' ').trim() } : null; save(); return { text: words ? 'Checked, the words stand there. This computer may stay on the shelf.' : 'Noted. This computer is kept only for the owner of the file.' } }],
-  good_night: ['The file is open, the recipe is kept, the permission is settled and the other computers have been tried. "learned": one or two sentences for the notebook that will help with the next file: about this kind of file and the programs, nothing about what this file says.', { learned: 'string' }, async a => { if (!kept || phase !== 'controls') return { text: 'Not yet.' }; if (log.kept.permission === undefined) return { text: 'First settle the permission.' }; if (controls + (now ? 1 : 0) < Math.min(2, CONTROLS) && tries < MAX) return { text: 'One more computer first, a different one.' }; if (now) await close('failed', 'closed for the night', false); done = { opened: true, learned: a.learned }; return { text: 'Good night.' } }],
-  give_up: ['Nothing on this bench can open it tonight. Say what is missing.', { why: 'string' }, async a => { if (now) await close('failed', a.why); done = { gave_up: a.why }; return { text: 'Noted.' } }],
+fs.writeFileSync(lock, String(process.pid))
+process.on('exit', () => fs.rmSync(lock, { force: true }))
+function alive(pid) {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch {
+    return false
+  }
 }
-const CONTROLS = +(process.env.CONTROLS || 3), disketteOf = () => floppy([{ path: NAME, data: new Uint8Array(bytes), date: fs.statSync(FILE).mtime }]), after = () => ({ text: ++controls >= CONTROLS ? 'Noted. That is enough proof. Settle the permission if you have not, then say good_night.' : `Noted. ${CONTROLS - controls} more, a different kind of computer than the ones before.` })
-async function act(f, s, extra = '') { if (!now) throw Error('no computer is running, build one first'); if (++now.moves % 12 === 0) extra += `(${now.moves} steps on this computer now. If it does not show the file as its maker left it, note why and change the computer.) `; now.pc.go(); await f(); await rest(Math.min(60, Math.max(.5, +s || 1.5)) * 1000); const l = await look(extra); now.pc.pause(); return l }
-// Somebody who only sees the picture, not the hopes. With a sealed note, every fact in it is held against the screen, one by one:
-// in its first night this agent believed a wrong computer, and a witness who was asked for one word believed it too.
-async function witness(claim, shot, letters) {
-  const r = await ask([{ role: 'user', content: [{ type: 'text', text: 'This is the screen of an old computer. Write down what it shows, with every number, name and headline that can be read. Do not guess and do not interpret.' }, { type: 'image_url', image_url: { url: 'data:image/png;base64,' + shot.toString('base64') } }] }], null, 500); log.cost += r.cost
-  const task = note ? `A note was sealed when the old file was made. This is what it says:\n${note}\n\nSomebody else looked at the screen of a computer that is said to show the content of that file, and wrote down:\n${r.text}\n\nTake every fact in the note that a screen could show (numbers, times, names, titles). For each one say whether the screen says the same, says something else, or does not show it.` : `Somebody claims that these things stand on the screen of an old computer:\n${claim}\n\nSomebody else, who only saw the screen, wrote down:\n${r.text}\n\nTake every line of the claim. For each one say whether what was written down says the same, says something else, or does not show it.`
-  const v = await ask([{ role: 'user', content: task }], [{ type: 'function', function: { name: 'compare', description: 'the comparison, fact by fact', parameters: { type: 'object', properties: { facts: { type: 'array', items: { type: 'object', properties: { fact: { type: 'string' }, verdict: { type: 'string', enum: ['same', 'different', 'not shown'] } }, required: ['fact', 'verdict'] } }, summary: { type: 'string', description: 'one short sentence' } }, required: ['facts', 'summary'] } } }], 900, 'compare'); log.cost += v.cost
-  // without a note the file has to speak for itself: words on the screen that stand in its bytes, and not in the program that shows them
-  const raw = bytes.toString('latin1').toLowerCase(), prog = now.programs.map(p => bench.get(p.as)?.files.filter(f => Buffer.compare(Buffer.from(f.data), bytes)).map(f => Buffer.from(f.data).toString('latin1').toLowerCase()).join('\0') || '').join('\0'), own = note ? [] : [...new Set(((letters || '') + ' ' + r.text).toLowerCase().match(/[a-z0-9]{4,}/g) || [])].filter(w => raw.includes(w) && !prog.includes(w))
-  let c = { facts: [], summary: 'no answer' }; try { c = JSON.parse(v.calls[0].function.arguments) } catch {} const n = k => c.facts.filter(f => f.verdict === k).length, agree = !n('different') && (note ? n('same') >= 3 : n('same') >= 2 && n('same') >= n('not shown') && own.length >= 2)
-  say(`  witness: ${n('same')} the same, ${n('different')} different, ${n('not shown')} not shown. ${c.summary}${note ? '' : ` From the file itself: ${own.slice(0, 12).join(', ') || 'nothing'}`}`); return { agree, sees: r.text, facts: c.facts, summary: c.summary, own: own.slice(0, 40) }
-}
-const SYSTEM = `You open old computer files that nothing opens any more. You do not convert them. You find out what made the file and build the computer that still can: a PC with DOS, the right old program, the right version of it.
-You work alone at night. You have one bench, ${MAX} attempts, and these places that still give old programs away with their makers' permission. Nothing else is allowed:
-${SHOPS.map(([u, w]) => `- ${u}\n  ${w}`).join('\n')}
-How you work:
-- Look at the bytes first and say what they tell you. Versions matter: some files only open in exactly the version that made them.
-- As soon as the proof stands on the screen, say opened. Do not start it again to be sure, the recipe is replayed from zero anyway.
-- Keys go to the program that is running. A command typed while a game is still running does not reach DOS.
-- One idea per computer. When it fails, read what the screen says, note why, and change something. A failure that says why is worth more than a guess.
-- Programs of that time are picky: names have 8 letters and 3 after the dot, some want the file on C: beside them, some read a file name as options, some want expanded memory or a mouse.
-- Prefer programs whose own texts say that they may be copied and passed on (freeware, shareware, open source). Look for those words in the package before you spend an attempt on it.
-- Before you build, say to yourself which version the bytes point to and how sure you are.
-- A program that takes the file is not yet the right one. Ask whether what you see is what a person would have made: a recording in which somebody runs into walls, a text full of strange signs, a song that is only noise mean the wrong version. Then do not repair it with keys, change the computer.
-- What you remember about versions can be wrong. Look into the texts beside the packages, and let the old programs themselves tell you.
-- Read the small messages at the edge of the screen too. "Style sheet not available" or "font missing" means that you do not yet see the file as its maker left it: find the missing piece in the package and lay it where the file looks for it.
-- A song is open when it can be heard, not when its title stands on the screen. A player that shows the title and plays silence or noise has not opened it.
-- Do not say it is open because no error came. Say it when the content is on the screen and you can prove it.
-Before every step say in one plain sentence what you think. No lists, no headings.`
-// what earlier nights taught, as far as it sounds like this file; without the notebook the night begins with an empty head
-const kind = `a file of the type .${path.extname(FILE).slice(1).toUpperCase() || '(none)'}, its first bytes ${[...bytes.subarray(0, 8)].map(x => x.toString(16).padStart(2, '0')).join(' ')} (${clean(bytes.subarray(0, 48).toString('latin1')).replace(/\n/g, '.')})`
-log.remembered = process.env.FORGET ? [] : (await remember(kind, 6).catch(e => { say('  no notebook tonight:', e.message); return [] })).filter(n => n.near > .3); for (const n of log.remembered) say('  remembered:', n.near, n.text.slice(0, 160))
-const memory = log.remembered.length ? `\n\nFrom your notebook, written after earlier nights. It may help, and it may be about something else:\n${log.remembered.map(n => '- ' + n.text).join('\n')}` : ''
-const talk = [{ role: 'system', content: SYSTEM }, { role: 'user', content: `The file for tonight:\n${facts()}${note ? '\n\nA note came with the file. It stays sealed until you say the file is open, then somebody else compares.' : ''}${memory}` }], spec = Object.entries(TOOLS).map(([name, [description, args]]) => ({ type: 'function', function: { name, description, parameters: { type: 'object', properties: Object.fromEntries(Object.entries(args).map(([k, t]) => [k, t === 'array' ? { type: 'array', items: { type: 'string' } } : t === 'steps' ? { type: 'array', items: { type: 'object', properties: { type: { type: 'string' }, press: { type: 'string' }, wait: { type: 'number' } }, required: ['wait'] } } : { type: t }])), required: Object.keys(args).filter(k => !['expanded_memory', 'mouse', 'find', 'picture', 'heard'].includes(k)) } } }))
+
+const began = Date.now(), clock = () => Math.round((Date.now() - began) / 1000)
+const say = (...a) => console.log(String(clock()).padStart(4) + 's', ...a)
+const line = (s, most) => String(s).replace(/\s+/g, ' ').slice(0, most)
+const log = { file: file.name, size: file.bytes.length, date: file.date, began: new Date().toISOString(), note, steps: [], attempts: [], cost: 0, tokens: [0, 0, 0] }
+const save = () => fs.writeFileSync(path.join(out, 'log.json'), JSON.stringify(log, null, 1))
+
+const bench = new Bench(file, out, log)
+const night = { file, note, out, log, bench, limits, say, clock, phase: 'search', kept: null, done: null, others: 0 }
+const table = tools(night), spec = described(table)
+
 // an old program can bring down the whole computer; that is a result, not the end of the night
-process.on('uncaughtException', e => { if (!now) throw e; now.crashed = String(e.message).slice(0, 120); say('  the computer broke down:', now.crashed) })
-say(facts().split('\n')[0])
-for (let turn = 0; turn < 90 && !done; turn++) {
-  if (log.cost > BUDGET) { if (now) await close('failed', 'the money for this file was used up', false); done = kept && log.kept ? { opened: true, learned: '' } : { gave_up: 'The money for this file was used up.' }; break }
-  let r; try { r = await ask(talk, spec, 900) } catch (e) {          // the model is gone: what is proven stays proven, everything else waits for another night
-    say(e.message); if (now) await close('failed', 'the night broke off', false); if (!log.kept) { log.broke = e.message.slice(0, 300); save(); process.exit(3) } done = { opened: true, learned: '' }; break } log.cost += r.cost; r.tokens.forEach((n, i) => log.tokens[i] += n); if (r.text) say('·', r.text.replace(/\s+/g, ' ').slice(0, 300)); talk.push(r.message); if (!r.calls.length) { talk.push({ role: 'user', content: 'Go on with one of your tools.' }); continue }
-  for (const c of r.calls) { let a = {}, l; try { a = JSON.parse(c.function.arguments || '{}') } catch {} const t = TOOLS[c.function.name]; say('>', c.function.name, JSON.stringify(a).slice(0, 200)); try { l = t ? await t[2](a) : { text: 'no such tool' } } catch (e) { l = { text: 'That did not work: ' + e.message } } say('<', l.text.replace(/\s+/g, ' ').slice(0, 240)); log.steps.push({ at: Math.round((Date.now() - began) / 1000), thought: r.text, did: c.function.name, with: a, got: l.text.slice(0, 900) }); save(); talk.push({ role: 'tool', tool_call_id: c.id, content: l.text }); if (l.image) talk.push({ role: 'user', content: [{ type: 'text', text: 'The screen:' }, { type: 'image_url', image_url: { url: 'data:image/png;base64,' + l.image.toString('base64') } }] }); if (done) break }
-  // what lies far back is not needed word for word any more. It is shortened in one go now and then, so that the model can keep the rest in mind
-  if (turn % 8 === 7) for (const m of talk.slice(2, -6)) { if (Array.isArray(m.content)) m.content = '(an older picture of the screen)'; else if (m.role === 'tool' && m.content.length > 700) m.content = m.content.slice(0, 500) + ' [...] (shortened; look again if you need the rest)' }
+process.on('uncaughtException', e => {
+  if (!bench.now && !bench.replaying) throw e
+  if (bench.now) bench.now.crashed = line(e.message, 120)
+  say('  the computer broke down:', line(e.message, 120))
+})
+
+// what earlier nights taught, as far as it sounds like this file; without the notebook the night begins with an empty head
+say(facts(file).split('\n')[0])
+log.remembered = env.FORGET ? [] : await remember(kind(file, mine), 6).catch(e => (say('  no notebook tonight:', e.message), []))
+log.remembered = log.remembered.filter(n => n.near > 0.3)
+for (const n of log.remembered) say('  remembered:', n.near, line(n.text, 160))
+
+const talk = [
+  { role: 'system', content: system(limits.tries) },
+  { role: 'user', content: first(file, note, log.remembered) },
+]
+for (let turn = 0; turn < limits.turns && !night.done; turn++) {
+  if (log.cost > limits.dollars) {
+    await stop('the money for this file was used up')
+    break
+  }
+  let said
+  try {
+    said = await ask(talk, { tools: spec, room: 900 })
+  } catch (e) {
+    say(e.message)
+    await stop('the night broke off')
+    if (!log.kept) {
+      log.broke = line(e.message, 300) // nothing is proven yet: the file waits for another night
+      save()
+      process.exit(3)
+    }
+    break
+  }
+  log.cost += said.cost
+  said.tokens.forEach((n, i) => (log.tokens[i] += n))
+  if (said.text) say('·', line(said.text, 300))
+  talk.push(said.message)
+  if (!said.calls.length) talk.push({ role: 'user', content: 'Go on with one of your tools.' })
+  for (const call of said.calls) {
+    if (night.done) break
+    await use(call, said.text)
+  }
+  if (turn % 8 === 7) shorten()
 }
-if (now) await close('failed', 'the night was over', false); log.done = done || { gave_up: 'the night was over' }; log.seconds = Math.round((Date.now() - began) / 1000); save()
-// the notebook gets what was learned, and every failure: the next night does not have to repeat them
-const page = PRIVATE ? path.basename(path.dirname(OUT)) : ID, k = log.kept, date = new Date().toISOString().slice(0, 10), notes = log.attempts.filter(t => t.phase !== 'recipe' && t.result === 'failed' && !t.cut).map(t => ({ _id: `${page}/${t.n}`, text: `${t.name} did not open ${kind}. ${t.why}`, date }))
-if (k) notes.unshift({ _id: `${page}/open`, text: `${k.name} opens ${kind}. It comes from ${k.programs.map(p => p.url).join(' and ')}. Expanded memory ${k.setup.ems ? 'on' : 'off'}, mouse ${k.setup.mouse ? 'on' : 'off'}. ${PRIVATE ? '' : 'What to type: ' + k.recipe.map(s => s.type || `(${s.press})`).join(' ').replace(/\s+/g, ' ')}`, date }); if (log.done.learned) notes.unshift({ _id: `${page}/learned`, text: log.done.learned, date })
-await write(notes).then(() => say(`  ${notes.length} notes in the notebook`), e => say('  the notebook did not take it:', e.message))
-say(JSON.stringify(log.done).slice(0, 700), 'cost $' + log.cost.toFixed(4)); process.exit(0)
+if (!night.done) await stop('the night was over')
+log.done = night.done
+log.seconds = clock()
+delete log.now
+delete log.thought
+save()
+await learn()
+say(line(JSON.stringify(log.done), 700), 'cost $' + log.cost.toFixed(4))
+process.exit(0)
+
+async function use(call, thought) {
+  const name = call.function.name
+  let a = {}, got
+  try {
+    a = JSON.parse(call.function.arguments || '{}')
+  } catch {}
+  say('>', name, JSON.stringify(a).slice(0, 200))
+  log.thought = thought
+  save()
+  try {
+    got = table[name] ? await table[name].run(a) : { text: 'no such tool' }
+  } catch (e) {
+    got = { text: 'That did not work: ' + e.message }
+  }
+  say('<', line(got.text, 240))
+  log.steps.push({ at: clock(), thought, did: name, with: a, got: got.text.slice(0, 900) })
+  save()
+  talk.push({ role: 'tool', tool_call_id: call.id, content: got.text })
+  if (got.image) talk.push({ role: 'user', content: [{ type: 'text', text: 'The screen:' }, image(got.image)] })
+}
+
+// What lies far back is not needed word for word any more. It is shortened in one go now and then, not at every turn,
+// so that the model can keep the rest of the talk in its cache.
+function shorten() {
+  for (const m of talk.slice(2, -6)) {
+    if (Array.isArray(m.content)) m.content = '(an older picture of the screen)'
+    else if (m.role === 'tool' && m.content.length > 700) m.content = m.content.slice(0, 500) + ' [...] (shortened; look again if you need the rest)'
+  }
+}
+
+// the night ends without the agent: what is proven stays proven
+async function stop(why) {
+  await bench.close('failed', why, false)
+  night.done = log.kept ? { opened: true, learned: '' } : { gave_up: why[0].toUpperCase() + why.slice(1) + '.' }
+}
+
+// The notebook gets what was learned, and every failure, so that the next night does not have to repeat it.
+async function learn() {
+  const page = mine ? path.basename(path.dirname(path.resolve(out))) : id, what = kind(file, mine), date = new Date().toISOString().slice(0, 10), k = log.kept
+  const notes = []
+  if (log.done.learned) notes.push({ _id: `${page}/learned`, text: log.done.learned, date })
+  if (k) {
+    const typed = mine ? '' : ' What to type: ' + k.recipe.map(s => s.type || `(${s.press})`).join(' ').replace(/\s+/g, ' ')
+    notes.push({ _id: `${page}/open`, text: `${k.name} opens ${what}. It comes from ${k.programs.map(p => p.url).join(' and ')}. Expanded memory ${k.setup.ems ? 'on' : 'off'}, mouse ${k.setup.mouse ? 'on' : 'off'}.${typed}`, date })
+  }
+  for (const t of log.attempts) if (t.result === 'failed' && !t.cut) notes.push({ _id: `${page}/${t.n}`, text: `${t.name} did not open ${what}.${mine ? '' : ' ' + t.why}`, date })
+  await write(notes).then(
+    () => say(`  ${notes.length} notes in the notebook`),
+    e => say('  the notebook did not take it:', e.message),
+  )
+}

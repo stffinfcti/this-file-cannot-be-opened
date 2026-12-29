@@ -7,7 +7,7 @@ import { Tube } from './tube.js'
 import { floppy } from './fat.js'
 import { unlike, SAME } from './same.js'
 import { night, shelf } from './below.js'
-import { yours } from './yours.js'
+import { yours, fromNight } from './yours.js'
 
 const $ = s => document.querySelector(s)
 const stage = $('#stage'), set = $('#set'), film = $('#film'), still = $('#still'), glow = $('#glow'), head = $('#head'), lead = $('#lead'), acts = $('#acts'), note = $('#note')
@@ -70,9 +70,9 @@ function offer(...list) { acts.replaceChildren(...list); acts.classList.toggle('
 // ---- from a closed file to an open one
 export async function show(f, { straight = false } = {}) {
   m?.off(); m = null; picture = null; on = onTarget = 0; file = f; hands(false)
-  stage.className = 'closed'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0
+  stage.className = straight && !f.film ? 'building' : 'closed'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0
   headline(f.closed || 'This file cannot be opened.'); lead.innerHTML = f.lead
-  offer(button('Build the computer that can', build, 'main'))
+  offer(...(straight ? [] : [button('Build the computer that can', build, 'main')]))
   await dress()
   partsFor(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
   night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
@@ -103,7 +103,7 @@ async function start(f, wrong = null) {
   if (file !== f) return mine.off()
   m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = $('#loud').hidden = false
   if (wrong) { say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main'), ...nextButtons()) ; return }
-  const goal = f.proof && await flat(f.proof)
+  const goal = f.proof && await shot(f.proof)
   if (goal) watch(f, mine, goal)
   const all = await follow(m, f.steps, s => { if (s.open) headline('This file is open.', true); if (s.say) say(s.say) })
   if (!goal && all) opened(f)
@@ -115,10 +115,6 @@ async function watch(f, mine, goal) {
   if (mine.dead) return
   await rest(600); if (!f.play) { mine.held = true; mine.pause() }
   opened(f)
-}
-async function flat(url) {
-  const b = await createImageBitmap(await (await fetch(url)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d')
-  c.drawImage(b, 0, 0); return { w: b.width, h: b.height, data: c.getImageData(0, 0, b.width, b.height).data }
 }
 
 function opened(f) {
@@ -139,6 +135,53 @@ async function keep(e) {
 }
 function again(f) { note.hidden = true; offer(); start(f) }
 
+// ---- a file that is with the agent: the big computer shows what the one on the Sprite shows
+const safe = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`
+
+async function visit(id) {
+  const ask = () => fetch('api/file/' + id, { cache: 'no-store' }).then(r => r.json()).catch(() => null)
+  const s = await ask(); if (!s || s.error) return
+  m?.off(); m = null; picture = null; on = onTarget = 0; hands(false)
+  const f = file = { ...SHELF[0], film: false, disk: null, night: null, name: s.name, visit: id }
+  stage.className = 'visit'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0; lead.innerHTML = ''; offer(); night(f)
+  scrollTo({ top: 0, behavior: 'instant' }); headline('This file cannot be opened. Yet.'); head.className = 'r35'; head.innerHTML = head.innerHTML.replace(' Yet', '<br>Yet')
+  await dress(); still.src = pic('.jpg')
+  for (let now = s; file === f; now = await ask() || now) {
+    if (now.kept || now.state === 'done') { await judged(f, id, now); while (now.state === 'working' && file === f) { await rest(4000); now = await ask() || now; if (now.state === 'done' && file === f) night(f) } return }
+    if (now.state === 'working') {
+      say(now.thought ? `“${safe(now.thought)}”` : `The agent is looking at ${safe(now.name)}.`)
+      acts.replaceChildren(tried(now)); acts.classList.remove('gone')
+      const p = now.now && await shot(`api/file/${id}/now.png?${now.steps}-${Date.now()}`); if (file !== f) return
+      if (p) { picture = p; tube.picture(p) }
+      onTarget = p ? 1 : 0
+    } else {
+      onTarget = 0
+      say(`${safe(now.name)} is with the agent. ${now.soon ? `${now.before > 0 ? many(now.before, 'file is', 'files are') + ' before it.' : 'It is next.'}` : 'It starts at three at night, New York time.'} Keep this link and come back whenever you like.`)
+      if (!acts.querySelector('button')) offer(copy())
+    }
+    await rest(1000)
+  }
+}
+const copy = () => button('Copy the link', e => { navigator.clipboard?.writeText(location.href); e.target.textContent = 'Copied' })
+function tried(s) {          // the computers of this night, the last one still running
+  const l = document.createElement('ol'); l.className = 'tried'
+  for (const t of [...s.tries.filter(t => t.n !== s.now?.n), ...(s.now ? [s.now] : [])]) l.append(Object.assign(document.createElement('li'), { innerHTML: `${safe(t.name)} <span>${t.result ? (t.result === 'opened' ? 'could' : 'could not') : t.again ? 'once more, from zero' : 'is trying'}</span>` }))
+  return l
+}
+async function judged(f, id, s) {
+  const p = await shot(`api/file/${id}/${s.kept ? 'opened' : 'try-' + s.tries.at(-1)?.n}.png`); if (file !== f) return
+  if (p) { picture = p; tube.picture(p); onTarget = 1 }
+  f.night = 'api/file/' + id; f.kept = !!s.kept; night(f)
+  const how = button(s.kept ? 'How it got there' : 'What was tried', () => $('#night').scrollIntoView())
+  if (!s.kept) { headline('This file is still closed.'); head.className = 'r20'; say(safe(s.gave_up || 'The agent found nothing that opens it.')); return offer(how) }
+  headline('This file is open.', true); say(safe(s.kept.proof))
+  offer(button('Switch it on', () => show(fromNight(SHELF[0], id, s), { straight: true }), 'main'), how)
+}
+async function shot(url) {
+  try { const b = await createImageBitmap(await (await fetch(url)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d'); c.drawImage(b, 0, 0); return { w: b.width, h: b.height, data: c.getImageData(0, 0, b.width, b.height).data } } catch { return null }
+}
+
 // ---- the visitor's own hands
 function hands(yes) { m?.hands(yes); stage.classList.toggle('typing', yes) }
 function takeOver() {
@@ -158,7 +201,11 @@ $('#full').onclick = () => { big.open = true; big.el.hidden = false; takeOver();
 $('#loud').onclick = e => { volume(!loud); e.target.textContent = loud ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', loud) }
 $('#small').onclick = () => { big.open = false; big.el.hidden = true; hands(false) }
 
-fit(); await show(SHELF[0]); yours({ shelf: SHELF, live: !location.hostname.endsWith('github.io'), open: f => { stage.scrollIntoView(); show(f, { straight: true }) } })
- requestAnimationFrame(paint)
+const live = !location.hostname.endsWith('github.io'), wanted = () => live && /^#night=([\w-]{16})$/.exec(location.hash)?.[1]
+addEventListener('hashchange', () => wanted() && visit(wanted()))
+fit(); requestAnimationFrame(paint)
+if (wanted()) visit(wanted()); else await show(SHELF[0])
+shelf(SHELF, SHELF.find(x => x.id === file?.id && !file.visit), x => { stage.scrollIntoView(); show(x) })
+yours({ shelf: SHELF, live, open: f => { stage.scrollIntoView(); show(f, { straight: true }) } })
 document.body.dataset.ready = '1'
 Object.assign(window, { still_: { get m() { return m }, get tube() { return tube }, get file() { return file }, show, SHELF } })

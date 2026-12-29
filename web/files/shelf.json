@@ -62,7 +62,9 @@
     }
    ],
    "done": "Doom plays the keys that were pressed back then. If somebody runs into walls, the recording was made for another level or another version."
-  }
+  },
+  "story": "In its first night the agent was fooled. It gave the file to Doom 1.1, which took it without a word and showed somebody stumbling through the level, and the agent believed it. Since then a second model has to say what it sees, and a note that came with a file stays sealed until the very end. This is the night after that.",
+  "may": "The package itself says nothing about passing it on, so the agent kept this computer for its owner only. It is here because id Software’s licence for the free episode says: “you may make copies of the Software to give to other persons.”"
  },
  {
   "id": "donkey",
@@ -131,7 +133,7 @@
    "mouse": true,
    "mb": 20
   },
-  "lead": "OCTOBER.DOC, saved on October 4, 1990. It is a Word document, and Word itself does not understand it any more.",
+  "lead": "OCTOBER.DOC, saved on October 4, 1990. It is a Word document, but it is so old that today’s Word cannot read it.",
   "says": [
    [
     0.35,

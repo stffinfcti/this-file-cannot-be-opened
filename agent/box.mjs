@@ -1,10 +1,10 @@
 // The owner's Box: one folder called "Old files". Whatever lies in it in the evening is on the bench at night,
 // and in the morning a folder with the open file lies beside it. Reached through Fly's connector, so no key is on this computer.
-const URL_ = process.env.BOX_URL ?? 'http://sprite.internal/v1/gateway/box/KAA0OzuYz6pJoIosPlofFQ'
+const GATE = process.env.BOX_URL ?? 'http://sprite.internal/v1/gateway/box/KAA0OzuYz6pJoIosPlofFQ'
 export const FOLDER = 'Old files', HELP = 'How this works.txt'
 
 async function call(path, options = {}, patience = 60000) {
-  const r = await fetch(URL_ + path, { ...options, signal: AbortSignal.timeout(patience) })
+  const r = await fetch(GATE + path, { ...options, signal: AbortSignal.timeout(patience) })
   if (!r.ok) throw Object.assign(Error(`Box answered ${r.status}`), { status: r.status, said: await r.json().catch(() => ({})) })
   return r
 }
@@ -38,4 +38,4 @@ export async function lay(parent, name, data) {
   }
 }
 
-export const there = () => URL_ ? call('/2.0/users/me?fields=id', {}, 9000).then(() => true, () => false) : Promise.resolve(false)
+export const there = () => GATE ? call('/2.0/users/me?fields=id', {}, 9000).then(() => true, () => false) : Promise.resolve(false)

@@ -22,14 +22,14 @@ async function monitor(src, alt, name = 'front1995') {
 export async function night(file, tryIt) {
   const s = $('#night'); s.replaceChildren(); if (!file.night) return
   const log = await (await fetch(file.night + '/log.json')).json(), tries = log.attempts.filter(t => t.phase !== 'recipe'), good = tries.filter(t => t.result === 'opened').length, label = t => t.name || t.programs.map(p => p.as).join(' and ') || 'DOS alone'
-  s.append(el('h2', '', `${count(tries.length)} computers were built for this file. ${good === tries.length ? 'All of them' : count(good)} could open it.`))
-  s.append(el('p', 'lead', file.story || 'The agent works alone at night. It reads the first bytes, fetches old programs from the archives that still give them away, builds a PC around them and looks at the screen. This is the last thing each computer showed.'))
+  s.append(el('h2', '', `${count(tries.length)} computers were built for this file. ${good === tries.length ? 'All of them' : good ? count(good) : 'None of them'} could open it.`))
+  s.append(el('p', 'lead', file.story || 'The agent works alone. It reads the first bytes, fetches old programs from the archives that still give them away, builds a PC around them and looks at the screen. This is the last thing each computer showed.'))
   const row = el('div', 'tries'); s.append(row)
   for (const t of tries) {
     const card = el('article', t.result === 'opened' ? 'try good' : 'try'), w = file.others?.[t.n]
     card.append(await monitor(`${file.night}/try-${t.n}.png`, 'Its screen', file.front), el('h3', '', safe(label(t))), el('p', '', safe(t.result === 'opened' ? file.why || t.why : t.why)))
     if (t.result === 'opened' && t.n === log.kept?.n && log.kept.permission) card.append(el('p', 'may', `It may stay here. Its makers say in ${safe(log.kept.permission.file.split('/').pop())}: “${safe(log.kept.permission.words)}”`))
-    if (t.n === log.kept?.n && file.fetched) card.append(el('p', 'may', safe(file.fetched)))
+    if (t.n === log.kept?.n && (file.may || file.fetched)) card.append(el('p', 'may', safe(file.may || file.fetched)))
     if (w) card.append(Object.assign(el('button', 'link', 'Switch it on'), { onclick: () => tryIt(w) }))
     row.append(card)
   }
