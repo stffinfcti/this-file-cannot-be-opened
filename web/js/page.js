@@ -159,7 +159,11 @@ export async function show(f, { straight = false } = {}) {
   film.style.opacity = 0
   headline(f.closed || 'This file cannot be opened.')
   lead.innerHTML = f.lead
-  offer(...(straight ? [] : [button('Build the computer that can', build, 'main')]))
+  offer(
+    ...(straight
+      ? []
+      : [button('Build the computer that can', build, 'main'), button('Open a file of mine', () => $('#yours').scrollIntoView())]),
+  )
   await dress()
   partsFor(f.disk).catch(() => {})
   f.path && old(f.path).catch(() => {})
