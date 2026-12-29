@@ -8,7 +8,7 @@ import path from 'node:path'
 import { ask, image } from './mind.mjs'
 import { Bench } from './bench.mjs'
 import { tools, described } from './tools.mjs'
-import { remember, write } from './notebook.mjs'
+import { remember, write, lessons } from './notebook.mjs'
 import { system, first, facts, kind } from './words.mjs'
 import { short } from '../web/js/fat.js'
 
@@ -59,8 +59,8 @@ process.on('uncaughtException', e => {
 
 // what earlier nights taught, as far as it sounds like this file; without the notebook the night begins with an empty head
 say(facts(file).split('\n')[0])
-log.remembered = env.FORGET ? [] : await remember(kind(file, mine), 6).catch(e => (say('  no notebook tonight:', e.message), []))
-log.remembered = log.remembered.filter(n => n.near > 0.3)
+log.remembered = env.FORGET ? [] : await remember(kind(file, mine), 14).catch(e => (say('  no notebook tonight:', e.message), []))
+log.remembered = worth(log.remembered.filter(n => n.near > 0.4)).slice(0, 8)
 for (const n of log.remembered) say('  remembered:', n.near, line(n.text, 160))
 
 const talk = [
@@ -106,6 +106,12 @@ await learn()
 say(line(JSON.stringify(log.done), 700), 'cost $' + log.cost.toFixed(4))
 process.exit(0)
 
+// what opened a file is worth more than what did not, so it comes first
+function worth(notes) {
+  const good = n => /\/(open|learned)$/.test(n.id)
+  return [...notes.filter(good), ...notes.filter(n => !good(n))]
+}
+
 async function use(call, thought) {
   const name = call.function.name
   let a = {}, got
@@ -144,14 +150,7 @@ async function stop(why) {
 
 // The notebook gets what was learned, and every failure, so that the next night does not have to repeat it.
 async function learn() {
-  const page = mine ? path.basename(path.dirname(path.resolve(out))) : id, what = kind(file, mine), date = new Date().toISOString().slice(0, 10), k = log.kept
-  const notes = []
-  if (log.done.learned) notes.push({ _id: `${page}/learned`, text: log.done.learned, date })
-  if (k) {
-    const typed = mine ? '' : ' What to type: ' + k.recipe.map(s => s.type || `(${s.press})`).join(' ').replace(/\s+/g, ' ')
-    notes.push({ _id: `${page}/open`, text: `${k.name} opens ${what}. It comes from ${k.programs.map(p => p.url).join(' and ')}. Expanded memory ${k.setup.ems ? 'on' : 'off'}, mouse ${k.setup.mouse ? 'on' : 'off'}.${typed}`, date })
-  }
-  for (const t of log.attempts) if (t.result === 'failed' && !t.cut) notes.push({ _id: `${page}/${t.n}`, text: `${t.name} did not open ${what}.${mine ? '' : ' ' + t.why}`, date })
+  const page = mine ? path.basename(path.dirname(path.resolve(out))) : id, notes = lessons(page, kind(file, mine), log, mine)
   await write(notes).then(
     () => say(`  ${notes.length} notes in the notebook`),
     e => say('  the notebook did not take it:', e.message),

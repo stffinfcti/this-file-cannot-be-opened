@@ -1,10 +1,10 @@
 #!/bin/sh
 # deploy.sh   puts everything on the Sprite: the page, the bench, the agent. Files left by visitors and finished nights stay there untouched.
-#   ORG=... SPRITE=... URL=... server/deploy.sh [service]          or once and for all in a file called .sprite
+#   ORG=... SPRITE=... URL=... server/deploy.sh [service]          or once and for all in a file called .home
 set -eu
 export PATH="/opt/homebrew/bin:$PATH"
 cd "$(dirname "$0")/.."
-[ -f .sprite ] && . ./.sprite
+[ -f .home ] && . ./.home
 : "${ORG:?whose Sprite is it?}" "${SPRITE:?which Sprite?}" "${URL:?where will the page be?}"
 PLACE=/home/sprite/oldfile
 COPYFILE_DISABLE=1 tar --no-xattrs --exclude .DS_Store -cz agent pc web server files tools |

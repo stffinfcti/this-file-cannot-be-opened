@@ -29,3 +29,16 @@ export async function remember(about, most = 5) {
   const r = await call(PAGE + '/search', { score_by: [{ type: 'embed', fields: ['text'], query: about }, { type: 'text', fields: ['text'], query: about }], fusion: { type: 'rrf', include_scores: true }, top_k: most, include_fields: ['*'] }, 9000)
   return (r.matches || []).map(m => ({ id: m._id, text: m.text, file: m.file, near: +((m._clauses || [])[0]?.score || 0).toFixed(3) }))
 }
+
+// What a night leaves for the next ones. page: the name of the night; what: the kind of file; mine: the file belongs to somebody,
+// then only the names of the programs are written down, nothing that was typed or seen
+export function lessons(page, what, log, mine) {
+  const notes = [], date = new Date().toISOString().slice(0, 10), k = log.kept
+  if (log.done?.learned) notes.push({ _id: `${page}/learned`, text: log.done.learned, date })
+  if (k) {
+    const typed = mine ? '' : ' What to type: ' + k.recipe.map(s => s.type || `(${s.press})`).join(' ').replace(/\s+/g, ' ')
+    notes.push({ _id: `${page}/open`, text: `${k.name} opens ${what}. It comes from ${k.programs.map(p => p.url).join(' and ')}. Expanded memory ${k.setup.ems ? 'on' : 'off'}, mouse ${k.setup.mouse ? 'on' : 'off'}.${typed}`, date })
+  }
+  for (const t of log.attempts) if (t.result === 'failed' && !t.cut) notes.push({ _id: `${page}/${t.n}`, text: `${t.name} did not open ${what}.${mine ? '' : ' ' + t.why}`, date })
+  return notes
+}
