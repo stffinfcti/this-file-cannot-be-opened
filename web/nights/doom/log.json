@@ -1,0 +1,353 @@
+{
+ "file": "E1M1-010.LMP",
+ "size": 4478,
+ "date": "1995-06-24",
+ "began": "2026-12-29T15:43:08.858Z",
+ "note": "E1M1-010.LMP - Ultra Violence\n\nKills     13%\n(Items     2%)\nSecrets    0%  and Time  00:10\n\nI think 10 seconds is the optimal time for E1M1 (without cheating of\ncourse). I haven't been able to break it even with -nomonsters.\n",
+ "steps": [
+  {
+   "at": 3,
+   "thought": "I’ll inspect the Doom archive first, because the header looks like an old Doom demo recording and its version byte should determine the matching engine.",
+   "did": "browse",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/"
+   },
+   "got": "combos/\ndeathmatch/\ndocs/\ngraphics/\nhistoric/\nidstuff/\nincoming/\nlevels/\nlmps/\nmisc/\nmusic/\nnewstuff/\nprefabs/\nroguestuff/\nskins/\nsounds/\nsource/\nthemes/\nutils/\nLAST.14days\nLAST.24hours\nLAST.30days\nLAST.60days\nLAST.7days\nREADME\nREADME.INCOMING\nREADME.legal\nREADME.mirrorers\nREJECTS\nUPLTEMPL.TXT\nfullsort.gz\nls-laR.gz"
+  },
+  {
+   "at": 5,
+   "thought": "The first bytes `6d 03` indicate demo version 109, so I’ll look for the Doom 1.9 shareware package and its playback instructions.",
+   "did": "browse",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/"
+   },
+   "got": "linux/\nmac/\nnextstep/\nqnx/\nsgi/\nsun/\nwin95/\n11_19drp.exe\n11_19drp.txt\n12_19drp.exe\n12_19drp.txt\n16_19drp.exe\n16_19drp.txt\n18_19drp.exe\n18_19drp.txt\n19_udpat.exe\n19_udpat.txt\nDoomClassicBuildInstructions.txt\ndm1666sp.zip\ndm19spat.txt\ndm19spat.zip\ndmfaq66.txt\ndmfaq66.zip\ndms18_19.txt\ndms18_19.zip\ndoom-1.8.wad.gz\ndoom-1.8.wad.txt\ndoom19s.txt\ndoom19s.zip\ndoomclassic_iphone_v1.0_source.zip"
+  },
+  {
+   "at": 5,
+   "thought": "The first bytes `6d 03` indicate demo version 109, so I’ll look for the Doom 1.9 shareware package and its playback instructions.",
+   "did": "browse",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/"
+   },
+   "got": "00_index.txt\nREADME\naltdoom1.txt\naltdoom1.zip\nbbrn_src.txt\nbbrn_src.zip\nbsp11x.txt\nbsp11x.zip\ncgw_doom.txt\ncgw_doom.zip\nd2review.txt\nd2review.zip\ndd0653.txt\ndd0653.zip\nddt10b.txt\nddt10b.zip\ndeth23.txt\ndeth23.zip\ndm1666rp.txt\ndm1666rp.zip\ndm1666sw.txt\ndm1666sw.zip\ndm18rpt.txt\ndm18rpt.zip\ndm18spt.txt\ndm18spt.zip\ndm1_2rpt.txt\ndm1_2rpt.zip\ndm1_2spt.txt\ndm1_2spt.zip\ndm2_18pt.txt\ndm2_18pt.zip\ndmutils.txt\ndmutils.zip\ndoom01.txt\ndoom01.zip\ndoom02.txt\ndoom02.zip\ndoom03.txt\ndoom03.zip\ndoom04.txt\ndoom04.zip\ndoom0_2.txt\ndoom0_2.zip\ndoom0_3.txt\ndoom0_3.zip\ndoom0_4.txt\ndoom0_4.zip\ndoom0_5.txt\ndoom0_5.zip\ndoom11pt.txt\ndoom11pt.zip\ndoom14bl.txt\ndoom14bl.zip\ndoom14bt.txt\ndoom14bt.zip\ndoom15bt.txt\ndoom15bt.zip\ndoom16bt.txt\ndoom16bt.zip\ndoom1_0.txt\ndoom1_0.zip\ndoom1_1.txt\ndoom1_1.zip\ndoom1_2.txt\ndoom1_2.zip\ndoom1_25.txt\ndoom1_25.zip\ndoom_v18.txt\ndoom_v18.zip\ndoompix1.exe\ndoompix1.txt\ndoomprbt.txt\ndoomprbt."
+  },
+  {
+   "at": 8,
+   "thought": "Doom 1.9 is the strongest match for version 109, so I’ll fetch that shareware release and read its included documentation before building.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip",
+    "as": "doom19"
+   },
+   "got": "On the bench as DOOM19: 20 files. DM.DOC 6397, DM.EXE 33640, DMFAQ66A.TXT 120201, DMFAQ66B.TXT 140594, DMFAQ66C.TXT 76898, DMFAQ66D.TXT 34572, DOOM.EXE 709905, DOOM1.WAD 4196020, DWANGO.DOC 10623, DWANGO.EXE 65021, DWANGO.STR 2536, HELPME.TXT 4690, IPXSETUP.EXE 18051, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, ORDER.FRM 4617, README.TXT 21631, SERSETUP.EXE 20257, SETUP.EXE 45884"
+  },
+  {
+   "at": 9,
+   "thought": "Doom 1.9 is the strongest match for version 109, so I’ll fetch that shareware release and read its included documentation before building.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.txt",
+    "as": "doom19txt"
+   },
+   "got": "On the bench as DOOM19TX: 1 files. DOOM19S.TXT 488"
+  },
+  {
+   "at": 11,
+   "thought": "The package contains the original DOS engine and shareware WAD; I’ll confirm the release identity and the exact demo command syntax.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/README.TXT",
+    "find": "playdemo"
+   },
+   "got": "e.\n\nIF DOOM BOMBS TO DOS WITH A \"Z_MALLOC\" ERROR, YOU DON'T HAVE\nENOUGH MEMORY FOR THE MAXDEMO AMOUNT SPECIFIED!\n\nWhen you wish to stop recording, press the Q or F10 keys and both\nplayers will exit to DOS.  To play the demo back, merely type,\n\"DOOM -playdemo demoz\" and the demo will play back.  To see the\nother player, press the F12 key.  Press F12 to toggle between all\nplayers in the demo.  The TAB key will display the automap.\n\nYou can set the name of the demo file to anything you want. \"demoz\"\nwas just an example name.\n\n-------------------------------------------------------------\nRUNNING DOOM FROM THE COMMAND LINE \n-------------------------------------------------------------\nMuch of the information you give to DOOM through the SETUP \nprogram can be provided by passing program paramete"
+  },
+  {
+   "at": 11,
+   "thought": "The package contains the original DOS engine and shareware WAD; I’ll confirm the release identity and the exact demo command syntax.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19TX/DOOM19S.TXT",
+    "find": ""
+   },
+   "got": "DOOM v1.9 - Shareware\nThis is the latest and FINAL version of DOOM, version 1.9.  This version \nhas various bug fixes, includes the new DM.EXE (DeathManager) shell,\nthe new DWANGO.EXE app, rewritten SETUP.EXE and slightly modified \nSERSETUP and IPXSETUP programs. Read the DM.DOC and DWANGO.DOC on \ninformation about the new programs.  Also included is the quite awesome\nDOOM FAQ v6.666!  Read it and weep!\n\nThe IDDT network cheat bug has been fixed.  E3M9 bug has been fixed.\n\n"
+  },
+  {
+   "at": 16,
+   "thought": "The bytes and documentation agree on Doom 1.9, so I’ll build that DOS machine and play the recording directly with `-playdemo`.",
+   "did": "build",
+   "with": {
+    "idea": "Doom 1.9 shareware should play this version-109 LMP, whose skill, episode, and map bytes identify E1M1.",
+    "programs": [
+     "doom19"
+    ],
+    "expanded_memory": true,
+    "mouse": true
+   },
+   "got": "Computer 1 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 21,
+   "thought": "The machine is at DOS, so I’ll locate the installed engine and the floppy’s demo file before starting playback.",
+   "did": "type",
+   "with": {
+    "text": "dir\ndir a:\n",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            81  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nDOOM19               <DIR>  05-06-91 12:00p\n         4 file(s)        131,964 bytes\n         2 dir(s)      14,807,040 bytes free\nC:\\>dir a:\n Volume in drive A is DISK\n Volume Serial Number is 1991-1991\n\n Directory of A:\\\n\nE1M1-010 LMP         4,478  06-24-95  4:54a\n         1 file(s)          4,478 bytes\n         0 dir(s)       1,453,056 bytes free\nC:\\>"
+  },
+  {
+   "at": 39,
+   "thought": "The expected 4,478-byte file is present, so I’ll copy it beside Doom and launch the original engine with its demo-playback option.",
+   "did": "type",
+   "with": {
+    "text": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 15
+   },
+   "got": "The screen shows a picture, 320x200, attached."
+  },
+  {
+   "at": 47,
+   "thought": "The recording has already reached “HANGAR FINISHED,” which is promising, but I’ll let the counters settle so the completion statistics provide concrete proof.",
+   "did": "wait",
+   "with": {
+    "seconds": 5
+   },
+   "got": "The screen shows a picture, 320x200, attached."
+  },
+  {
+   "at": 54,
+   "thought": "The demo completes E1M1 in 10 seconds with 13% kills, 2% items, and 0% secrets, so the original Doom 1.9 engine has opened it successfully.",
+   "did": "opened",
+   "with": {
+    "picture": 0,
+    "proof": "Doom 1.9 shareware played E1M1-010.LMP to its end screen: HANGAR FINISHED, KILLS 13%, ITEMS 2%, SECRET 0%, TIME :10, PAR :30."
+   },
+   "got": "It is open, and somebody who only saw the screen agrees and so does the sealed note. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero."
+  },
+  {
+   "at": 78,
+   "thought": "I’ll record the minimal DOS commands, including enough startup and playback time to reach the verified completion screen.",
+   "did": "recipe",
+   "with": {
+    "steps": [
+     {
+      "type": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+      "wait": 20
+     }
+    ]
+   },
+   "got": "Replayed from zero, and after 22 s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build up to 3 other computers that a reasonable person would have tried for this file, such as an older and a newer version of the same program, play the same recipe and see what each does with it. Close each with \"failed\" or \"opened\". When you have seen enough, say good_night."
+  },
+  {
+   "at": 84,
+   "thought": "The replay is confirmed; I’ll now test the adjacent Doom 1.8 release to check whether the version-109 recording is genuinely version-sensitive rather than opening by luck.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.zip",
+    "as": "doom18"
+   },
+   "got": "On the bench as DOOM18: 24 files. DM.DOC 6397, DM.EXE 33640, DMFAQ66A.TXT 120201, DMFAQ66B.TXT 140594, DMFAQ66C.TXT 76898, DMFAQ66D.TXT 34572, DOOM.EXE 709865, DOOM1.WAD 4196020, DWANGO.DOC 10623, DWANGO.EXE 65021, DWANGO.STR 2536, FILE_ID.DIZ 468, HELPME.TXT 4690, IPXSETUP.EXE 18051, LICENSE.DOC 7608, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, ORDER.FRM 4617, README.TXT 59092, SERSETUP.EXE 20257, SETUP.EXE 45884, SYSOP.DOC 717, VENDOR.DOC 396"
+  },
+  {
+   "at": 85,
+   "thought": "The replay is confirmed; I’ll now test the adjacent Doom 1.8 release to check whether the version-109 recording is genuinely version-sensitive rather than opening by luck.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.txt",
+    "as": "doom18txt"
+   },
+   "got": "On the bench as DOOM18TX: 1 files. DOOM_V18.TXT 563"
+  },
+  {
+   "at": 92,
+   "thought": "Doom 1.8 uses demo version 108, one byte earlier than this file’s 109, so I’ll test it as the most reasonable older-engine alternative.",
+   "did": "build",
+   "with": {
+    "idea": "Doom 1.8 is the adjacent older release and should reveal whether its version-108 demo parser rejects this version-109 recording.",
+    "programs": [
+     "doom18"
+    ],
+    "expanded_memory": true,
+    "mouse": true
+   },
+   "got": "Computer 2 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 110,
+   "thought": "I’ll use the same copy-and-play sequence on Doom 1.8 so the comparison isolates the engine version.",
+   "did": "type",
+   "with": {
+    "text": "cd doom18\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 15
+   },
+   "got": "The screen (letters, 80x25):\nDemo is from a different game version!\nC:\\DOOM18>"
+  },
+  {
+   "at": 112,
+   "thought": "Doom 1.8 explicitly rejects the recording as being from a different game version, confirming that the 1.9 match matters.",
+   "did": "failed",
+   "with": {
+    "why": "Doom 1.8 reports “Demo is from a different game version!” for this version-109 recording."
+   },
+   "got": "Noted. 2 more if you like, or good_night."
+  },
+  {
+   "at": 115,
+   "thought": "The older engine’s explicit rejection and the successful fresh replay are enough to establish the match, so I’ll finish with the version detail for future recordings.",
+   "did": "good_night",
+   "with": {
+    "learned": "A Doom LMP beginning 6d 03 is demo format 109 and belongs to Doom 1.9; the shareware DOOM.EXE plays it with -playdemo. Doom 1.8 rejects it with “Demo is from a different game version!”, so match the demo version byte rather than treating nearby engines as interchangeable."
+   },
+   "got": "Good night."
+  }
+ ],
+ "attempts": [
+  {
+   "n": 1,
+   "phase": "search",
+   "idea": "Doom 1.9 shareware should play this version-109 LMP, whose skill, episode, and map bytes identify E1M1.",
+   "programs": [
+    {
+     "as": "DOOM19",
+     "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "dir\ndir a:\n",
+     "wait": 2
+    },
+    {
+     "type": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+     "wait": 15
+    },
+    {
+     "wait": 5
+    }
+   ],
+   "result": "opened",
+   "why": "Doom 1.9 shareware played E1M1-010.LMP to its end screen: HANGAR FINISHED, KILLS 13%, ITEMS 2%, SECRET 0%, TIME :10, PAR :30.",
+   "screen": "",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0
+   },
+   "seconds": 40
+  },
+  {
+   "n": 2,
+   "phase": "controls",
+   "idea": "Doom 1.8 is the adjacent older release and should reveal whether its version-108 demo parser rejects this version-109 recording.",
+   "programs": [
+    {
+     "as": "DOOM18",
+     "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "cd doom18\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+     "wait": 15
+    }
+   ],
+   "result": "failed",
+   "why": "Doom 1.8 reports “Demo is from a different game version!” for this version-109 recording.",
+   "screen": "Demo is from a different game version!\nC:\\DOOM18>",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0
+   },
+   "seconds": 22
+  }
+ ],
+ "cost": 0.0827784,
+ "kept": {
+  "proof": "Doom 1.9 shareware played E1M1-010.LMP to its end screen: HANGAR FINISHED, KILLS 13%, ITEMS 2%, SECRET 0%, TIME :10, PAR :30.",
+  "witness": {
+   "agree": true,
+   "sees": "HANGAR\nFINISHED\n\nKILLS 13%\nITEMS 2%\nSECRET 0%\n\nTIME :10 PAR :30",
+   "facts": [
+    {
+     "fact": "E1M1",
+     "verdict": "not shown"
+    },
+    {
+     "fact": "010.LMP",
+     "verdict": "not shown"
+    },
+    {
+     "fact": "Ultra Violence",
+     "verdict": "not shown"
+    },
+    {
+     "fact": "Kills 13%",
+     "verdict": "same"
+    },
+    {
+     "fact": "Items 2%",
+     "verdict": "same"
+    },
+    {
+     "fact": "Secrets 0%",
+     "verdict": "same"
+    },
+    {
+     "fact": "Time 00:10",
+     "verdict": "same"
+    },
+    {
+     "fact": "10 seconds is the optimal time for E1M1",
+     "verdict": "not shown"
+    },
+    {
+     "fact": "Without cheating",
+     "verdict": "not shown"
+    },
+    {
+     "fact": "Hasn't been able to break it even with -nomonsters",
+     "verdict": "not shown"
+    }
+   ],
+   "summary": "The screen matches the kills, items, secrets, and time figures, but does not show the filename, skill level, or the note's claims about optimality and play conditions."
+  },
+  "n": 1,
+  "idea": "Doom 1.9 shareware should play this version-109 LMP, whose skill, episode, and map bytes identify E1M1.",
+  "programs": [
+   {
+    "as": "DOOM19",
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip"
+   }
+  ],
+  "setup": {
+   "ems": true,
+   "mouse": true,
+   "mb": 20
+  },
+  "recipe": [
+   {
+    "type": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 20
+   }
+  ],
+  "replay": {
+   "after": 22,
+   "same": 99.98
+  }
+ },
+ "done": {
+  "opened": true,
+  "learned": "A Doom LMP beginning 6d 03 is demo format 109 and belongs to Doom 1.9; the shareware DOOM.EXE plays it with -playdemo. Doom 1.8 rejects it with “Demo is from a different game version!”, so match the demo version byte rather than treating nearby engines as interchangeable."
+ },
+ "seconds": 115
+}

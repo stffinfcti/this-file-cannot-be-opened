@@ -5,7 +5,7 @@ def mats():
     M = dict(case=mat("case", "#dcd5c3", .42, grain=.18, spot=.22), cover=mat("cover", "#d4ccb9", .5, grain=.4, grain_size=500, spot=.18), frame=mat("frame", "#d0c8b4", .46, grain=.18, spot=.2), dark=mat("dark", "#151513", .6),
              grey=mat("grey", "#8f897c", .5, grain=.2), smoke=mat("smoke", "#1b1a19", .22, coat=.6), steel=mat("steel", "#c9cbcc", .5, .55, grain=.12, grain_size=300), zinc=mat("zinc", "#c3c7c6", .5, .5, grain=.25, grain_size=120), pcb=mat("pcb", "#157a3c", .4, coat=.4),
              chip=mat("chip", "#17181a", .55), gold=mat("gold", "#c99a3a", .3, 1), white=mat("white", "#e9e5d8", .5), black=mat("black", "#0c0c0d", .45), ribbon=mat("ribbon", "#a7a49b", .6), red=mat("red", "#a8231b", .5), yellow=mat("yellow", "#d9a514", .55),
-             glass=mat("glass", "#060807", .045, spec=.6, edge=0), led=mat("led", "#39e05a", .4, emit=6), amber=mat("amber", "#ff8a12", .4, emit=5), off=mat("off", "#2b3a2d", .35), blue=mat("blue", "#1c3f8f", .5), ink=mat("ink", "#3a3833", .6), badge=mat("badge", "#23262b", .3, coat=.5))
+             glass=mat("glass", "#060807", .045, spec=.6, edge=0), led=mat("led", "#39e05a", .4, emit=6, dim="#17251a"), amber=mat("amber", "#ff8a12", .4, emit=5, dim="#241a12"), off=mat("off", "#2b3a2d", .35), blue=mat("blue", "#1c3f8f", .5), ink=mat("ink", "#3a3833", .6), badge=mat("badge", "#23262b", .3, coat=.5))
     return M
 def case(M, z0=0):
     W, Dp, H = 42, 39, 14.4; f = z0 + 1

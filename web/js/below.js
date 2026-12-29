@@ -1,0 +1,43 @@
+// Everything under the stage: the night of the file on it, the shelf, a place for the visitor's own file, and how it works.
+const $ = (s, el = document) => el.querySelector(s)
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n }
+const safe = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+const count = n => WORDS[n] || String(n)
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+const front = fetch('pic/front1995.json').then(r => r.json()).catch(() => null)
+
+// one monitor from the front, with the last thing that computer showed
+async function monitor(src, alt) {
+  const m = el('div', 'monitor'), g = await front
+  const img = Object.assign(el('img', 'shot'), { src, alt, loading: 'lazy' }), box = Object.assign(el('img', 'case'), { src: 'pic/front1995.webp', alt: '', loading: 'lazy' })
+  if (g) { const p = g.grid.flat(), x = p.map(a => a[0]), y = p.map(a => a[1]), [x0, x1, y0, y1] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; Object.assign(img.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' }) }
+  m.append(img, box); return m
+}
+
+export async function night(file, tryIt) {
+  const s = $('#night'); s.replaceChildren(); if (!file.night) return
+  const log = await (await fetch(file.night + '/log.json')).json(), tries = log.attempts.filter(t => t.phase !== 'recipe'), bad = tries.filter(t => t.result !== 'opened'), label = t => t.name || file.labels?.[t.programs.map(p => p.as).join('+')] || t.programs.map(p => p.as).join(' and ') || 'DOS alone'
+  s.append(el('h2', '', `${count(tries.length)} computers were built for this file. ${tries.length - bad.length === 1 ? 'One' : count(tries.length - bad.length)} could open it.`))
+  s.append(el('p', 'lead', file.story || 'The agent works alone at night. It reads the first bytes, fetches old programs from the archives that still give them away, builds a PC around them and looks at the screen. This is the last thing each computer showed.'))
+  const row = el('div', 'tries'); s.append(row)
+  for (const t of tries) {
+    const card = el('article', t.result === 'opened' ? 'try good' : 'try'), w = file.others?.[t.n]
+    card.append(await monitor(`${file.night}/try-${t.n}.png`, 'Its screen'), el('h3', '', safe(label(t))), el('p', '', safe(t.result === 'opened' ? file.why || t.why : t.why)))
+    if (w) card.append(Object.assign(el('button', 'link', 'Switch it on'), { onclick: () => tryIt(w) }))
+    row.append(card)
+  }
+  if (log.done?.learned) s.append(el('figure', 'learned', `<blockquote>${safe(log.done.learned)}</blockquote><figcaption>From the agent’s notebook, for the next file</figcaption>`))
+  const all = el('details', 'steps', `<summary>Read the whole night, step by step</summary>`), list = el('ol')
+  for (const x of log.steps) if (x.did) list.append(el('li', '', `<time>${clock(x.at)}</time><div>${x.thought ? `<p>${safe(x.thought)}</p>` : ''}<code>${safe(x.did)} ${safe(Object.values(x.with || {}).filter(v => typeof v !== 'object' && v !== '').join(' · ').replaceAll('\n', ' ⏎ ').slice(0, 220))}</code></div>`))
+  all.append(list); s.append(all)
+}
+
+export function shelf(files, now, open) {
+  const s = $('#shelf'); s.replaceChildren(el('h2', '', `${count(files.length)} files that are open again.`)); const row = el('div', 'cards'); s.append(row)
+  for (const f of files) {
+    const c = Object.assign(el('button', 'card' + (f === now ? ' now' : '')), { onclick: () => open(f) }); c.style.background = f.colour; c.style.backgroundImage = `url(pic/${f.id}-wide-disk.jpg)`
+    c.append(el('b', '', safe(f.name)), el('span', '', safe(f.card))); row.append(c)
+  }
+}

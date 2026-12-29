@@ -6,12 +6,12 @@ def srgb(h):
     h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1,)
 MATS = {}
-def mat(name, color="#808080", rough=.5, metal=0, grain=0, grain_size=900, spot=.0, edge=.05, coat=0, emit=0, image=None, spec=.5):
+def mat(name, color="#808080", rough=.5, metal=0, grain=0, grain_size=900, spot=.0, edge=.05, coat=0, emit=0, image=None, spec=.5, dim=None):
     if name in MATS: return MATS[name]
     m = D.materials.new(name); MATS[name] = m; m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; p = n["Principled BSDF"]
     p.inputs["Base Color"].default_value = srgb(color); p.inputs["Roughness"].default_value = rough; p.inputs["Metallic"].default_value = metal; p.inputs["Specular IOR Level"].default_value = spec
     if coat: p.inputs["Coat Weight"].default_value = coat; p.inputs["Coat Roughness"].default_value = .08
-    if emit: p.inputs["Emission Color"].default_value = srgb(color); p.inputs["Emission Strength"].default_value = emit
+    if emit: p.inputs["Emission Color"].default_value = srgb(color); p.inputs["Emission Strength"].default_value = emit; p.inputs["Base Color"].default_value = srgb(dim or color)      # dim: how a lamp looks when it is off
     co = n.new("ShaderNodeTexCoord"); col = None
     if image:
         t = n.new("ShaderNodeTexImage"); t.image = D.images.load(os.path.join(HERE, image)); t.interpolation = "Cubic"; l.new(co.outputs["UV"], t.inputs[0]); col = t.outputs[0]; l.new(col, p.inputs["Base Color"])

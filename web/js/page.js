@@ -1,0 +1,141 @@
+// The page: a photograph of a computer with a living one inside its tube.
+import { load, warm, machine, follow, rest } from './machine.js'
+import { Tube } from './tube.js'
+import { floppy } from './fat.js'
+import { unlike, SAME } from './same.js'
+import { night, shelf } from './below.js'
+import { yours } from './yours.js'
+
+const $ = s => document.querySelector(s)
+const stage = $('#stage'), set = $('#set'), film = $('#film'), still = $('#still'), glow = $('#glow'), head = $('#head'), lead = $('#lead'), acts = $('#acts'), note = $('#note')
+const SHELF = await (await fetch('files/shelf.json')).json()
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+let file = null, m = null, tube = null, shape = '', on = 0, onTarget = 0, picture = null, turn = 0, seen = true
+const big = { el: $('#big'), cv: $('#big canvas'), open: false }
+
+// ---- the photograph always fills the stage, and the computer always stays in sight
+function fit() {
+  const w = stage.clientWidth, h = stage.clientHeight, now = w / h < 0.95 ? 'tall' : 'wide', ratio = now === 'wide' ? 1.6 : 1 / 1.9
+  const W = Math.max(w, h * ratio), H = W / ratio
+  Object.assign(set.style, { width: W + 'px', height: H + 'px', left: (w - W) * (now === 'wide' ? 0.78 : 0.5) + 'px', top: (h - H) * (now === 'wide' ? 0.34 : 0.7) + 'px' })
+  if (now !== shape) { shape = now; stage.dataset.shape = now; if (file) dress() }
+}
+addEventListener('resize', fit)
+
+const pic = (name, id = file.id) => `pic/${id}-${shape}${name}`
+async function dress() {          // hang the right photograph and lay the tube over its glass
+  const my = ++turn
+  document.documentElement.style.setProperty('--c', file.colour)
+  const map = await (await fetch(pic('.json'))).json()
+  if (my !== turn) return
+  still.src = stage.classList.contains('closed') ? pic('-disk.jpg') : pic('.jpg')
+  glow.style.backgroundImage = `url(${pic('-glow.jpg')})`
+  const old = $('#tube'), cv = old.cloneNode(); old.replaceWith(cv); tube = new Tube(cv, map); picture && tube.picture(picture)
+  const [x0, y0, x1, y1] = tube.box
+  Object.assign(cv.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' })
+  cv.addEventListener('click', takeOver)
+  const photo = new Image(); photo.src = pic('.jpg'); photo.decode().then(() => my === turn && tube.photo(photo)).catch(() => {})
+  if (file.film) film.src = `film/${file.id}-${shape}.mp4`
+}
+
+// ---- the picture on the glass, and the light it throws on the plastic
+let before = performance.now()
+function paint(now) {
+  const dt = Math.min(50, now - before); before = now
+  on += Math.max(-dt / 160, Math.min(dt / 760, onTarget - on))
+  if (m && !m.dead && seen) { const p = m.screen.draw(); if (p) { picture = p; tube?.picture(p); big.open && enlarge(p) } }
+  if (tube && seen) {
+    tube.on = on; tube.draw()
+    const a = tube.avg.map(x => Math.round(255 * Math.min(1, x * on * 1.7) ** (1 / 2.2)))
+    glow.style.backgroundColor = `rgb(${a})`
+  }
+  requestAnimationFrame(paint)
+}
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (m && !m.held) seen ? m.go() : m.pause() }, { threshold: 0.02 }).observe(stage)
+document.addEventListener('visibilitychange', () => { if (m && !m.held) document.hidden || !seen ? m.pause() : m.go() })
+
+// ---- words
+async function say(text) { if (lead.innerHTML === text) return; lead.classList.add('gone'); await rest(calm ? 0 : 200); lead.innerHTML = text; lead.classList.remove('gone') }
+async function headline(text, clear) {      // a broken headline becomes readable, step by step
+  if (!clear) { head.className = 'r50'; head.textContent = text; return }
+  for (const r of calm ? [''] : ['r50', 'r35', 'r20', '']) { head.className = r; head.textContent = text; await rest(130) }
+}
+const button = (label, act, kind = 'second') => Object.assign(document.createElement('button'), { className: kind, textContent: label, onclick: act })
+function offer(...list) { acts.replaceChildren(...list); acts.classList.toggle('gone', !list.length) }
+
+// ---- from a closed file to an open one
+export async function show(f, { straight = false } = {}) {
+  m?.off(); m = null; picture = null; on = onTarget = 0; file = f; hands(false)
+  stage.className = 'closed'; note.hidden = true; film.style.opacity = 0
+  headline(f.closed || 'This file cannot be opened.'); lead.innerHTML = f.lead
+  offer(button('Build the computer that can', build, 'main'))
+  await dress()
+  warm(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
+  if (!f.mine) night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
+  shelf(SHELF, SHELF.find(x => x.id === f.id), x => { stage.scrollIntoView(); show(x) })
+  if (straight) build()
+}
+
+async function build() {
+  const f = file; offer(); stage.classList.replace('closed', 'building')
+  const next = load(pic('.jpg')).then(() => { still.src = pic('.jpg') })
+  if (f.film && !calm) {
+    film.currentTime = 0
+    const began = new Promise(r => film.addEventListener('playing', r, { once: true })), ended = new Promise(r => film.addEventListener('ended', r, { once: true }))
+    await film.play(); await began; film.style.opacity = 1
+    for (const [t, s] of f.says || []) setTimeout(() => file === f && stage.classList.contains('building') && say(s), t * 1000)
+    await rest(Math.max(0, (film.duration - 1.1) * 1000)); start(f)
+    await ended; await next; await rest(60); film.style.opacity = 0
+  } else { await next; start(f) }
+}
+
+async function start(f, wrong = null) {
+  const c = wrong || f, bytes = f.bytes || await load(f.path)
+  const mine = await machine({ disk: c.disk, floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
+  if (file !== f) return mine.off()
+  m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = false
+  if (wrong) { say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main'), ...nextButtons()) ; return }
+  const goal = f.proof && await flat(f.proof)
+  watch(f, mine, goal)
+  await follow(m, f.steps, s => { if (s.open) headline('This file is open.', true); if (s.say) say(s.say) })
+}
+
+// the page checks itself: does the visitor's screen show what the agent's screen showed?
+async function watch(f, mine, goal) {
+  if (!goal) return
+  for (let calm = 0; !mine.dead && calm < 5; ) { await rest(160); calm = picture && unlike(picture, goal) < SAME ? calm + 1 : 0 }
+  if (mine.dead) return
+  await rest(600); mine.held = true; mine.pause(); opened(f)
+}
+async function flat(url) {
+  const b = await createImageBitmap(await (await fetch(url)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d')
+  c.drawImage(b, 0, 0); return { w: b.width, h: b.height, data: c.getImageData(0, 0, b.width, b.height).data }
+}
+
+function opened(f) {
+  if (head.textContent !== 'This file is open.') headline('This file is open.', true)
+  if (f.sealed) { say(f.sealed.before); note.innerHTML = `<pre>${f.sealed.text}</pre><small>${f.sealed.after}</small>`; note.hidden = false }
+  else if (f.done) say(f.done)
+  offer(...(f.wrong ? [button(f.wrong.label, () => { note.hidden = true; offer(); start(f, f.wrong) }, 'main')] : []), ...nextButtons())
+}
+const nextButtons = () => [button('How it got there', () => $('#night').scrollIntoView())]
+function again(f) { note.hidden = true; offer(); start(f) }
+
+// ---- the visitor's own hands
+function hands(yes) { m?.hands(yes); stage.classList.toggle('typing', yes) }
+function takeOver() { if (!m) return; if (m.held) { m.held = false; m.go() } hands(true); $('#tube').focus() }
+addEventListener('pointerdown', e => { if (!e.target.closest('#tube, #big')) hands(big.open) })
+
+function enlarge(p) {
+  const c = big.cv; if (c.width !== p.w || c.height !== p.h) { c.width = p.w; c.height = p.h }
+  c.getContext('2d').putImageData(new ImageData(p.data.slice(), p.w, p.h), 0, 0)
+  const k = Math.min(innerWidth / 4, innerHeight / 3); c.style.width = k * 4 + 'px'; c.style.height = k * 3 + 'px'
+}
+$('#full').onclick = () => { big.open = true; big.el.hidden = false; takeOver(); picture && enlarge(picture) }
+$('#small').onclick = () => { big.open = false; big.el.hidden = true; hands(false) }
+
+fit(); await show(SHELF[0]); yours({ shelf: SHELF, live: !location.hostname.endsWith('github.io'), open: f => { stage.scrollIntoView(); show(f, { straight: true }) } })
+ requestAnimationFrame(paint)
+document.body.dataset.ready = '1'
+Object.assign(window, { still_: { get m() { return m }, get tube() { return tube }, get file() { return file }, show, SHELF } })

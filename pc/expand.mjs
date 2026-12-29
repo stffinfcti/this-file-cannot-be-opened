@@ -8,4 +8,3 @@ export function expand(b){ const sig=Buffer.from(b.slice(0,8)).toString('latin1'
   while(pos<b.length&&n<size){let c=b[pos++];for(let k=0;k<8&&n<size&&pos<b.length;k++){if(c>>k&1){w[i]=out[n++]=b[pos++];i=i+1&4095}else{let m=b[pos++],l=b[pos++];m|=(l&0xF0)<<4;l=(l&15)+3;while(l--&&n<size){w[i]=out[n++]=w[m];m=m+1&4095;i=i+1&4095}}}}
   return {data:out.slice(0,n),last,name:full}
 }
-if(process.argv[2]){const[,,from,to]=process.argv;fs.mkdirSync(to,{recursive:true});let a=0,c=0;for(const n of fs.readdirSync(from)){const p=path.join(from,n);if(fs.statSync(p).isDirectory())continue;const b=new Uint8Array(fs.readFileSync(p)),x=expand(b);if(x){a++;fs.writeFileSync(path.join(to,x.name?x.name.toUpperCase():x.last&&x.last!=='\0'?n.slice(0,-1)+x.last:n),x.data)}else{c++;fs.writeFileSync(path.join(to,n),b)}}console.log(a,'expanded',c,'copied')}

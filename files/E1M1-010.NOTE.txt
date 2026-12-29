@@ -1,0 +1,8 @@
+E1M1-010.LMP - Ultra Violence
+
+Kills     13%
+(Items     2%)
+Secrets    0%  and Time  00:10
+
+I think 10 seconds is the optimal time for E1M1 (without cheating of
+course). I haven't been able to break it even with -nomonsters.

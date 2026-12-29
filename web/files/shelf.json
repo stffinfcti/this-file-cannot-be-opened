@@ -1,0 +1,51 @@
+[
+ {
+  "id": "doom",
+  "name": "E1M1-010.LMP",
+  "path": "files/E1M1-010.LMP",
+  "saved": "1995-06-24T00:54:00",
+  "colour": "#a3240f",
+  "film": true,
+  "disk": "disks/doom19.img.gz",
+  "lead": "E1M1-010.LMP, saved on June 24, 1995. Nothing on your computer knows what it is, and the program that made it is long gone.",
+  "says": [
+   [
+    0.35,
+    "It starts with the byte 6D. That is 109, and 109 is how Doom writes version 1.9."
+   ],
+   [
+    2.5,
+    "So it needs DOS, a 486, a small tube and exactly that version. Not 1.8. Not 1.10."
+   ]
+  ],
+  "steps": [
+   {
+    "type": "cd doom\n",
+    "wait": 0.5
+   },
+   {
+    "type": "copy a:e1m1-010.lmp\n",
+    "wait": 0.9
+   },
+   {
+    "type": "doom -playdemo e1m1-010\n",
+    "picture": true,
+    "open": true,
+    "say": "This is not a video. The file holds the keys somebody pressed one night in 1995, and Doom 1.9 is playing them again."
+   }
+  ],
+  "proof": "files/doom-proof.png",
+  "sealed": {
+   "before": "The player left a note beside the file. The agent was only told that it exists. Now it is open:",
+   "text": "Kills     13%\n(Items     2%)\nSecrets    0%  and Time  00:10",
+   "after": "“I think 10 seconds is the optimal time for E1M1.” Compare it with the screen."
+  },
+  "night": "nights/doom",
+  "card": "Ten seconds of Doom, played on June 24, 1995",
+  "labels": {
+   "DOOM19": "Doom 1.9",
+   "DOOM18": "Doom 1.8"
+  },
+  "why": "It plays the ten seconds again, step for step, and ends with the same numbers as the player’s own note."
+ }
+]
