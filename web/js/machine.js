@@ -58,6 +58,8 @@ export async function machine({ parts, floppy, memory = 32, quiet = false }) {
       for (const t of ['keydown', 'keyup']) yes ? addEventListener(t, onKey, true) : removeEventListener(t, onKey, true)
       if (!yes) { held.forEach(k => send(k, true)); held.clear() }
     },
+    // The BIOS of a real PC ended with a beep and left the clock of the loudspeaker running. Old BASIC counts on that, this BIOS does not beep.
+    speaker() { pc.v86.cpu.io.port_write8(0x43, 0xb6) },
     pause() { if (me.running && !me.dead) { me.running = false; pc.stop() } },
     go() { if (!me.running && !me.dead) { me.running = true; pc.run() } },
     off() { if (!me.dead) { me.hands(false); me.dead = true; pc.destroy() } },
@@ -68,6 +70,7 @@ export async function machine({ parts, floppy, memory = 32, quiet = false }) {
 // A recipe is what the agent wrote down after the file was open. Steps: {type}, {press}, {until: "text on the screen"}, {picture: true}, {wait: seconds}
 export async function follow(m, steps, tell = () => {}) {
   await m.until(s => /C:\\>\s*$/.test(s))
+  if (!m.dead) m.speaker()
   await rest(500)
   for (const s of steps) {
     if (m.dead) return false
