@@ -24,6 +24,7 @@ export function yours({ shelf, open, live }) {
       return say(
         `<b>${safe(f.name)}</b> has ${Math.round(f.size / 1024).toLocaleString('en-US')} KB. Everything here has to fit on a floppy disk.`,
       )
+    if (!f.size) return say(`<b>${safe(f.name)}</b> is empty. There is nothing left in it to open.`)
     const bytes = new Uint8Array(await f.arrayBuffer()),
       name = short(f.name).filter(Boolean).join('.'),
       known = knows(f.name, bytes)
@@ -35,6 +36,7 @@ export function yours({ shelf, open, live }) {
     const well = !known && fine(bytes)
     if (well) return say(`<b>${safe(f.name)}</b> is ${well}. Nothing is wrong with it, your own computer can open it.`)
     const first = `${known ? known.says + ' ' : ''}Its first bytes are <code>${hex(bytes)}</code>. No computer on this shelf opens it yet.`
+    if (known?.not) return say(`<b>${safe(f.name)}</b>: ${known.says}`)
     if (!live) return say(first)
     const give = el('button', 'main dark', 'Give it to the agent')
     give.onclick = async () => {
