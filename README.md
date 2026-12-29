@@ -1,6 +1,6 @@
 # This file cannot be opened.
 
-**What it is for:** the old letters, school work, games and songs that nothing opens any more, because the programs are gone. You put such a file into a folder. This agent finds out which program made it, builds the old computer that program ran on, opens the file there, and gives it back as one page that runs in any browser.
+**What it is for:** the old letters, school work, games and songs that nothing opens any more, because the programs are gone. You put such a file into a folder. This agent finds out which program it needs, builds the old computer that program ran on, opens the file there, and gives it back as one page that runs in any browser.
 
 **Live: https://sprite-gamma-caqib.sprites.app**
 
