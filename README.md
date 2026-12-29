@@ -35,7 +35,7 @@ A converter keeps a guess of the file. This keeps the computer.
 
 **It builds, it does not convert.** The agent has no function that reads a file format, and it gets no shell. It has a bench: fetch a package, read its manual, build a PC, type, press a key, look. Its keyboard ends inside the old computer.
 
-**It has to prove it.** The first version was happy too early. Doom 1.1 took the recording without a word and showed somebody stumbling through the level, and the agent called it open. It was the wrong version: the same keys, another game. (You can watch it on the page. Under *How it got there*, switch on Doom 1.2: the player turns in circles, walks into a wall and stays there.) So now:
+**It has to prove it.** The first version was happy too early. Doom 1.1 took the recording without a word and showed somebody stumbling through the level, and the agent called it open. It was the wrong version: the same keys, another game. (You can watch it on the page. Under _How it got there_, switch on Doom 1.2: the player turns in circles, walks into a wall and stays there.) So now:
 
 - A second model sees only the picture of the screen, never the story, and writes down what it reads. That is held against the note that came with the file. The agent was told that such a note exists, not what it says.
 - When there is no note, what the second model reads on the screen has to stand in the bytes of the file, and not in the program that shows them.
@@ -50,12 +50,14 @@ A converter keeps a guess of the file. This keeps the computer.
 
 ## The four on the shelf
 
-| File | | Computers built | Minutes | Model | What opened it |
-|---|---|---|---|---|---|
-| `E1M1-010.LMP` | ten seconds of Doom, June 24, 1995 | 4 | 6 | $0.32 | Doom 1.9. Doom 1.8 refused, Doom 1.2 ran into a wall and stayed there |
-| `DONKEY.BAS` | the game that came with the first PC. [Bill Gates and Neil Konzen wrote it at four in the morning](https://en.wikipedia.org/wiki/DONKEY.BAS) | 4 | 2 | $0.16 | GW-BASIC |
-| `OCTOBER.DOC` | a monthly report of 1990 in the format of Word for DOS | 4 | 3 | $0.36 | Word 5.5. At first a small line at the bottom said "The style sheet is not available". The agent found the sheet in the package and laid it beside the report |
-| `MUSIC1.S3M` | the song of Second Reality, which won Assembly in 1993 | 8 | 10 | $1.45 | Cubic Player 1.7. Seven others crashed, wanted a mouse, or ran out of memory |
+| File           |                                                                                                                                              | Computers built | Minutes | Model | What opened it                                                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `E1M1-010.LMP` | ten seconds of Doom, June 24, 1995                                                                                                           | 4               | 6       | $0.32 | Doom 1.9. Doom 1.8 refused, Doom 1.2 ran into a wall and stayed there                                                                                         |
+| `DONKEY.BAS`   | the game that came with the first PC. [Bill Gates and Neil Konzen wrote it at four in the morning](https://en.wikipedia.org/wiki/DONKEY.BAS) | 4               | 2       | $0.16 | GW-BASIC                                                                                                                                                      |
+| `OCTOBER.DOC`  | a monthly report of 1990 in the format of Word for DOS                                                                                       | 4               | 3       | $0.36 | Word 5.5. At first a small line at the bottom said "The style sheet is not available". The agent found the sheet in the package and laid it beside the report |
+| `MUSIC1.S3M`   | the song of Second Reality, which won Assembly in 1993                                                                                       | 8               | 10      | $1.45 | Cubic Player 1.7. Seven others crashed, wanted a mouse, or ran out of memory                                                                                  |
+
+And one that came by itself. `WANKEL.FLI`, an animation of a rotary engine from January 10, 1992, lay in the Box folder on December 29, 2026. Three and a half minutes, two computers and $0.33 later a folder lay beside it: the computer as one page, the notes and a picture of the screen. AAPLAY 1.0 could, the GRASP runtime could not. [See that night](https://sprite-gamma-caqib.sprites.app/#night=vbH0oBZuBIluH8Mu).
 
 Every step of these nights is on the page, under **Read the whole night**, with every failure. Two things were done by hand: the song was locked by its makers in 1993, and we took the lock off before its night (`tools/unlock.mjs`). And the Doom on the shelf got a settings file that switches its sound card on.
 
@@ -97,15 +99,15 @@ node agent/night.mjs files/E1M1-010.LMP files/E1M1-010.NOTE.txt      # with a se
 
 On Fly: put the ids of your connectors into `agent/mind.mjs`, `notebook.mjs` and `box.mjs`, then `ORG=... SPRITE=... URL=... server/deploy.sh service`.
 
-| Folder | What it does |
-|---|---|
-| `agent/night.mjs` | one night: the talk with the model, from the first byte to the notebook |
-| `agent/tools.mjs`, `bench.mjs` | what the agent can do, and the bench that does it |
-| `agent/witness.mjs` | the second pair of eyes |
-| `agent/shift.mjs`, `box.mjs`, `notebook.mjs` | the files that wait, the Box folder, the memory |
-| `pc/` | a PC for a program instead of a person: type, press, look, listen |
-| `server/home.mjs` | hands out the page, takes in files, wakes the agent |
-| `web/` | the page, without a framework. `carry.js` puts the whole computer into one file |
-| `set/` | the photo studio: the computers and films are our own models, rendered in Blender |
+| Folder                                       | What it does                                                                      |
+| -------------------------------------------- | --------------------------------------------------------------------------------- |
+| `agent/night.mjs`                            | one night: the talk with the model, from the first byte to the notebook           |
+| `agent/tools.mjs`, `bench.mjs`               | what the agent can do, and the bench that does it                                 |
+| `agent/witness.mjs`                          | the second pair of eyes                                                           |
+| `agent/shift.mjs`, `box.mjs`, `notebook.mjs` | the files that wait, the Box folder, the memory                                   |
+| `pc/`                                        | a PC for a program instead of a person: type, press, look, listen                 |
+| `server/home.mjs`                            | hands out the page, takes in files, wakes the agent                               |
+| `web/`                                       | the page, without a framework. `carry.js` puts the whole computer into one file   |
+| `set/`                                       | the photo studio: the computers and films are our own models, rendered in Blender |
 
 Everything borrowed is listed in [third-party/README.md](third-party/README.md), with its licence and its source: above all [v86](https://github.com/copy/v86) by Fabian Hemmer and the [FreeDOS](https://www.freedos.org) project. The rest is MIT.

@@ -58,10 +58,11 @@ for (let id; (id = next());) {
 }
 say(seen.size, seen.size === 1 ? 'file,' : 'files,', '$' + dollars.toFixed(2))
 
-// a file stays for a week after its night, then nothing of it is left here
+// a visitor's file stays for a week after its night, then nothing of it is left here.
+// What came from the owner's Box stays, because the notes in Box point to its page.
 function tidy() {
   for (const id of all()) {
-    if (!has(id, 'done') || Date.now() - fs.statSync(at(id, 'done')).mtimeMs < LIMIT.days * 864e5) continue
+    if (read(id)?.box || !has(id, 'done') || Date.now() - fs.statSync(at(id, 'done')).mtimeMs < LIMIT.days * 864e5) continue
     fs.rmSync(at(id), { recursive: true })
     say('its week is over, removed:', id)
   }
