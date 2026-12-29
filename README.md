@@ -13,7 +13,7 @@ A converter keeps a guess of the file. This keeps the computer.
 ## Try it in a minute
 
 1. Open the page and press **Build the computer that can**. What you see on the glass is not a video. A PC of 1995 boots in your browser and plays a file of 4,478 bytes: the keys somebody pressed in Doom on June 24, 1995. At the end a note is opened that the player had left beside the file. Compare it with the screen.
-2. Scroll down to **files that are open again**. The donkey game that came with the first IBM PC can be driven, the letter of 1990 can be edited in the real Word 5.5, the song from Finland can be heard.
+2. Scroll down to **files that are open again**. The donkey game that came with the first IBM PC can be driven, the monthly report of 1990 can be edited in the real Word 5.5, the song from Finland can be heard.
 3. Press **Keep this computer**. You get one HTML file of 1 to 4 MB with the file, the program, DOS and the PC in it. Switch off your internet and open it.
 4. Got an old file of your own? Drop it in. If a computer on the shelf can open it, it never leaves your machine. If none can, give it to the agent and watch its screen while it tries.
 
@@ -49,12 +49,12 @@ A converter keeps a guess of the file. This keeps the computer.
 
 ## The four on the shelf
 
-| File | | Computers built | What opened it |
-|---|---|---|---|
-| `E1M1-010.LMP` | ten seconds of Doom, June 24, 1995 | 4 | Doom 1.9. Doom 1.8 refused, Doom 1.2 ran into a wall and stayed there |
-| `DONKEY.BAS` | the game that came with the first PC. [Bill Gates and Neil Konzen wrote it at four in the morning](https://en.wikipedia.org/wiki/DONKEY.BAS) | 4 | GW-BASIC |
-| `OCTOBER.DOC` | a monthly report of 1990 in the format of Word for DOS | 4 | Word 5.5. At first a small line at the bottom said "The style sheet is not available". The agent found the sheet in the package and laid it beside the letter |
-| `MUSIC1.S3M` | the song of Second Reality, which won Assembly in 1993 | 8 | Cubic Player 1.7. Seven others crashed, wanted a mouse, or ran out of memory |
+| File | | Computers built | Minutes | Model | What opened it |
+|---|---|---|---|---|---|
+| `E1M1-010.LMP` | ten seconds of Doom, June 24, 1995 | 4 | 6 | $0.32 | Doom 1.9. Doom 1.8 refused, Doom 1.2 ran into a wall and stayed there |
+| `DONKEY.BAS` | the game that came with the first PC. [Bill Gates and Neil Konzen wrote it at four in the morning](https://en.wikipedia.org/wiki/DONKEY.BAS) | 4 | 2 | $0.16 | GW-BASIC |
+| `OCTOBER.DOC` | a monthly report of 1990 in the format of Word for DOS | 4 | 3 | $0.36 | Word 5.5. At first a small line at the bottom said "The style sheet is not available". The agent found the sheet in the package and laid it beside the report |
+| `MUSIC1.S3M` | the song of Second Reality, which won Assembly in 1993 | 8 | 10 | $1.45 | Cubic Player 1.7. Seven others crashed, wanted a mouse, or ran out of memory |
 
 Every step of these nights is on the page, under **Read the whole night**, with every failure. Two things were done by hand: the song was locked by its makers in 1993, and we took the lock off before its night (`tools/unlock.mjs`). And the Doom on the shelf got a settings file that switches its sound card on.
 

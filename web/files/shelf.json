@@ -164,7 +164,7 @@
   "says": [
    [
     0.35,
-    "It begins with 31 BE. That is how Word for DOS started every letter."
+    "It begins with 31 BE. That is how Word for DOS started every document."
    ],
    [
     2.5,
@@ -188,8 +188,8 @@
   ],
   "proof": "nights/word/opened.png",
   "play": true,
-  "done": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the letter. Read on with the arrow keys, it is really Word.",
-  "fetched": "Word and the letter belong to Microsoft, so no copy of them lies here. Your browser gets the package from Microsoft and puts the disk together itself.",
+  "done": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the report. Read on with the arrow keys, it is really Word.",
+  "fetched": "Word and the report belong to Microsoft, so no copy of them lies here. Your browser gets the package from Microsoft and puts the disk together itself.",
   "night": "nights/word",
   "card": "A monthly report from an encyclopedia that no longer exists",
   "why": "The report as it was meant to look, with its headings, its numbers and no warning left.",
@@ -208,7 +208,7 @@
    ],
    "done": "This is really Word 5.5, and the keyboard is yours. Read on with the arrow keys."
   },
-  "touch": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the letter."
+  "touch": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the report."
  },
  {
   "id": "song",

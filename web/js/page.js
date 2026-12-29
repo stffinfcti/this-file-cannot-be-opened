@@ -19,7 +19,7 @@ const stage = $('#stage'),
   lead = $('#lead'),
   acts = $('#acts'),
   note = $('#note')
-// a copy of this page on GitHub has no Sprite behind it: no agent, and nobody who can fetch the letter from Microsoft
+// a copy of this page on GitHub has no Sprite behind it: no agent, and nobody who can fetch the report of 1990 from Microsoft
 const live = !location.hostname.endsWith('github.io')
 const SHELF = (await (await fetch('files/shelf.json')).json()).filter(f => live || typeof f.path === 'string')
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -506,7 +506,7 @@ addEventListener('hashchange', () => wanted() && visit(wanted()))
 fit()
 requestAnimationFrame(paint)
 if (wanted()) visit(wanted())
-else await show(SHELF.find(x => location.hash === '#' + x.id) || SHELF[0]) // .../#word begins with the letter
+else await show(SHELF.find(x => location.hash === '#' + x.id) || SHELF[0]) // .../#word begins with the report of 1990
 shelf(
   SHELF,
   SHELF.find(x => x.id === file?.id && !file.visit),
