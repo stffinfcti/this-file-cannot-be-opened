@@ -43,7 +43,8 @@
   },
   "night": "nights/doom",
   "card": "Ten seconds of Doom, played on June 24, 1995",
-  "why": "It plays the ten seconds again, step for step, and ends with the same numbers as the player’s own note."
+  "why": "It plays the ten seconds again, step for step, and ends with the same numbers as the player’s own note.",
+  "by": "Doom 1.9"
  },
  {
   "id": "donkey",
@@ -80,7 +81,8 @@
   "tap": "space",
   "done": "Bill Gates and Neil Konzen wrote it at four in the morning. The keyboard is yours now: press the space bar, and watch out for the donkey.",
   "night": "nights/donkey",
-  "card": "The game that came with the first PC"
+  "card": "The game that came with the first PC",
+  "by": "Microsoft’s GW-BASIC"
  },
  {
   "id": "word",
@@ -129,6 +131,57 @@
   "fetched": "Word belongs to Microsoft, so no copy of it lies here. Your browser gets it from Microsoft and puts the disk together itself.",
   "night": "nights/word",
   "card": "A monthly report from an encyclopedia that no longer exists",
-  "why": "The report as it was meant to look, with its headings, its numbers and no warning left."
+  "why": "The report as it was meant to look, with its headings, its numbers and no warning left.",
+  "by": "Word 5.5"
+ },
+ {
+  "id": "song",
+  "name": "MUSIC1.S3M",
+  "path": "files/MUSIC1.S3M",
+  "saved": "1993-10-01T12:00:00",
+  "colour": "#d98e00",
+  "front": "front1995",
+  "film": true,
+  "disk": "disks/song.img.gz",
+  "lead": "MUSIC1.S3M, from 1993. It is a song, but not a recording: 41 little sounds and a sheet of notes.",
+  "says": [
+   [
+    0.35,
+    "At byte 44 it says SCRM. That is Scream Tracker 3, from Finland."
+   ],
+   [
+    2.5,
+    "So it needs a sound card, a player that knows its notes, and loud speakers."
+   ]
+  ],
+  "steps": [
+   {
+    "type": "copy a:\\music1.s3m c:\\cubic\n",
+    "wait": 1.2
+   },
+   {
+    "type": "cd cubic\n",
+    "wait": 0.4
+   },
+   {
+    "type": "cp music1.s3m\n",
+    "until": "UnreaL",
+    "open": true
+   },
+   {
+    "wait": 3
+   },
+   {
+    "press": "g"
+   }
+  ],
+  "play": true,
+  "done": "Purple Motion wrote it for Second Reality, the demo that won Assembly in 1993. Turn the sound up. The keys G and A change the picture.",
+  "night": "nights/song",
+  "card": "A song from Finland that is not a recording",
+  "why": "The notes run, the bars jump, and the sound card really plays.",
+  "by": "Cubic Player 1.7",
+  "ink": "#1c1204",
+  "when": "in 1993"
  }
 ]

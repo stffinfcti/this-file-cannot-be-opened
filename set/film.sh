@@ -1,5 +1,6 @@
 #!/bin/zsh
 # film.sh NAME COLOUR LABEL wide|tall WIDTH SPP   renders the film in short pieces, so that others get their turn on the render computer. Pieces that are there already are not made again.
+{
 cd ${0:A:h}
 have() { local n=0 f; for f in $(seq $1 $2); do [ -s out/$name-$shape-f/$(printf %04d $f).jpg ] && n=$((n+1)); done; echo $n }
 name=$1 colour=$2 label=$3 shape=$4 width=$5 spp=$6
@@ -12,3 +13,5 @@ for a in 0 19 38 57 76 95 114 133; do
   done
   echo "$name $shape $a-$b: $(have $a $b) frames, $(date +%H:%M:%S)"
 done
+exit
+}

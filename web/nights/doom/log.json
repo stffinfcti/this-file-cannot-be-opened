@@ -2,12 +2,12 @@
  "file": "E1M1-010.LMP",
  "size": 4478,
  "date": "1995-06-24",
- "began": "2026-12-29T15:59:20.586Z",
+ "began": "2026-12-29T16:07:45.993Z",
  "note": "E1M1-010.LMP - Ultra Violence\n\nKills     13%\n(Items     2%)\nSecrets    0%  and Time  00:10\n\nI think 10 seconds is the optimal time for E1M1 (without cheating of\ncourse). I haven't been able to break it even with -nomonsters.\n",
  "steps": [
   {
    "at": 3,
-   "thought": "I think this is a Doom demo recording: the first byte 0x6d is version 109, so I will look for Doom 1.9 and a matching LMP player.",
+   "thought": "I think this is a Doom demo recording, because the LMP name and the leading 0x6d byte fit that format; I’ll inspect the permitted Doom archive for the matching game and demo documentation.",
    "did": "browse",
    "with": {
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/"
@@ -16,7 +16,7 @@
   },
   {
    "at": 5,
-   "thought": "The archive has both historic Doom packages and demo recordings, so I will check the historic versions and their accompanying texts before building.",
+   "thought": "The archive has both historic Doom releases and a demo section, so I’ll check the historic releases first to identify which Doom version understands this header.",
    "did": "browse",
    "with": {
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/"
@@ -25,7 +25,7 @@
   },
   {
    "at": 5,
-   "thought": "The archive has both historic Doom packages and demo recordings, so I will check the historic versions and their accompanying texts before building.",
+   "thought": "The archive has both historic Doom releases and a demo section, so I’ll check the historic releases first to identify which Doom version understands this header.",
    "did": "browse",
    "with": {
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/"
@@ -33,122 +33,205 @@
    "got": "linux/\nmac/\nnextstep/\nqnx/\nsgi/\nsun/\nwin95/\n11_19drp.exe\n11_19drp.txt\n12_19drp.exe\n12_19drp.txt\n16_19drp.exe\n16_19drp.txt\n18_19drp.exe\n18_19drp.txt\n19_udpat.exe\n19_udpat.txt\nDoomClassicBuildInstructions.txt\ndm1666sp.zip\ndm19spat.txt\ndm19spat.zip\ndmfaq66.txt\ndmfaq66.zip\ndms18_19.txt\ndms18_19.zip\ndoom-1.8.wad.gz\ndoom-1.8.wad.txt\ndoom19s.txt\ndoom19s.zip\ndoomclassic_iphone_v1.0_source.zip"
   },
   {
-   "at": 8,
-   "thought": "Version 109 strongly points to Doom 1.9, and the archive has doom19s.zip; I will fetch its description and package to confirm the executable and redistribution terms.",
+   "at": 5,
+   "thought": "The archive has both historic Doom releases and a demo section, so I’ll check the historic releases first to identify which Doom version understands this header.",
    "did": "browse",
    "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.txt"
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/"
    },
-   "got": "DOOM v1.9 - Shareware\r\nThis is the latest and FINAL version of DOOM, version 1.9.  This version \r\nhas various bug fixes, includes the new DM.EXE (DeathManager) shell,\r\nthe new DWANGO.EXE app, rewritten SETUP.EXE and slightly modified \r\nSERSETUP and IPXSETUP programs. Read the DM.DOC and DWANGO.DOC on \r\ninformation about the new programs.  Also included is the quite awesome\r\nDOOM FAQ v6.666!  Read it and weep!\r\n\r\nThe IDDT network cheat bug has been fixed.  E3M9 bug has been fixed.\r\n\r\n"
+   "got": "COMPET-N/\nH2HMud/\nR_U_GOOD/\ndht-exams/\ndoom/\ndoom2/\nforms/\nheretic/\nhexen/\nincoming/\nnewstuff/\npacifist/\ntyson/\nREADME\nREADME.old"
   },
   {
-   "at": 9,
-   "thought": "Version 109 strongly points to Doom 1.9, and the archive has doom19s.zip; I will fetch its description and package to confirm the executable and redistribution terms.",
+   "at": 8,
+   "thought": "The byte 0x6d is decimal 109, which strongly suggests Doom version 1.9 rather than an early release; I’ll read the version notes and demo-index conventions before choosing the first build.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.txt",
+    "as": "doom19txt"
+   },
+   "got": "On the bench as DOOM19TX: 1 files. DOOM19S.TXT 488"
+  },
+  {
+   "at": 8,
+   "thought": "The byte 0x6d is decimal 109, which strongly suggests Doom version 1.9 rather than an early release; I’ll read the version notes and demo-index conventions before choosing the first build.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.txt",
+    "as": "doom18txt"
+   },
+   "got": "On the bench as DOOM18TX: 1 files. DOOM_V18.TXT 563"
+  },
+  {
+   "at": 8,
+   "thought": "The byte 0x6d is decimal 109, which strongly suggests Doom version 1.9 rather than an early release; I’ll read the version notes and demo-index conventions before choosing the first build.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/README",
+    "as": "lmpreadme"
+   },
+   "got": "On the bench as LMPREADM: 1 files. README 692"
+  },
+  {
+   "at": 8,
+   "thought": "The byte 0x6d is decimal 109, which strongly suggests Doom version 1.9 rather than an early release; I’ll read the version notes and demo-index conventions before choosing the first build.",
+   "did": "browse",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/doom/"
+   },
+   "got": "1.9/\nultimate/"
+  },
+  {
+   "at": 11,
+   "thought": "The demo archive separates Doom 1.9 recordings from Ultimate Doom recordings, supporting the version clue; I’ll read the package notes and the 1.9 demo index for playback instructions.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19TX/DOOM19S.TXT"
+   },
+   "got": "DOOM v1.9 - Shareware\nThis is the latest and FINAL version of DOOM, version 1.9.  This version \nhas various bug fixes, includes the new DM.EXE (DeathManager) shell,\nthe new DWANGO.EXE app, rewritten SETUP.EXE and slightly modified \nSERSETUP and IPXSETUP programs. Read the DM.DOC and DWANGO.DOC on \ninformation about the new programs.  Also included is the quite awesome\nDOOM FAQ v6.666!  Read it and weep!\n\nThe IDDT network cheat bug has been fixed.  E3M9 bug has been fixed.\n\n"
+  },
+  {
+   "at": 11,
+   "thought": "The demo archive separates Doom 1.9 recordings from Ultimate Doom recordings, supporting the version clue; I’ll read the package notes and the 1.9 demo index for playback instructions.",
+   "did": "read",
+   "with": {
+    "file": "DOOM18TX/DOOM_V18.TXT"
+   },
+   "got": "In order to create a complete collection of historic DOOM versions, as\nreleased on the Internet at the time, id Software has allowed to place\nthis file, the v1.8 shareware version of DOOM released on Jan 23, 1995,\nin the official idgames archive.\n\nThis file is collected here because of the historic interest shown in it,\nand is not supported by id Software in ANY way.  Please do NOT contact\nid Software about this file.  If you ignore this request, you will be\nsummarily BFG-ed :)\n--\nFrans P. de Vries | fpv@ftp.cdrom.com | Doom/Quake archive backup maintainer\n"
+  },
+  {
+   "at": 11,
+   "thought": "The demo archive separates Doom 1.9 recordings from Ultimate Doom recordings, supporting the version clue; I’ll read the package notes and the 1.9 demo index for playback instructions.",
+   "did": "read",
+   "with": {
+    "file": "LMPREADM/README"
+   },
+   "got": "/pub/idgames/lmps archive maintainer: idgmaint@gamers.org\n\nNOTE: This area is closed to new uploads but will remain accesible \nfor historical purposes.  It is recommended that any demos be stored\nelsewhere on the Internet.\n\nConsidering the problems with lack of synchronization due to differing\nsource ports, demos just aren't as useful as they once were.  However,\nif you have demos of a particular megawad or wad file, you might consider\ncontacting the wad authors to see if they'd like to include your demos\nin their zip file.\n\nThe original README file for this area is included here as README.old,\nfor reference.  It actually dates to June of 1995, and so is mostly of\nacademic interest.\n"
+  },
+  {
+   "at": 11,
+   "thought": "The demo archive separates Doom 1.9 recordings from Ultimate Doom recordings, supporting the version clue; I’ll read the package notes and the 1.9 demo index for playback instructions.",
+   "did": "browse",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/doom/1.9/"
+   },
+   "got": "pwad/\n10bar.txt\n10bar.zip\nalbil_sv.txt\nalbil_sv.zip\ndm1-fast.txt\ndm1-fast.zip\ndmdemo19.txt\ndmdemo19.zip\ndoomep1.txt\ndoomep1.zip\ne1m5-nm.txt\ne1m5-nm.zip\ne3n.txt\ne3n.zip\ne4m3fast.txt\ne4m3fast.zip\ne4m3uv.txt\ne4m3uv.zip\ne4m4uv.txt\ne4m4uv.zip\ne4m5uv.txt\ne4m5uv.zip\nepisode1.txt\nepisode1.zip\nepisode2.txt\nepisode2.zip\nepisode3.txt\nepisode3.zip\neschsily.txt\neschsily.zip\nfilmat11.txt\nfilmat11.zip\nfragM0n3.txt\nfragM0n3.zip\nlmp_v19.txt\nlmp_v19.zip\nmovie1.txt\nmovie1.zip\npac38.txt\npac38.zip"
+  },
+  {
+   "at": 14,
+   "thought": "Doom 1.9 shareware is the best-supported first choice, and its own archive note calls it the final version; I’ll fetch that package and inspect its documentation for the exact demo command and redistribution terms.",
    "did": "get",
    "with": {
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip",
-    "as": "doom19s"
+    "as": "doom19"
    },
-   "got": "On the bench as DOOM19S: 20 files. DM.DOC 6397, DM.EXE 33640, DMFAQ66A.TXT 120201, DMFAQ66B.TXT 140594, DMFAQ66C.TXT 76898, DMFAQ66D.TXT 34572, DOOM.EXE 709905, DOOM1.WAD 4196020, DWANGO.DOC 10623, DWANGO.EXE 65021, DWANGO.STR 2536, HELPME.TXT 4690, IPXSETUP.EXE 18051, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, ORDER.FRM 4617, README.TXT 21631, SERSETUP.EXE 20257, SETUP.EXE 45884"
+   "got": "On the bench as DOOM19: 20 files. DM.DOC 6397, DM.EXE 33640, DMFAQ66A.TXT 120201, DMFAQ66B.TXT 140594, DMFAQ66C.TXT 76898, DMFAQ66D.TXT 34572, DOOM.EXE 709905, DOOM1.WAD 4196020, DWANGO.DOC 10623, DWANGO.EXE 65021, DWANGO.STR 2536, HELPME.TXT 4690, IPXSETUP.EXE 18051, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, ORDER.FRM 4617, README.TXT 21631, SERSETUP.EXE 20257, SETUP.EXE 45884"
   },
   {
-   "at": 12,
-   "thought": "The package is explicitly the final shareware Doom 1.9, matching the demo header; I will read its own instructions for playback and copying.",
+   "at": 14,
+   "thought": "Doom 1.9 shareware is the best-supported first choice, and its own archive note calls it the final version; I’ll fetch that package and inspect its documentation for the exact demo command and redistribution terms.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/doom/1.9/lmp_v19.txt",
+    "as": "lmp19txt"
+   },
+   "got": "On the bench as LMP19TXT: 1 files. LMP_V19.TXT 1754"
+  },
+  {
+   "at": 15,
+   "thought": "Doom 1.9 shareware is the best-supported first choice, and its own archive note calls it the final version; I’ll fetch that package and inspect its documentation for the exact demo command and redistribution terms.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/lmps/doom/1.9/dmdemo19.txt",
+    "as": "dmdemotxt"
+   },
+   "got": "On the bench as DMDEMOTX: 1 files. DMDEMO19.TXT 593"
+  },
+  {
+   "at": 17,
+   "thought": "The package contains the Doom executable and shareware WAD needed for E1M1; I’ll now verify the playback syntax and the package’s copying permission.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/README.TXT",
+    "file": "LMP19TXT/LMP_V19.TXT"
+   },
+   "got": ".lmp_v19: SPLENDID ULTRA-VIOLENT LMP COLLECTION\n\n   Ultra-violent lmps, 100% kill, 100% secret, maximum possible (200% or\n100%) health and armor, for every mission and every episode of Doom\nregistered v. 1.9!\n\n   The best strategy for each mission!\n   Look at the sophisticated pistol-only strategy at E1M8. Look how to\nkill barons and cacos with the crushing ceilings at E2M4. Look how to kill\neasily and safely the Cyberdemon at E2M8. Look how to make barons kill cacos\nat E2M9. Look how to save ammo at E3M1. Look at the best strategy for using\nthe invulnerability and killing the final monsters at E3M5. Look at the best\nsequence of teleporter using at E3M7. Look how and when to use BFG and\ninvulnerability at E3M9. And much, much more...\n   If you love Doom, you must see this lmp collection!\n\n   Files included in lmp_v19.zip:\nlmp_v19.txt:.This file.\nlmp.zip:.The 27 lmps. Don't unzip this fil"
+  },
+  {
+   "at": 17,
+   "thought": "The package contains the Doom executable and shareware WAD needed for E1M1; I’ll now verify the playback syntax and the package’s copying permission.",
+   "did": "read",
+   "with": {
+    "file": "DMDEMOTX/DMDEMO19.TXT"
+   },
+   "got": "                      DOOM 1.9 DEMO MOVIES\n\nThis disk contains 9 pre-recorded \"movies\" that can be played from\nwithin your shareware version or commercial version of DOOM from Id\nsoftware, version 1.9 (do not confuse this with DOOM II).\n.\nThis demo will play 9 \"Movies,\" showing you how to access all the\nsecret passages and items in Levels 1-9 of the \"Knee-Deep in the Dead\"\nepisode, using the 'ULTRA-VIOLENCE' mode.\n.\nUse these movies only if you get impossibly stuck in a level and cannot\nfind all the secrets or items. I had a lot of fun creating them; you have\na lot of fun playing them.\n"
+  },
+  {
+   "at": 17,
+   "thought": "The package contains the Doom executable and shareware WAD needed for E1M1; I’ll now verify the playback syntax and the package’s copying permission.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/README.TXT",
     "find": "playdemo"
    },
    "got": "e.\n\nIF DOOM BOMBS TO DOS WITH A \"Z_MALLOC\" ERROR, YOU DON'T HAVE\nENOUGH MEMORY FOR THE MAXDEMO AMOUNT SPECIFIED!\n\nWhen you wish to stop recording, press the Q or F10 keys and both\nplayers will exit to DOS.  To play the demo back, merely type,\n\"DOOM -playdemo demoz\" and the demo will play back.  To see the\nother player, press the F12 key.  Press F12 to toggle between all\nplayers in the demo.  The TAB key will display the automap.\n\nYou can set the name of the demo file to anything you want. \"demoz\"\nwas just an example name.\n\n-------------------------------------------------------------\nRUNNING DOOM FROM THE COMMAND LINE \n-------------------------------------------------------------\nMuch of the information you give to DOOM through the SETUP \nprogram can be provided by passing program paramete"
   },
   {
-   "at": 12,
-   "thought": "The package is explicitly the final shareware Doom 1.9, matching the demo header; I will read its own instructions for playback and copying.",
+   "at": 17,
+   "thought": "The package contains the Doom executable and shareware WAD needed for E1M1; I’ll now verify the playback syntax and the package’s copying permission.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/README.TXT",
+    "file": "DOOM19/README.TXT",
     "find": "distribute"
    },
    "got": "that word is not in it"
   },
   {
-   "at": 12,
-   "thought": "The package is explicitly the final shareware Doom 1.9, matching the demo header; I will read its own instructions for playback and copying.",
+   "at": 20,
+   "thought": "The manual confirms `DOOM -playdemo name`; I’ll look for the shareware license wording and sound-setup details so the first computer can play the recording without avoidable configuration problems.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/HELPME.TXT",
-    "find": ""
-   },
-   "got": "In the USA:\n\nOrders/Customer Service: 1-800-idgames (1-800-434-2637)\n(24 hours 7 days a week, Closed holidays)\n\nTechnical Support: 303-339-7111\n(7AM - 11PM, 7 days a week, Closed holidays)\n\nNote: If you purchased this game in a store please call 212-686-9432.\n\nIn Europe:\n\nOrders/Customer Service:\n(Open 7:30am - 5:00pm GMT, Monday - Friday)\n\nCall us toll free at\n\n        United Kingdom:         0800-834-619\n        France:                 0590-86-12\n        Germany:                0130-81-32-65\n        Spain:                  900-97-4423\n        Italy:                  1678-77-243\n\nor toll at:\n\nFrench speaking:                +44-1429-268207\nEnglish speaking:               +44-1429-860814\nGerman speaking:                +44-1429-268218\n\nTechical Support:\n(Open 7:30am - 5:00pm GMT, Monday - Friday)\n\nEnglish Speaking:               +44(0)1429-521004\nGerman Speaking:                +44-1429-"
-  },
-  {
-   "at": 15,
-   "thought": "The README confirms the exact command “DOOM -playdemo demoz”; I will now locate the shareware permission and then try Doom 1.9 with the recording on the hard disk.",
-   "did": "read",
-   "with": {
-    "file": "DOOM19S/README.TXT",
+    "file": "DOOM19/README.TXT",
     "find": "shareware"
    },
    "got": "Welcome to v1.9 of DOOM!\n\nid Software respectfully requests that you do not modify the\nlevels for the shareware version of DOOM.  We feel that the\ndistribution of new levels that work with the shareware version\nof DOOM will lessen a potential user's incentive to purchase the\nregistered version.\n\nIf you would like to work with modified levels of DOOM, we\nencourage you to purchase the registered version of the game. \n\nMake sure you read the DOOM FAQ v6.666 if you have any problems\nor are anxious to find out about the World of DOOM!  The 4 files\nof the FAQ are DMFAQ66A.TXT, DMFAQ66B.TXT, etc.  Enjoy!\n\n----------------------------------------------\n[...]\nWelcome to v1.9 of DOOM!\n\nid Software respectfully requests that you do not modify the\nlevels for the shareware version of DOOM.  We feel that the\ndistribution of new levels that work with the shareware version\nof DOOM will lessen a potentia"
   },
   {
-   "at": 15,
-   "thought": "The README confirms the exact command “DOOM -playdemo demoz”; I will now locate the shareware permission and then try Doom 1.9 with the recording on the hard disk.",
+   "at": 20,
+   "thought": "The manual confirms `DOOM -playdemo name`; I’ll look for the shareware license wording and sound-setup details so the first computer can play the recording without avoidable configuration problems.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/README.TXT",
+    "file": "DOOM19/README.TXT",
     "find": "copy"
    },
    "got": "that word is not in it"
   },
   {
-   "at": 15,
-   "thought": "The README confirms the exact command “DOOM -playdemo demoz”; I will now locate the shareware permission and then try Doom 1.9 with the recording on the hard disk.",
+   "at": 20,
+   "thought": "The manual confirms `DOOM -playdemo name`; I’ll look for the shareware license wording and sound-setup details so the first computer can play the recording without avoidable configuration problems.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/README.TXT",
-    "find": "DISTRIBUTION"
+    "file": "DOOM19/HELPME.TXT"
    },
-   "got": "Welcome to v1.9 of DOOM!\n\nid Software respectfully requests that you do not modify the\nlevels for the shareware version of DOOM.  We feel that the\ndistribution of new levels that work with the shareware version\nof DOOM will lessen a potential user's incentive to purchase the\nregistered version.\n\nIf you would like to work with modified levels of DOOM, we\nencourage you to purchase the registered version of the game. \n\nMake sure you read the DOOM FAQ v6.666 if you have any problems\nor are anxious to find out about the World of DOOM!  The 4 files\nof the FAQ are DMFAQ66A.TXT, DMFAQ66B.TXT, etc.  Enjoy!\n\n------------------------------------------------------------\nAdditional support\n-----------"
+   "got": "In the USA:\n\nOrders/Customer Service: 1-800-idgames (1-800-434-2637)\n(24 hours 7 days a week, Closed holidays)\n\nTechnical Support: 303-339-7111\n(7AM - 11PM, 7 days a week, Closed holidays)\n\nNote: If you purchased this game in a store please call 212-686-9432.\n\nIn Europe:\n\nOrders/Customer Service:\n(Open 7:30am - 5:00pm GMT, Monday - Friday)\n\nCall us toll free at\n\n        United Kingdom:         0800-834-619\n        France:                 0590-86-12\n        Germany:                0130-81-32-65\n        Spain:                  900-97-4423\n        Italy:                  1678-77-243\n\nor toll at:\n\nFrench speaking:                +44-1429-268207\nEnglish speaking:               +44-1429-860814\nGerman speaking:                +44-1429-268218\n\nTechical Support:\n(Open 7:30am - 5:00pm GMT, Monday - Friday)\n\nEnglish Speaking:               +44(0)1429-521004\nGerman Speaking:                +44-1429-"
   },
   {
-   "at": 19,
-   "thought": "The package identifies itself as shareware but I have not yet found a clear redistribution sentence, so I will check the archive’s legal text while keeping the version choice unchanged.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/README.legal"
-   },
-   "got": "   ************************************************************************\n   *                                                                      *\n   *  The material at this ftp site is not placed on CDROM or sold for    *\n   *  profit, but we have no control over mirroring sites making such     *\n   *  use of the materials in this archive.  Do not upload anything to    *\n   *  this site that has distribution restrictions that prohibit this.    *\n   *                                                                      *\n   *  If you upload any software that is not completely your own work,    *\n   *  please ensure that the file can be freely redistributed.            *\n   *                                                                      *\n   *  If you upload any software that does not meet these conditions      *\n   *  you are BREAKING THE LAW, and either the author or 3D Game"
-  },
-  {
-   "at": 19,
-   "thought": "The package identifies itself as shareware but I have not yet found a clear redistribution sentence, so I will check the archive’s legal text while keeping the version choice unchanged.",
+   "at": 20,
+   "thought": "The manual confirms `DOOM -playdemo name`; I’ll look for the shareware license wording and sound-setup details so the first computer can play the recording without avoidable configuration problems.",
    "did": "read",
    "with": {
-    "file": "DOOM19S/README.TXT",
-    "find": "freely"
+    "file": "DOOM19/README.TXT",
+    "find": "SETUP"
    },
-   "got": "that word is not in it"
+   "got": "-------\n\nThere are a number of auxiliary programs that come with DOOM. These\nare DM.EXE, the DeathManager you use as a front-end for network and\nmodem play; DWANGO.EXE, the client software for the NEW multiplayer\ngaming environment of the future; IPXSETUP.EXE, the IPX Network Device \nDriver that enables you to play DOOM over an office network that uses \nthe IPX protocol and SERSETUP.EXE, the Serial Device Driver that enables \nyou to play DOOM over the modem or serial cable.\n\nThe documentation for the DM.EXE program is named DM.TXT, the documentation\nfor the DWANGO.EXE program is named DWANGO.TXT. The documentation for the\nIPXSETUP.EXE and SERSETUP.EXE programs follow.\n\n-------------------------------------------------------------\nGet our latest releases from the following places:\n\nid Softw\n[...]\nor network and\nmodem play; DWANGO.EXE, the client software for the NEW multiplayer\ngaming env"
   },
   {
-   "at": 19,
-   "thought": "The package identifies itself as shareware but I have not yet found a clear redistribution sentence, so I will check the archive’s legal text while keeping the version choice unchanged.",
-   "did": "read",
-   "with": {
-    "file": "DOOM19S/README.TXT",
-    "find": "upload"
-   },
-   "got": "that word is not in it"
-  },
-  {
-   "at": 24,
-   "thought": "The bytes point to Doom 1.9 with high confidence, so I will build that shareware version and use its documented -playdemo command with the short filename E1M1-010.",
+   "at": 25,
+   "thought": "The header and the 1995 date point to Doom 1.9 with high confidence, so I’ll build that shareware version and play the floppy’s LMP directly with the documented `-playdemo` option.",
    "did": "build",
    "with": {
-    "name": "Doom 1.9 shareware",
-    "idea": "The LMP header version 109 matches Doom 1.9, whose README documents DOOM -playdemo for playing recordings.",
+    "name": "Doom 1.9",
+    "idea": "The 0x6d demo-version byte and E1M1 name indicate a Doom 1.9 recording that the shareware DOOM.EXE can play with -playdemo.",
     "programs": [
-     "DOOM19S"
+     "doom19"
     ],
     "expanded_memory": true,
     "mouse": true
@@ -156,37 +239,54 @@
    "got": "Computer 1 is running. The screen (letters, 80x25):\nC:\\>"
   },
   {
-   "at": 28,
-   "thought": "The DOS machine is ready; I will inspect its directories and the floppy so I can place the recording beside DOOM.EXE without renaming its contents.",
+   "at": 31,
+   "thought": "The DOS computer is ready; I’ll locate the installed Doom directory and the floppy file before issuing the playback command.",
    "did": "type",
    "with": {
-    "text": "dir\ndir a:\n",
+    "text": "dir\ndir a:\\\n",
     "wait": 2
    },
-   "got": "The screen (letters, 80x25):\nC:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            81  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nDOOM19S              <DIR>  05-06-91 12:00p\n         4 file(s)        131,964 bytes\n         2 dir(s)      14,807,040 bytes free\nC:\\>dir a:\n Volume in drive A is DISK\n Volume Serial Number is 1991-1991\n\n Directory of A:\\\n\nE1M1-010 LMP         4,478  06-24-95  4:54a\n         1 file(s)          4,478 bytes\n         0 dir(s)       1,453,056 bytes free\nC:\\>"
+   "got": "The screen (letters, 80x25):\nC:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            81  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nDOOM19               <DIR>  05-06-91 12:00p\n         4 file(s)        131,964 bytes\n         2 dir(s)      14,807,040 bytes free\nC:\\>dir a:\\\n Volume in drive A is DISK\n Volume Serial Number is 1991-1991\n\n Directory of A:\\\n\nE1M1-010 LMP         4,478  06-24-95  4:54a\n         1 file(s)          4,478 bytes\n         0 dir(s)       1,453,056 bytes free\nC:\\>"
   },
   {
-   "at": 43,
-   "thought": "The recording is intact on A:, and Doom is in C:\\DOOM19S; I will copy it there and start playback directly.",
+   "at": 45,
+   "thought": "The expected file is present and Doom is in `C:\\DOOM19`; I’ll start the recording from the floppy and watch for the actual E1M1 gameplay rather than just a title screen.",
    "did": "type",
    "with": {
-    "text": "copy a:\\e1m1-010.lmp c:\\doom19s\\\ncd doom19s\ndoom -playdemo e1m1-010\n",
+    "text": "cd doom19\ndoom -playdemo a:\\e1m1-010\n",
     "wait": 12
+   },
+   "got": "The screen (letters, 80x25):\nW_GetNumForName: a:\\e1m1-010 not found!\nC:\\DOOM19>"
+  },
+  {
+   "at": 64,
+   "thought": "Doom interpreted the path as an internal demo lump and could not find it, so I’ll copy the recording beside `DOOM.EXE` and retry with its base filename, as the manual’s example does.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 15
    },
    "got": "The screen shows a picture, 320x200, attached."
   },
   {
-   "at": 54,
-   "thought": "Doom is visibly playing the recording in E1M1, with the player collecting shotgun shells; I will capture a short sequence to verify that the demo progresses normally rather than merely showing a game screen.",
+   "at": 77,
+   "thought": "The recording has reached a genuine “Hangar Finished” tally, but the low kill count makes me want to see its motion before judging whether this is the intended run or a version mismatch.",
    "did": "watch",
    "with": {
-    "seconds": 9
+    "seconds": 12
    },
-   "got": "Nine pictures, one every 1.0 s, from top left to bottom right. After them: The screen shows a picture, 320x200, attached."
+   "got": "Nine pictures, one every 1.3 s, from top left to bottom right. After them: The screen shows a picture, 320x200, attached."
   },
   {
-   "at": 62,
-   "thought": "The demo has completed normally and the screen proves its content: “HANGAR FINISHED,” 13% kills, 2% items, 0% secret, and a time of :10 against par :30.",
+   "at": 81,
+   "thought": "The completed tally is coherent—13% kills, 2% items, 0% secrets, and a 10-second time—so this looks like a deliberate speed run rather than corrupt playback; I’ll capture the final screen as proof.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 94,
+   "thought": "The file has played through E1M1 to its valid completion screen, so I’ll record it as open now.",
    "did": "opened",
    "with": {
     "facts": [
@@ -197,19 +297,20 @@
      "TIME :10",
      "PAR :30"
     ],
-    "proof": "The recording played through E1M1 and reached Doom’s Hangar results screen with its final statistics.",
-    "picture": 9
+    "proof": "The recording has played through Doom’s Hangar and reached a coherent completion tally with a 10-second finishing time.",
+    "picture": 0,
+    "heard": false
    },
    "got": "It is open, and somebody who only saw the screen agrees and so does the sealed note. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero."
   },
   {
-   "at": 88,
-   "thought": "The file is open and the sealed note agrees; I will save the shortest fresh-boot recipe, then settle the package’s redistribution permission.",
+   "at": 118,
+   "thought": "I’ll save the shortest working sequence: enter the Doom directory, copy the LMP locally, and invoke it by base name so Doom opens the external file.",
    "did": "recipe",
    "with": {
     "steps": [
      {
-      "type": "copy a:\\e1m1-010.lmp c:\\doom19s\\\ncd doom19s\ndoom -playdemo e1m1-010\n",
+      "type": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
       "wait": 25
      }
     ]
@@ -217,26 +318,8 @@
    "got": "Replayed from zero, and after 22 s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build 3 other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with \"failed\" or \"opened\" and one plain sentence about what happened on the screen. Then settle the permission and say good_night."
   },
   {
-   "at": 92,
-   "thought": "The recipe replayed to the same result; I will now test Doom 1.8 as the adjacent version, Doom 1.2 as an older format, and another Doom-family program, using the same recording each time.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.txt"
-   },
-   "got": "In order to create a complete collection of historic DOOM versions, as\nreleased on the Internet at the time, id Software has allowed to place\nthis file, the v1.8 shareware version of DOOM released on Jan 23, 1995,\nin the official idgames archive.\n\nThis file is collected here because of the historic interest shown in it,\nand is not supported by id Software in ANY way.  Please do NOT contact\nid Software about this file.  If you ignore this request, you will be\nsummarily BFG-ed :)\n--\nFrans P. de Vries | fpv@ftp.cdrom.com | Doom/Quake archive backup maintainer\n"
-  },
-  {
-   "at": 92,
-   "thought": "The recipe replayed to the same result; I will now test Doom 1.8 as the adjacent version, Doom 1.2 as an older format, and another Doom-family program, using the same recording each time.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom1_2.txt"
-   },
-   "got": "In order to create a complete collection of historic DOOM versions, as\nreleased on the Internet at the time, id Software has allowed to place\nthis file, the v1.2 shareware version of DOOM released on Feb 17, 1994,\nin the official idgames archive.\n\nThis file is collected here because of the historic interest shown in it,\nand is not supported by id Software in ANY way.  Please do NOT contact\nid Software about this file.  If you ignore this request, you will be\nsummarily BFG-ed :)\n--\nFrans P. de Vries | fpv@ftp.cdrom.com | Doom/Quake archive backup maintainer\n"
-  },
-  {
-   "at": 93,
-   "thought": "The recipe replayed to the same result; I will now test Doom 1.8 as the adjacent version, Doom 1.2 as an older format, and another Doom-family program, using the same recording each time.",
+   "at": 123,
+   "thought": "The successful recipe replayed to the same tally; I’ll now inspect the adjacent Doom 1.8 release, an early Doom release, and another Doom-engine game so the comparison computers test genuinely different possibilities.",
    "did": "get",
    "with": {
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom_v18.zip",
@@ -245,18 +328,65 @@
    "got": "On the bench as DOOM18: 24 files. DM.DOC 6397, DM.EXE 33640, DMFAQ66A.TXT 120201, DMFAQ66B.TXT 140594, DMFAQ66C.TXT 76898, DMFAQ66D.TXT 34572, DOOM.EXE 709865, DOOM1.WAD 4196020, DWANGO.DOC 10623, DWANGO.EXE 65021, DWANGO.STR 2536, FILE_ID.DIZ 468, HELPME.TXT 4690, IPXSETUP.EXE 18051, LICENSE.DOC 7608, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, ORDER.FRM 4617, README.TXT 59092, SERSETUP.EXE 20257, SETUP.EXE 45884, SYSOP.DOC 717, VENDOR.DOC 396"
   },
   {
-   "at": 95,
-   "thought": "The recipe replayed to the same result; I will now test Doom 1.8 as the adjacent version, Doom 1.2 as an older format, and another Doom-family program, using the same recording each time.",
+   "at": 124,
+   "thought": "The successful recipe replayed to the same tally; I’ll now inspect the adjacent Doom 1.8 release, an early Doom release, and another Doom-engine game so the comparison computers test genuinely different possibilities.",
    "did": "get",
    "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom1_2.zip",
-    "as": "doom12"
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom1_2.txt",
+    "as": "doom12txt"
    },
-   "got": "On the bench as DOOM12: 10 files. DOOM.EXE 575767, DOOM1.WAD 4225504, IPXSETUP.EXE 32134, LICENSE.DOC 6689, MODEM.CFG 393, ORDER.FRM 5619, README.EXE 34386, SERSETUP.EXE 36567, SETUP.EXE 91931, VENDOR.DOC 396"
+   "got": "On the bench as DOOM12TX: 1 files. DOOM1_2.TXT 563"
   },
   {
-   "at": 97,
-   "thought": "Both historic packages are explicitly shareware releases preserved with id Software’s permission; I will inspect their licenses and the Doom II/Heretic offerings to choose a genuinely different third program.",
+   "at": 124,
+   "thought": "The successful recipe replayed to the same tally; I’ll now inspect the adjacent Doom 1.8 release, an early Doom release, and another Doom-engine game so the comparison computers test genuinely different possibilities.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/ht_beta.txt",
+    "as": "heretictxt"
+   },
+   "got": "On the bench as HERETICT: 1 files. HT_BETA.TXT 4531"
+  },
+  {
+   "at": 124,
+   "thought": "The successful recipe replayed to the same tally; I’ll now inspect the adjacent Doom 1.8 release, an early Doom release, and another Doom-engine game so the comparison computers test genuinely different possibilities.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/hexdemo.txt",
+    "as": "hexentxt"
+   },
+   "got": "On the bench as HEXENTXT: 1 files. HEXDEMO.TXT 2463"
+  },
+  {
+   "at": 127,
+   "thought": "Doom 1.8 is available with a full license document, while the other candidates need their notes checked for version and distribution suitability; I’ll read those before building them.",
+   "did": "read",
+   "with": {
+    "file": "DOOM12TX/DOOM1_2.TXT"
+   },
+   "got": "In order to create a complete collection of historic DOOM versions, as\nreleased on the Internet at the time, id Software has allowed to place\nthis file, the v1.2 shareware version of DOOM released on Feb 17, 1994,\nin the official idgames archive.\n\nThis file is collected here because of the historic interest shown in it,\nand is not supported by id Software in ANY way.  Please do NOT contact\nid Software about this file.  If you ignore this request, you will be\nsummarily BFG-ed :)\n--\nFrans P. de Vries | fpv@ftp.cdrom.com | Doom/Quake archive backup maintainer\n"
+  },
+  {
+   "at": 127,
+   "thought": "Doom 1.8 is available with a full license document, while the other candidates need their notes checked for version and distribution suitability; I’ll read those before building them.",
+   "did": "read",
+   "with": {
+    "file": "HERETICT/HT_BETA.TXT"
+   },
+   "got": "===========================================================================\nReview                  : Back to the roots! :)\n===========================================================================\nPrimary purpose         : Historical reasons\n                          Single+Coop play / Deathmatch\n===========================================================================\nTitle                   : HERETIC - WIDE AREA BETA\nFilename                : HERETIC1.WAD HERETIC.EXE etc.\n                          (Beta-shareware with three levels)\nRelease date            : Dec. 20 1994\nAuthor                  : RAVEN/ID SOFTWARE\nEmail Address           : -\n\nDescription             : This is a wide area beta release of the [...] \n                          game HERETIC.  The first three levels are \n                          included.  Note that this is NOT a final release \n                         "
+  },
+  {
+   "at": 127,
+   "thought": "Doom 1.8 is available with a full license document, while the other candidates need their notes checked for version and distribution suitability; I’ll read those before building them.",
+   "did": "read",
+   "with": {
+    "file": "HEXENTXT/HEXDEMO.TXT"
+   },
+   "got": "===========================================================================\nArchive Maintainer      : Hexen demo for /historic\nUpdate to               :\nAdvanced engine needed  :\nPrimary purpose         : Single+Coop play & Deathmatch\n===========================================================================\nTitle                   : Hexen: Beyond Heretic DEMO\nFilename                : HEXEN.WAD, HEXEN.EXE + others\nRelease date            : 2 Oct 1995 \nAuthor                  : Raven Software & id Software\nEmail Address           :\nOther Files By Author   :\nMisc. Author Info       : \n\nDescription             : Four level demo of Hexen that was released four\n                          weeks before the retail version.\n\nAdditional Credits to   : leileilol for unearthing the file\n===========================================================================\n* What is included *\n\nNew levels     "
+  },
+  {
+   "at": 127,
+   "thought": "Doom 1.8 is available with a full license document, while the other candidates need their notes checked for version and distribution suitability; I’ll read those before building them.",
    "did": "read",
    "with": {
     "file": "DOOM18/LICENSE.DOC",
@@ -265,33 +395,34 @@
    "got": "\"), which is the shareware version \nor episode one  of the game program.  For purposes of this section, \"use\" \nmeans loading the Software into RAM, as well as installation on a hard disk \nor other storage  device.  You shall not:  rent, lease, sell, distribute for money \nor other consideration, modify, translate, disassemble,  decompile, reverse \nengineer, or create derivative works based upon the Software.  You agree that \nthe Software will not be shipped, transferred or  exported into any country in\nviolation of the U.S. Export Administration Act (or any other law governing such \nmatters) and that you will not utilize, in any other manner, the Software in \nviolation of any applicable law.\n\n     2.  Commercial Use is Prohibited:  Under no circumstances shall you, the end \nuser, be permitt\n[...]\nr authorized to commercially exploit the Software.  \nNeither you nor anyone at your direction"
   },
   {
-   "at": 97,
-   "thought": "Both historic packages are explicitly shareware releases preserved with id Software’s permission; I will inspect their licenses and the Doom II/Heretic offerings to choose a genuinely different third program.",
-   "did": "read",
+   "at": 131,
+   "thought": "Doom 1.2 is a suitably much older comparison, and Hexen’s demo explicitly permits distribution and uses a modified Doom engine; I’ll fetch those two packages while keeping Doom 1.8 as the adjacent-version test.",
+   "did": "get",
    "with": {
-    "file": "DOOM12/LICENSE.DOC",
-    "find": "distribute"
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/doom1_2.zip",
+    "as": "doom12"
    },
-   "got": "that word is not in it"
+   "got": "On the bench as DOOM12: 10 files. DOOM.EXE 575767, DOOM1.WAD 4225504, IPXSETUP.EXE 32134, LICENSE.DOC 6689, MODEM.CFG 393, ORDER.FRM 5619, README.EXE 34386, SERSETUP.EXE 36567, SETUP.EXE 91931, VENDOR.DOC 396"
   },
   {
-   "at": 97,
-   "thought": "Both historic packages are explicitly shareware releases preserved with id Software’s permission; I will inspect their licenses and the Doom II/Heretic offerings to choose a genuinely different third program.",
-   "did": "browse",
+   "at": 133,
+   "thought": "Doom 1.2 is a suitably much older comparison, and Hexen’s demo explicitly permits distribution and uses a modified Doom engine; I’ll fetch those two packages while keeping Doom 1.8 as the adjacent-version test.",
+   "did": "get",
    "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/"
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/hexdemo.zip",
+    "as": "hexen"
    },
-   "got": "doom/\ndoom2/\ndoom3/\net/\netqw/\nheretic/\nhexen/\nhexen2/\nidouts/\nmacquake/\nqeradiant/\nquake/\nquake2/\nquake3/\nquake4/\nquakeworld/\nsource/\nteamarena/\nunsup/\nwolf/\nwolf3d/"
+   "got": "On the bench as HEXEN: 11 files. DM.DOC 6437, DM.EXE 21484, HEXEN.EXE 856845, HEXEN.WAD 10615976, IPXSETUP.EXE 18003, MODEM.CFG 67, MODEM.NUM 67, MODEM.STR 3405, README.TXT 3288, SERSETUP.EXE 20273, SETUP.EXE 47259"
   },
   {
-   "at": 103,
-   "thought": "Doom 1.8’s license expressly permits electronic distribution and copies for others; I will test that adjacent version first with the identical copy-and-play procedure.",
+   "at": 138,
+   "thought": "I’ll test Doom 1.8 first because its demo format is closest to 1.9 and should reveal whether the version byte is enforced or merely informational.",
    "did": "build",
    "with": {
-    "name": "Doom 1.8 shareware",
-    "idea": "Doom 1.8 is the version immediately beside 1.9 and may reject or desynchronize a version-109 LMP.",
+    "name": "Doom 1.8",
+    "idea": "Doom 1.8 is the immediately preceding shareware release and tests whether this version-109 demo also plays there.",
     "programs": [
-     "DOOM18"
+     "doom18"
     ],
     "expanded_memory": true,
     "mouse": true
@@ -299,34 +430,34 @@
    "got": "Computer 2 is running. The screen (letters, 80x25):\nC:\\>"
   },
   {
-   "at": 118,
-   "thought": "The Doom 1.8 machine is ready, so I will run the same recording through its -playdemo command and watch for a version error or incorrect playback.",
+   "at": 166,
+   "thought": "The Doom 1.8 machine is ready, so I’ll replay the same local-copy and `-playdemo` sequence and inspect the result.",
    "did": "type",
    "with": {
-    "text": "copy a:\\e1m1-010.lmp c:\\doom18\\\ncd doom18\ndoom -playdemo e1m1-010\n",
-    "wait": 12
+    "text": "cd doom18\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 25
    },
    "got": "The screen (letters, 80x25):\nDemo is from a different game version!\nC:\\DOOM18>"
   },
   {
-   "at": 120,
-   "thought": "Doom 1.8 rejects the file immediately with “Demo is from a different game version!”, confirming that the adjacent executable is not compatible.",
+   "at": 168,
+   "thought": "Doom 1.8 rejects the recording explicitly as being from a different game version, confirming that the adjacent release is not interchangeable.",
    "did": "failed",
    "with": {
-    "why": "Doom 1.8 returned to DOS with “Demo is from a different game version!”",
+    "why": "Doom 1.8 stops at DOS with “Demo is from a different game version!”",
     "picture": 0
    },
    "got": "Noted. 2 more, a different kind of computer than the ones before."
   },
   {
-   "at": 126,
-   "thought": "The adjacent version fails for a clear reason; I will now try the much older Doom 1.2 shareware, whose demo format predates the 109 header.",
+   "at": 173,
+   "thought": "Next I’ll test Doom 1.2, whose older demo header should provide a clear contrast with the version-109 byte in this file.",
    "did": "build",
    "with": {
-    "name": "Doom 1.2 shareware",
-    "idea": "Doom 1.2 is a much older Doom DOS release and should show whether this newer version-109 recording is backward compatible.",
+    "name": "Doom 1.2",
+    "idea": "Doom 1.2 is a much older shareware release and should show whether the recording depends on the later demo format.",
     "programs": [
-     "DOOM12"
+     "doom12"
     ],
     "expanded_memory": true,
     "mouse": true
@@ -334,100 +465,62 @@
    "got": "Computer 3 is running. The screen (letters, 80x25):\nC:\\>"
   },
   {
-   "at": 142,
-   "thought": "The Doom 1.2 machine is ready; I will issue the equivalent commands in its own directory and observe the actual failure or playback.",
+   "at": 201,
+   "thought": "The Doom 1.2 machine is ready; I’ll use the same commands so any difference comes from the program version rather than the playback method.",
    "did": "type",
    "with": {
-    "text": "copy a:\\e1m1-010.lmp c:\\doom12\\\ncd doom12\ndoom -playdemo e1m1-010\n",
-    "wait": 12
+    "text": "cd doom12\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+    "wait": 25
    },
    "got": "The screen shows a picture, 320x200, attached."
   },
   {
-   "at": 158,
-   "thought": "Doom 1.2 does not reject the header, but the player is standing at a wall with unchanged health and ammunition, which suggests desynchronization; I will watch it to distinguish bad playback from a valid run.",
+   "at": 223,
+   "thought": "Doom 1.2 has entered gameplay instead of rejecting the header, so I’ll watch the full run to see whether it reproduces the same route and 10-second completion or desynchronizes.",
    "did": "watch",
    "with": {
-    "seconds": 12
+    "seconds": 20
    },
-   "got": "Nine pictures, one every 1.3 s, from top left to bottom right. After them: The screen shows a picture, 320x200, attached."
+   "got": "Nine pictures, one every 2.2 s, from top left to bottom right. After them: The screen (letters, 80x25):\n....................................................................\n        DOOM: Knee-Deep in the Dead a hellish 3-D game by id Software.\n        ................................................................\n        Sure, don't order DOOM. Sit back with your milk and cookies and\n        let the universe go to Hell. Don't face the onslaught of demons\n        and spectres that await you on The Shores of Hell. Avoid the\n        terrifying confrontations with cacodemons and lost souls that\n        infest Inferno.\n\n        Or, act like a man! Slap a few shells into your shotgun and\n        let's kick some demonic butt. Order the entire DOOM trilogy now!\n        After all, you'll probably end up in Hell eventually. Shouldn't\n        you know your way around before you make the extended "
   },
   {
-   "at": 161,
-   "thought": "The older engine leaves the player stuck against the same wall throughout the sequence, unlike the completed ten-second run in Doom 1.9, so this is desynchronized playback rather than a valid opening.",
+   "at": 232,
+   "thought": "Doom 1.2 leaves the player motionless against a wall, briefly shows “GAME SAVED,” and exits without the Hangar completion tally, so its apparent playback is a desynchronization rather than a valid opening.",
    "did": "failed",
    "with": {
-    "why": "Doom 1.2 played incompatible input: the player remained stuck against a wall with 50 bullets and 100% health instead of completing the demo.",
-    "picture": 9
+    "why": "Doom 1.2 desynchronizes against a wall, flashes “GAME SAVED,” and exits without completing Hangar.",
+    "picture": 5
    },
    "got": "Noted. 1 more, a different kind of computer than the ones before."
   },
   {
-   "at": 164,
-   "thought": "The older Doom engine produces invalid wall-stuck playback; for a different kind of program I will try the shareware Heretic engine, another id-tech DOS game with demo playback but different game data.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/heretic/"
-   },
-   "got": "00index.txt\n10_12rhp.exe\n10_12rhp.txt\n10_12shp.exe\n10_12shp.txt\nheretic1.zip\nheretic2.zip\nhergif.txt\nhergif.zip\nhtic13rp.exe\nhtic_v12.txt\nhtic_v12.zip"
-  },
-  {
-   "at": 167,
-   "thought": "The Heretic directory offers version 1.2 shareware and a 1.3 patch; I will read its description and fetch the complete 1.2 package for the cross-engine test.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/heretic/htic_v12.txt"
-   },
-   "got": "Heretic is a supernatural blast-fest that is the most realistic,\r\naction-packed fantasy combat computer game for the PC.  Created\r\nby the graphic masters at Raven Software in concert with the\r\ntechnical gurus of id Software, Heretic adds new levels of play\r\nand graphic wonder to the tried and true DOOM gaming environment.\r\n486-33, 4 megs RAM, VGA, 10 megs HD space. Version 1.2\r\nRSAC ADVISORY (tm), Violence: 3 (Blood and Gore)\r\n\r\n"
-  },
-  {
-   "at": 168,
-   "thought": "The Heretic directory offers version 1.2 shareware and a 1.3 patch; I will read its description and fetch the complete 1.2 package for the cross-engine test.",
-   "did": "get",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/heretic/htic_v12.zip",
-    "as": "heretic12"
-   },
-   "got": "On the bench as HERETIC1: 22 files. DM.EXE 21017, DM.TXT 6397, DWANGO.EXE 73621, DWANGO.SRV 546, DWANGO.STR 2536, DWANGO.TMP 73, DWANGO.TXT 11197, FILE_ID.DIZ 462, HELPME.TXT 4662, HERETIC.EXE 728031, HERETIC1.WAD 5120920, IPXSETUP.EXE 17971, LICENSE.DOC 7685, MODEM.CFG 50, MODEM.NUM 33, MODEM.STR 3289, ORDER.FRM 4476, README.TXT 20353, SERSETUP.EXE 20257, SETUP.EXE 47096, VENDOR.DOC 556, VIOHT.EXE 19203"
-  },
-  {
-   "at": 168,
-   "thought": "The Heretic directory offers version 1.2 shareware and a 1.3 patch; I will read its description and fetch the complete 1.2 package for the cross-engine test.",
-   "did": "browse",
-   "with": {
-    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/heretic/00index.txt"
-   },
-   "got": "idstuff/heretic\n-------------------------------------------------------------\nhergif.zip\tHeretic screenshots\nhtic_v10.zip\tHeretic shareware Episode 1\nheretic1.zip\nheretic2.zip\tditto, in handy 1.44 megs .zips \n"
-  },
-  {
-   "at": 171,
-   "thought": "Heretic 1.2 is a complete shareware package built on the Doom environment, making it a reasonable cross-program test; I will confirm its playback syntax and license before building it.",
+   "at": 238,
+   "thought": "For the different-program test I’ll use the Hexen demo, another Doom-engine game with explicit distribution permission, and check its documentation for the corresponding demo command.",
    "did": "read",
    "with": {
-    "file": "HERETIC1/README.TXT",
+    "file": "HEXEN/README.TXT",
     "find": "playdemo"
    },
-   "got": " HERETIC BOMBS TO DOS WITH A \"Z_MALLOC\" ERROR, YOU DON'T HAVE\nENOUGH MEMORY FOR THE MAXDEMO AMOUNT SPECIFIED!\n\nWhen you wish to stop recording, press the Q or F10 keys and both\nplayers will exit to DOS.  To play the demo back, merely type,\n\"heretic -playdemo demoz\" and the demo will play back.  To see the\nother player, press the F12 key.  Press F12 to toggle between all\nplayers in the demo.  The TAB key will display the automap.\n\nYou can set the name of the demo file to anything you want. \"demoz\"\nwas just an example name.\n\n-------------------------------------------------------------\nRUNNING HERETIC FROM THE COMMAND LINE \n-------------------------------------------------------------\nMuch of the information you give to Heretic through the DM and \nSETUP program can be provided by passing pro"
+   "got": "that word is not in it"
   },
   {
-   "at": 171,
-   "thought": "Heretic 1.2 is a complete shareware package built on the Doom environment, making it a reasonable cross-program test; I will confirm its playback syntax and license before building it.",
+   "at": 239,
+   "thought": "Hexen’s short README does not document demo playback, so I’ll read its command-line section before trying the Doom-compatible option.",
    "did": "read",
    "with": {
-    "file": "HERETIC1/LICENSE.DOC",
-    "find": "Electronic Distribution"
+    "file": "HEXEN/README.TXT"
    },
-   "got": "Software on a pay-per-play basis;\n\ne.  Distribute the Software for money or other consideration; or\n\nf.  In any manner and through any medium whatsoever commercially exploit the \n    software or use the software for any commercial purpose.;\n\n    3   Electronic Distribution is Permitted: ID grants to you the right to distribute, royalty free \nand by electronic means only, the Software; provided, however the Software must be so \ndistributed only in compressed format.\n\n     4.   Copyright.  The Software is owned by Raven Software, Inc. and \nexclusively licensed to id Software for distribution and is protected by United \nStates copyright laws and international treaty provisions.  You must treat \nthe Software like any other copyrighted material, except that you may make \ncopies of the Software "
+   "got": "Hexen: Beyond Heretic DEMO\nReleased October 2nd, 1995\n--------------------------------------\nCreated by Raven Software (C) 1995\nPublished by id Software\nDistributed by GT Interactive Software\n--------------------------------------\nWorldwide retail release date: Oct 30th\nHexen is NOT a shareware product.\n\nThis is a 4-level demo of the new action-adventure Hexen: Beyond Heretic,\nthe sequel to the original Heretic first-person action-adventure. Besides\nthe storyline, the major differences between Heretic and Hexen are numerous.\n\n  * Three character classes: Fighter, Cleric and Mage. At the start of\n    your adventure, you choose which class you want to play through the\n    entire game of Hexen. In multiplayer mode, you can choose which \n    character you want to use to either inflict punishment (Deathmatch)\n    or to help your comrades through the adventure (Cooperative).\n    \n    The Fight"
   },
   {
-   "at": 176,
-   "thought": "Heretic documents the same -playdemo option and permits electronic distribution, so I will build it as the third comparison and feed it the unchanged Doom recording.",
+   "at": 244,
+   "thought": "Hexen is a reasonable engine-relative test even though its README lacks playback syntax; I’ll build it and try the same external-demo command to see whether it recognizes or rejects the Doom recording.",
    "did": "build",
    "with": {
-    "name": "Heretic 1.2 shareware",
-    "idea": "Heretic 1.2 is a different Doom-engine DOS game with documented LMP playback, useful for testing whether another program of its kind can interpret this recording.",
+    "name": "Hexen Demo 1995",
+    "idea": "Hexen is a different game on a modified Doom engine, making it a reasonable cross-program test for this Doom LMP.",
     "programs": [
-     "HERETIC1"
+     "hexen"
     ],
     "expanded_memory": true,
     "mouse": true
@@ -435,41 +528,286 @@
    "got": "Computer 4 is running. The screen (letters, 80x25):\nC:\\>"
   },
   {
-   "at": 192,
-   "thought": "The Heretic machine is ready; I will copy the LMP beside HERETIC.EXE and invoke its documented playback command.",
+   "at": 272,
+   "thought": "The Hexen machine is ready; I’ll copy the LMP beside its executable and invoke `HEXEN -playdemo` with the same base name.",
    "did": "type",
    "with": {
-    "text": "copy a:\\e1m1-010.lmp c:\\heretic1\\\ncd heretic1\nheretic -playdemo e1m1-010\n",
-    "wait": 12
+    "text": "cd hexen\ncopy a:\\e1m1-010.lmp\nhexen -playdemo e1m1-010\n",
+    "wait": 25
    },
-   "got": "The screen (letters, 80x25):\nR_TextureNumForName: SKY3 not found\nC:\\HERETIC1>"
+   "got": "The screen (letters, 80x25):\nC:\\>cd hexen\nC:\\HEXEN>copy a:\\e1m1-010.lmp\na:\\e1m1-010.lmp =>> .\\e1m1-010.lmp\nC:\\HEXEN>hexen -playdemo e1m1-010\nDOS/4GW Professional Protected Mode Run-time  Version 1.97\nCopyright (c) Rational Systems, Inc. 1990-1994\n\n===============================================================================\n                             Hexen:  Beyond Heretic\n                              4 Level Beta Release\n\n                           Press any key to continue.\n==============================================================================="
   },
   {
-   "at": 194,
-   "thought": "Heretic exits with “R_TextureNumForName: SKY3 not found,” showing that the Doom recording requests map data the different game cannot supply.",
+   "at": 294,
+   "thought": "Hexen has stopped at its introductory “Press any key to continue” screen, so I’ll dismiss that prompt and watch whether the requested demo starts or an error follows.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 20
+   },
+   "got": "The screen (letters, 80x25):\nHexen:  Beyond Heretic\nC:\\HEXEN>"
+  },
+  {
+   "at": 298,
+   "thought": "Hexen exits back to DOS after its banner without displaying the recording, so it cannot serve as a playback program for this file.",
    "did": "failed",
    "with": {
-    "why": "Heretic 1.2 returned to DOS with “R_TextureNumForName: SKY3 not found” instead of playing the Doom recording.",
+    "why": "Hexen shows its beta banner and then returns to DOS without playing the Doom recording.",
     "picture": 0
    },
    "got": "Noted. That is enough proof. Settle the permission if you have not, then say good_night."
   },
   {
-   "at": 196,
-   "thought": "All three comparisons fail informatively, while Doom 1.9 alone completes the recording; I will record the makers’ explicit electronic-distribution permission from the Doom shareware license.",
+   "at": 301,
+   "thought": "The comparisons support Doom 1.9 as the correct version; I’ll record id Software’s explicit permission for royalty-free electronic distribution of the compressed shareware software.",
    "did": "permission",
    "with": {
     "file": "DOOM18/LICENSE.DOC",
-    "words": "ID grants to you the right to distribute, royalty free and by electronic means only, the Software; provided, however the Software must be so distributed only in compressed format."
+    "words": "Electronic Distribution is Permitted: ID grants to you the right to distribute, royalty free and by electronic means only, the Software; provided, however the Software must be so distributed only in compressed format."
    },
-   "got": "Checked, the words stand there. This computer may stay on the shelf."
+   "got": "That is the package of another computer. The words have to come from the one that is kept, or from the place it came from."
   },
   {
-   "at": 198,
-   "thought": "The redistribution permission is verified, so I will close the notebook with the version-specific lesson and the observed comparison failures.",
+   "at": 304,
+   "thought": "The license must come from the retained Doom 1.9 package or its source, so I’ll check the accompanying FAQ and order text for that release’s own distribution wording.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "freely distributed"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 304,
+   "thought": "The license must come from the retained Doom 1.9 package or its source, so I’ll check the accompanying FAQ and order text for that release’s own distribution wording.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "distribute"
+   },
+   "got": "ies are exact and complete;\n      (b) the copies include the copyright notice and these paragraphs\n          in their entirety;\n      (c) the copies give obvious credit to the author, Hank Leukart;\n      (d) the copies are in electronic form.\nII. To distribute this work, or copies made under the provisions\n    above, so long as\n      (a) this is the original work and not a derivative form;\n      (b) you do not charge a fee for copying or for distribution;\n      (c) you ensure that the distributed form includes the copyright\n          notice, this paragraph, the disclaimer of warranty in\n          their entirety and credit to the author;\n      (d) the distributed form is not in an electronic magazine or\n          within computer software (prior explicit permission may be\n          obtained \n[...]\nm.\nII. To distribute this work, or copies made under the provisions\n    above, so long as\n   "
+  },
+  {
+   "at": 304,
+   "thought": "The license must come from the retained Doom 1.9 package or its source, so I’ll check the accompanying FAQ and order text for that release’s own distribution wording.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/ORDER.FRM",
+    "find": "distribute"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 304,
+   "thought": "The license must come from the retained Doom 1.9 package or its source, so I’ll check the accompanying FAQ and order text for that release’s own distribution wording.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/README.TXT",
+    "find": "Electronic Distribution"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 308,
+   "thought": "The FAQ’s copying terms cover the FAQ itself, not Doom, so I’ll inspect the source archive’s legal notice and the 1.9 update package for the game’s own license.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/README.legal",
+    "as": "legal"
+   },
+   "got": "On the bench as LEGAL: 1 files. README.LEGAL 1141"
+  },
+  {
+   "at": 308,
+   "thought": "The FAQ’s copying terms cover the FAQ itself, not Doom, so I’ll inspect the source archive’s legal notice and the 1.9 update package for the game’s own license.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/19_udpat.txt",
+    "as": "updatetxt"
+   },
+   "got": "On the bench as UPDATETX: 1 files. 19_UDPAT.TXT 145"
+  },
+  {
+   "at": 308,
+   "thought": "The FAQ’s copying terms cover the FAQ itself, not Doom, so I’ll inspect the source archive’s legal notice and the 1.9 update package for the game’s own license.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66B.TXT",
+    "find": "freely distributed"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 308,
+   "thought": "The FAQ’s copying terms cover the FAQ itself, not Doom, so I’ll inspect the source archive’s legal notice and the 1.9 update package for the game’s own license.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66C.TXT",
+    "find": "freely distributed"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 311,
+   "thought": "I’ll read the archive’s legal notice and update description to see whether either supplies redistribution terms for the retained release.",
+   "did": "read",
+   "with": {
+    "file": "LEGAL/README.LEGAL"
+   },
+   "got": "   ************************************************************************\n   *                                                                      *\n   *  The material at this ftp site is not placed on CDROM or sold for    *\n   *  profit, but we have no control over mirroring sites making such     *\n   *  use of the materials in this archive.  Do not upload anything to    *\n   *  this site that has distribution restrictions that prohibit this.    *\n   *                                                                      *\n   *  If you upload any software that is not completely your own work,    *\n   *  please ensure that the file can be freely redistributed.            *\n   *                                                                      *\n   *  If you upload any software that does not meet these conditions      *\n   *  you are BREAKING THE LAW, and either the author or 3D Game"
+  },
+  {
+   "at": 311,
+   "thought": "I’ll read the archive’s legal notice and update description to see whether either supplies redistribution terms for the retained release.",
+   "did": "read",
+   "with": {
+    "file": "UPDATETX/19_UDPAT.TXT"
+   },
+   "got": "This file upgrades DOOM version 1.9 registered to The Ultimate DOOM.\nDecompress this file to your DOOM directory and type 'pshell' to start.\n\n"
+  },
+  {
+   "at": 311,
+   "thought": "I’ll read the archive’s legal notice and update description to see whether either supplies redistribution terms for the retained release.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66D.TXT",
+    "find": "distribut"
+   },
+   "got": "  Authors may use this optimized DMXGUS WAD in their own WAD files,\nand may use it as a base to further modify the GUS's GM mapping,\nprovided they give me (Tom Klok) credit within the DMXGUS resource and\non their PWAD documentation.\n\n     Anyone may distribute this WAD, provided you include this text\nfile with attributions.  You may distribute this pwad in via any media\n(BBS, floppy disk, CDROM, etc).\n\n[18-4]: Why does the game crash when using my Gravis UltraSound?\n================================================================\n        DOOM v1.2 has a small bug which causes DOOM to crash on some\nsystems, some of the time.  People have reported that these crashes\ncan be minimized by using an IRQ at 7 or less, and upgrading the GUS'\non-board RAM to 1024k.\n\n[18-5]: Why won't my Pro Audio Sp\n[...]\n a base to further modify the GUS's GM mapping,\nprovided they give me (Tom Klok) credit withi"
+  },
+  {
+   "at": 314,
+   "thought": "The archive’s general notice is not a maker’s license, so I’ll inspect the official 1.8-to-1.9 shareware patch notes, which may contain the missing 1.9 license without changing the retained computer.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/18_19drp.txt",
+    "as": "patchtxt"
+   },
+   "got": "On the bench as PATCHTXT: 1 files. 18_19DRP.TXT 150"
+  },
+  {
+   "at": 315,
+   "thought": "The archive’s general notice is not a maker’s license, so I’ll inspect the official 1.8-to-1.9 shareware patch notes, which may contain the missing 1.9 license without changing the retained computer.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/dms18_19.txt",
+    "as": "patch2txt"
+   },
+   "got": "On the bench as PATCH2TX: 1 files. DMS18_19.TXT 70"
+  },
+  {
+   "at": 315,
+   "thought": "The archive’s general notice is not a maker’s license, so I’ll inspect the official 1.8-to-1.9 shareware patch notes, which may contain the missing 1.9 license without changing the retained computer.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "DOOM is shareware"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 315,
+   "thought": "The archive’s general notice is not a maker’s license, so I’ll inspect the official 1.8-to-1.9 shareware patch notes, which may contain the missing 1.9 license without changing the retained computer.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "copying DOOM"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 316,
+   "thought": "I’ll read the two patch descriptions and, if they identify the correct shareware update, inspect its included license as part of the same Doom 1.9 release.",
+   "did": "read",
+   "with": {
+    "file": "PATCHTXT/18_19DRP.TXT"
+   },
+   "got": "This file upgrades DOOM version 1.8 registered to version 1.9 registered.\nDecompress this file to your DOOM directory and type 'pshell' to start.\n\n"
+  },
+  {
+   "at": 316,
+   "thought": "I’ll read the two patch descriptions and, if they identify the correct shareware update, inspect its included license as part of the same Doom 1.9 release.",
+   "did": "read",
+   "with": {
+    "file": "PATCH2TXT/DMS18_19.TXT"
+   },
+   "got": "That did not work: no such file on the bench"
+  },
+  {
+   "at": 322,
+   "thought": "The first patch is for registered Doom, while `dms18_19` is the shareware update; I’ll fetch that package and look for its license text.",
+   "did": "get",
+   "with": {
+    "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/dms18_19.zip",
+    "as": "doom19patch"
+   },
+   "got": "On the bench as DOOM19PA: 2 files. PATCH.ZIP 90548, README.1ST 658"
+  },
+  {
+   "at": 323,
+   "thought": "The shareware update contains a nested patch archive and a readme; I’ll read the readme for the exact release and any distribution instructions.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19PA/README.1ST"
+   },
+   "got": "Applying the shareware DOOM patch:\n\n*NOTE: THIS PATCH ONLY WORKS WITH SHAREWARE DOOM VERSION 1.8. IT WILL\nNOT WORK WITH ANY OTHER VERSION.\n\n1. Start with a clean install of shareware DOOM 1.8. This will make sure\nthere are no problems patching due to modified wad files or a modified\nDOOM.EXE. \n.\n2. Unzip the file \"PATCH.ZIP\" into the shareware DOOM directory.\n\n3. Change to the shareware DOOM directory (if you are not already there).\n\n4. Type \"PATCH\"\n\n5. After the patch is complete the message \"Batch file missing\" will\nappear. Ignore it.\n\nHow to reach id Software:\n\nAOL - idsoftwr1\nCIS - 74250,2566\nInternet - help@idsoftware.com\n"
+  },
+  {
+   "at": 326,
+   "thought": "The retained 1.9 package itself contains no game-distribution license, so I’ll make one final targeted check of its FAQ for shareware copying terms before settling the permission accordingly.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "redistribut"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 326,
+   "thought": "The retained 1.9 package itself contains no game-distribution license, so I’ll make one final targeted check of its FAQ for shareware copying terms before settling the permission accordingly.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66B.TXT",
+    "find": "redistribut"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 326,
+   "thought": "The retained 1.9 package itself contains no game-distribution license, so I’ll make one final targeted check of its FAQ for shareware copying terms before settling the permission accordingly.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/DMFAQ66A.TXT",
+    "find": "copies of DOOM"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 326,
+   "thought": "The retained 1.9 package itself contains no game-distribution license, so I’ll make one final targeted check of its FAQ for shareware copying terms before settling the permission accordingly.",
+   "did": "read",
+   "with": {
+    "file": "DOOM19/README.TXT",
+    "find": "copies"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 328,
+   "thought": "No text in the retained Doom 1.9 package grants redistribution of the game itself, so I’ll leave the permission wording empty and keep the computer only for this file’s owner.",
+   "did": "permission",
+   "with": {
+    "file": "DOOM19/README.TXT",
+    "words": ""
+   },
+   "got": "Noted. This computer is kept only for the owner of the file."
+  },
+  {
+   "at": 331,
+   "thought": "The proof, replay, comparisons, and permission are settled; I’ll finish with the key technical lesson about the version byte and Doom’s external-demo filename handling.",
    "did": "good_night",
    "with": {
-    "learned": "An LMP beginning with 0x6d is a Doom version-109 demo; Doom 1.9 shareware plays E1M1-010.LMP correctly with DOOM -playdemo E1M1-010 and reaches Hangar Finished in :10. Doom 1.8 rejects the version, Doom 1.2 desynchronizes into wall-stuck movement, and Heretic 1.2 fails on missing SKY3."
+    "learned": "A Doom LMP beginning with 0x6d is a version-1.9 demo; copy it beside DOOM.EXE and use `doom -playdemo basename`, not a path with an extension. Doom 1.8 rejects it by version, Doom 1.2 desynchronizes, and Hexen does not play it."
    },
    "got": "Good night."
   }
@@ -478,11 +816,11 @@
   {
    "n": 1,
    "phase": "search",
-   "name": "Doom 1.9 shareware",
-   "idea": "The LMP header version 109 matches Doom 1.9, whose README documents DOOM -playdemo for playing recordings.",
+   "name": "Doom 1.9",
+   "idea": "The 0x6d demo-version byte and E1M1 name indicate a Doom 1.9 recording that the shareware DOOM.EXE can play with -playdemo.",
    "programs": [
     {
-     "as": "DOOM19S",
+     "as": "DOOM19",
      "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip"
     }
    ],
@@ -493,31 +831,36 @@
    },
    "keys": [
     {
-     "type": "dir\ndir a:\n",
+     "type": "dir\ndir a:\\\n",
      "wait": 2
     },
     {
-     "type": "copy a:\\e1m1-010.lmp c:\\doom19s\\\ncd doom19s\ndoom -playdemo e1m1-010\n",
+     "type": "cd doom19\ndoom -playdemo a:\\e1m1-010\n",
      "wait": 12
     },
     {
-     "wait": 9
+     "type": "copy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+     "wait": 15
+    },
+    {
+     "wait": 12
     }
    ],
    "result": "opened",
-   "why": "The recording played through E1M1 and reached Doom’s Hangar results screen with its final statistics.",
+   "why": "The recording has played through Doom’s Hangar and reached a coherent completion tally with a 10-second finishing time.",
    "screen": "",
    "sound": {
     "seconds": 0,
-    "loudness": 0
+    "loudness": 0,
+    "now": 0
    },
-   "seconds": 41
+   "seconds": 71
   },
   {
    "n": 2,
    "phase": "controls",
-   "name": "Doom 1.8 shareware",
-   "idea": "Doom 1.8 is the version immediately beside 1.9 and may reject or desynchronize a version-109 LMP.",
+   "name": "Doom 1.8",
+   "idea": "Doom 1.8 is the immediately preceding shareware release and tests whether this version-109 demo also plays there.",
    "programs": [
     {
      "as": "DOOM18",
@@ -531,24 +874,25 @@
    },
    "keys": [
     {
-     "type": "copy a:\\e1m1-010.lmp c:\\doom18\\\ncd doom18\ndoom -playdemo e1m1-010\n",
-     "wait": 12
+     "type": "cd doom18\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+     "wait": 25
     }
    ],
    "result": "failed",
-   "why": "Doom 1.8 returned to DOS with “Demo is from a different game version!”",
+   "why": "Doom 1.8 stops at DOS with “Demo is from a different game version!”",
    "screen": "Demo is from a different game version!\nC:\\DOOM18>",
    "sound": {
     "seconds": 0,
-    "loudness": 0
+    "loudness": 0,
+    "now": 0
    },
-   "seconds": 20
+   "seconds": 33
   },
   {
    "n": 3,
    "phase": "controls",
-   "name": "Doom 1.2 shareware",
-   "idea": "Doom 1.2 is a much older Doom DOS release and should show whether this newer version-109 recording is backward compatible.",
+   "name": "Doom 1.2",
+   "idea": "Doom 1.2 is a much older shareware release and should show whether the recording depends on the later demo format.",
    "programs": [
     {
      "as": "DOOM12",
@@ -562,111 +906,118 @@
    },
    "keys": [
     {
-     "type": "copy a:\\e1m1-010.lmp c:\\doom12\\\ncd doom12\ndoom -playdemo e1m1-010\n",
-     "wait": 12
+     "type": "cd doom12\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
+     "wait": 25
     },
     {
-     "wait": 12
+     "wait": 20
     }
    ],
    "result": "failed",
-   "why": "Doom 1.2 played incompatible input: the player remained stuck against a wall with 50 bullets and 100% health instead of completing the demo.",
-   "screen": "",
+   "why": "Doom 1.2 desynchronizes against a wall, flashes “GAME SAVED,” and exits without completing Hangar.",
+   "screen": "....................................................................\n        DOOM: Knee-Deep in the Dead a hellish 3-D game by id Software.\n        ................................................................\n        Sure, don't order DOOM. Sit back with your milk and cookies and\n        let the universe go to Hell. Don't face the onslaught of demons\n        and spectres that await you on The Shores of Hell. Avoid the\n        terrifying confrontations with cacodemons and lost souls that\n        infest Inferno.\n\n        Or, act like a man! Slap a few shells into your shotgun and\n        let's kick some demonic butt. Order the entire DOOM trilogy now!\n        After all, you'll probably end",
    "sound": {
     "seconds": 0,
-    "loudness": 0
+    "loudness": 0,
+    "now": 0
    },
-   "seconds": 37
+   "seconds": 62
   },
   {
    "n": 4,
    "phase": "controls",
-   "name": "Heretic 1.2 shareware",
-   "idea": "Heretic 1.2 is a different Doom-engine DOS game with documented LMP playback, useful for testing whether another program of its kind can interpret this recording.",
+   "name": "Hexen Demo 1995",
+   "idea": "Hexen is a different game on a modified Doom engine, making it a reasonable cross-program test for this Doom LMP.",
    "programs": [
     {
-     "as": "HERETIC1",
-     "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/heretic/htic_v12.zip"
+     "as": "HEXEN",
+     "url": "https://ftp.fu-berlin.de/pc/games/idgames/historic/hexdemo.zip"
     }
    ],
    "setup": {
     "ems": true,
     "mouse": true,
-    "mb": 20
+    "mb": 25
    },
    "keys": [
     {
-     "type": "copy a:\\e1m1-010.lmp c:\\heretic1\\\ncd heretic1\nheretic -playdemo e1m1-010\n",
-     "wait": 12
+     "type": "cd hexen\ncopy a:\\e1m1-010.lmp\nhexen -playdemo e1m1-010\n",
+     "wait": 25
+    },
+    {
+     "press": "enter",
+     "wait": 20
     }
    ],
    "result": "failed",
-   "why": "Heretic 1.2 returned to DOS with “R_TextureNumForName: SKY3 not found” instead of playing the Doom recording.",
-   "screen": "R_TextureNumForName: SKY3 not found\nC:\\HERETIC1>",
+   "why": "Hexen shows its beta banner and then returns to DOS without playing the Doom recording.",
+   "screen": "Hexen:  Beyond Heretic\nC:\\HEXEN>",
    "sound": {
     "seconds": 0,
-    "loudness": 0
+    "loudness": 0,
+    "now": 0
    },
-   "seconds": 20
+   "seconds": 57
   }
  ],
- "cost": 0.2038506,
+ "cost": 0.31556599999999985,
  "kept": {
-  "name": "Doom 1.9 shareware",
-  "proof": "The recording played through E1M1 and reached Doom’s Hangar results screen with its final statistics.",
+  "name": "Doom 1.9",
+  "proof": "The recording has played through Doom’s Hangar and reached a coherent completion tally with a 10-second finishing time.",
+  "heard": false,
   "witness": {
    "agree": true,
-   "sees": "HANGAR\nFINISHED\n\nKILLS        13%\nITEMS         2%\nSECRET        0%\n\nTIME         :10     PAR     :30",
+   "sees": "HANGAR\nFINISHED\n\nKILLS 13%\nITEMS 2%\nSECRET 0%\n\nTIME :10\nPAR :30",
    "facts": [
     {
-     "fact": "File name: E1M1-010.LMP",
+     "fact": "E1M1-010.LMP",
      "verdict": "not shown"
     },
     {
-     "fact": "Level: E1M1",
+     "fact": "Ultra Violence",
      "verdict": "not shown"
     },
     {
-     "fact": "Difficulty: Ultra Violence",
-     "verdict": "not shown"
-    },
-    {
-     "fact": "Kills: 13%",
+     "fact": "Kills 13%",
      "verdict": "same"
     },
     {
-     "fact": "Items: 2%",
+     "fact": "Items 2%",
      "verdict": "same"
     },
     {
-     "fact": "Secrets: 0%",
+     "fact": "Secrets 0%",
      "verdict": "same"
     },
     {
-     "fact": "Time: 00:10 (10 seconds)",
+     "fact": "Time 00:10",
      "verdict": "same"
     },
     {
-     "fact": "Level name/title: HANGAR",
+     "fact": "E1M1",
+     "verdict": "same"
+    },
+    {
+     "fact": "10 seconds as the optimal time for E1M1",
      "verdict": "not shown"
     },
     {
-     "fact": "Screen status/title: FINISHED",
+     "fact": "Inability to break 10 seconds even with -nomonsters",
      "verdict": "not shown"
     },
     {
-     "fact": "Par time: :30 (30 seconds)",
+     "fact": "Without cheating",
      "verdict": "not shown"
     }
    ],
-   "summary": "The screen matches the kills, items, secrets, and time, but does not show the filename, E1M1 designation, or Ultra Violence difficulty.",
+   "summary": "The screen matches the reported percentages and 10-second time, identifies E1M1 as HANGAR, and does not show the filename, difficulty, or the note’s optimization claims.",
    "own": []
   },
   "n": 1,
-  "idea": "The LMP header version 109 matches Doom 1.9, whose README documents DOOM -playdemo for playing recordings.",
+  "idea": "The 0x6d demo-version byte and E1M1 name indicate a Doom 1.9 recording that the shareware DOOM.EXE can play with -playdemo.",
   "programs": [
    {
-    "as": "DOOM19S",
+    "as": "DOOM19",
     "url": "https://ftp.fu-berlin.de/pc/games/idgames/idstuff/doom/doom19s.zip"
    }
   ],
@@ -677,22 +1028,19 @@
   },
   "recipe": [
    {
-    "type": "copy a:\\e1m1-010.lmp c:\\doom19s\\\ncd doom19s\ndoom -playdemo e1m1-010\n",
+    "type": "cd doom19\ncopy a:\\e1m1-010.lmp\ndoom -playdemo e1m1-010\n",
     "wait": 25
    }
   ],
   "replay": {
-   "after": 22.3,
-   "same": 99.97
+   "after": 22,
+   "same": 99.98
   },
-  "permission": {
-   "file": "DOOM18/LICENSE.DOC",
-   "words": "ID grants to you the right to distribute, royalty free and by electronic means only, the Software; provided, however the Software must be so distributed only in compressed format."
-  }
+  "permission": null
  },
  "done": {
   "opened": true,
-  "learned": "An LMP beginning with 0x6d is a Doom version-109 demo; Doom 1.9 shareware plays E1M1-010.LMP correctly with DOOM -playdemo E1M1-010 and reaches Hangar Finished in :10. Doom 1.8 rejects the version, Doom 1.2 desynchronizes into wall-stuck movement, and Heretic 1.2 fails on missing SKY3."
+  "learned": "A Doom LMP beginning with 0x6d is a version-1.9 demo; copy it beside DOOM.EXE and use `doom -playdemo basename`, not a path with an extension. Doom 1.8 rejects it by version, Doom 1.2 desynchronizes, and Hexen does not play it."
  },
- "seconds": 198
+ "seconds": 331
 }

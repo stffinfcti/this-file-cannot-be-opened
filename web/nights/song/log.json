@@ -1,0 +1,1726 @@
+{
+ "file": "MUSIC1.S3M",
+ "size": 600860,
+ "date": "1993-10-01",
+ "began": "2026-12-29T16:06:23.892Z",
+ "note": "",
+ "steps": [
+  {
+   "at": 3,
+   "thought": "I’ll inspect the tracker archives and their indexes first, because the SCRM header and 1993 Future Crew credits point to a Scream Tracker 3 module that needs a period-correct player.",
+   "did": "browse",
+   "with": {
+    "url": "https://files.scene.org/browse/mirrors/hornet/music/programs/"
+   },
+   "got": "compress/\nconvert/\nemulate/\nfrontend/\nmixers/\nplayers/\nrippers/\nsamplers/\nsongtext/\nspectrum/\ntrackers/\nunusual/\nhttps://files.scene.org/get/mirrors/hornet/music/programs/00_index.txt"
+  },
+  {
+   "at": 11,
+   "thought": "The archive separates players from trackers, so I’ll check both indexes for Scream Tracker 3 and a player known to handle early S3M files correctly.",
+   "did": "browse",
+   "with": {
+    "url": "https://files.scene.org/browse/mirrors/hornet/music/programs/players/"
+   },
+   "got": "https://files.scene.org/get/mirrors/hornet/music/programs/players/00_index.txt\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/alogic11.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/amod030.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/amp24.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/ampw122.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/ap_0430.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/asmod09s.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/awemod76.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/awemp151.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/awereset.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/players/bbzpl105.zip\nhttps://files.scene.org/get/mirrors/h"
+  },
+  {
+   "at": 11,
+   "thought": "The archive separates players from trackers, so I’ll check both indexes for Scream Tracker 3 and a player known to handle early S3M files correctly.",
+   "did": "browse",
+   "with": {
+    "url": "https://files.scene.org/browse/mirrors/hornet/music/programs/trackers/"
+   },
+   "got": "https://files.scene.org/get/mirrors/hornet/music/programs/trackers/00_index.txt\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/16fix.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/akm-mt24.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/amusic11.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/ask.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/ast110.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/compsd13.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/dgtrekr3.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/digiti32.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/dtrk200a.zip\nhttps://files.scene.org/get/mirrors/hornet/music/programs/trackers/easymod.zip\nhttps://files.scene.org/get/mir"
+  },
+  {
+   "at": 15,
+   "thought": "The tracker archive has Scream Tracker 3.21, the contemporary native editor for this format; I’ll read the archive descriptions and its own documentation before choosing the first computer.",
+   "did": "get",
+   "with": {
+    "as": "st3",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/trackers/scrmt321.zip"
+   },
+   "got": "On the bench as ST3: 12 files. !UNZIP-D 0, ARMANI.S3M 17554, EXAMPLE.SMP 5412, FCINFO17.TXT 33345, FCSITE17.TXT 11951, FILE_ID.DIZ 210, SLEDGE.EXE 3457, SLI2IO 827, ST3.DOC 61813, ST3.EXE 126252, TECH.DOC 19399, WHATSNEW.321 4457"
+  },
+  {
+   "at": 16,
+   "thought": "The tracker archive has Scream Tracker 3.21, the contemporary native editor for this format; I’ll read the archive descriptions and its own documentation before choosing the first computer.",
+   "did": "get",
+   "with": {
+    "as": "playerindex",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/00_index.txt"
+   },
+   "got": "On the bench as PLAYERIN: 1 files. 00_INDEX.TXT 24947"
+  },
+  {
+   "at": 16,
+   "thought": "The tracker archive has Scream Tracker 3.21, the contemporary native editor for this format; I’ll read the archive descriptions and its own documentation before choosing the first computer.",
+   "did": "get",
+   "with": {
+    "as": "trackerindex",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/trackers/00_index.txt"
+   },
+   "got": "On the bench as TRACKERI: 1 files. 00_INDEX.TXT 6884"
+  },
+  {
+   "at": 19,
+   "thought": "The package includes the original ST3 executable, documentation, and Future Crew information, so I’ll verify its version, hardware setup, and redistribution terms now.",
+   "did": "read",
+   "with": {
+    "file": "ST3/FILE_ID.DIZ"
+   },
+   "got": "........................................\n. Future Crew presents ...      ... ....\n........................................\n.   SCREAM TRACKER    ...   ...    ... .\n........................................\n"
+  },
+  {
+   "at": 19,
+   "thought": "The package includes the original ST3 executable, documentation, and Future Crew information, so I’ll verify its version, hardware setup, and redistribution terms now.",
+   "did": "read",
+   "with": {
+    "file": "ST3/ST3.DOC",
+    "find": "Sound Blaster"
+   },
+   "got": ". ST3 only saves in\n        .S3M and .MOD format, though.\n\n1.2 Hardware Requirements\n\n          In order to run Scream Tracker 3.2, you need at least a 386SX,\n        a VGA display and a soundcard. The supported soundcards are Sound\n        Blaster, Sound Blaster Pro, Gravis Ultrasound and all cards that\n        are 100% compatible with any of the above. The FM-options only work\n        on SB and SB-Pro compatible cards, since GUS doesn't have an FM\n        chip. There is no mouse support, since it wouldn't really be\n        convenient in this style of tracker.\n          You should also have some EMS, since Scream Tracker loads the\n        sampledata into EMS (even with a GUS). The patterndata is stored in\n        conventional (below 640k) memory. If you're running low on memory,\n        t\n[...]\nn 3.2, Editing Patterns.\n          The soundcard configuration is handled by autodetection. I"
+  },
+  {
+   "at": 19,
+   "thought": "The package includes the original ST3 executable, documentation, and Future Crew information, so I’ll verify its version, hardware setup, and redistribution terms now.",
+   "did": "read",
+   "with": {
+    "file": "ST3/FCINFO17.TXT",
+    "find": "spread"
+   },
+   "got": "                               .\n...............................................................................\n\n        Welcome to the FCINFO file version 1.7 !\n\n        This textfile is a new revision of FCINFO16.TXT, which was\n        originally spread with the 2nd Assembly '94 invitation intro.\n\n        This textfile was written to tell you about Future Crew, to\n        give you answers to most of the things you would probably like\n        to ask us, and to tell you how to get more demos.\n\n        If you are interested in us making a demo for you, please,\n        start reading from the next paragraph in this file.\n\n        This file has changed quite much since FCINFO16.TXT, mostly \n        because we tried to make this a little shorter. The most important\n        change is the contac\n[...]\nem freely as long\n        as you make no modifications to them. Also, no money can be charged"
+  },
+  {
+   "at": 19,
+   "thought": "The package includes the original ST3 executable, documentation, and Future Crew information, so I’ll verify its version, hardware setup, and redistribution terms now.",
+   "did": "read",
+   "with": {
+    "file": "ST3/WHATSNEW.321"
+   },
+   "got": "\n\n\n                      What's new in Scream Tracker 3.21\n                      ---------------------------------\n\n     Bugs fixed:\n\n     * The 'Out of Gravis memory' message appearing whenever loading\n       instruments through the instrument library has been fixed to\n       appear only when appropriate.\n\n\n\n                       What's new in Scream Tracker 3.2\n                       --------------------------------\n\n       As we promised in the last version of Scream Tracker, if enough\n     bugs are found, a new version will be released. This file is a\n     compilation of the bugs that were found and the features that have\n     been added to ST. The fact still remains, there are no guarantees of\n     a new version of Scream Tracker or any updates. Bug reports will still\n     be received at edge@xgw.fi, though.\n       This list of bugs is so that everyone knows what to avoid doing if\n"
+  },
+  {
+   "at": 19,
+   "thought": "The package includes the original ST3 executable, documentation, and Future Crew information, so I’ll verify its version, hardware setup, and redistribution terms now.",
+   "did": "read",
+   "with": {
+    "file": "TRACKERI/00_INDEX.TXT",
+    "find": "scrmt321"
+   },
+   "got": "InterWave - load RTM, MOD,\n                              | S3M, XM files - save RTM, MOD, XM files\nsadt2.zip        194658       Adlib Tracker 2 : SA2\nsbst20d4.zip     369384       SB Studio v2.05 : MOD\nsclub_sw.zip     581025       Sound Club : MOD\nscrmt321.zip     183556       Scream Tracker v3.21 by Future Crew : S3M\nsndinfo4.zip      36375       SndInfo v0.4 : Gives info on IT, ITS, ITI, XM,\n                              | S3M, S3I, FAR, ULT, MDL, 669, 669e, PLM, MOD\nst3fix.zip         2504       Scream Tracker 3.0 fix for pallettes : S3M\nultra160.zip     351833       UltraTracker v1.6 by MAS of Prophecy : ULT\nunis110.zip      367178       UNIS669 v1.10 by Jason Nunn : 669\nvs11_sw.zip      721808       Velvet Studio v1.1\nxmlite10.zip      13905       Xmlite 1.0 by SSG of arteffect\nxmst"
+  },
+  {
+   "at": 23,
+   "thought": "The bytes show 100 orders, 54 patterns, 77 instruments, and tracker version 0x1302, so I’m highly confident this is an early Scream Tracker 3 song; I’ll use ST3.21 with EMS and Sound Blaster, then check its documented load and play keys.",
+   "did": "read",
+   "with": {
+    "file": "ST3/ST3.DOC",
+    "find": "F9"
+   },
+   "got": " The Protracker effects left out, thus, are Set filter and Funkrepeat.\n        Most songs play fine without them, though.\n\n2.5     Setting up Scream Tracker\n\n          The first thing you most likely want to do is set up ST. Pressing\n        Shift + F9 will activate the setup screen. The first thing on the left\n        is the screen color selection. You can define 13 of the 16 colors on\n        the palette by changing the values there. The numbers are the red,\n        green and blue values of each color. They range between 0 and 63. You\n        can use the + and - keys to adjust the brightness of the color. D will\n        restore the default palette.\n          The two directories are the default directories for your samples and\n        songs. The trailing backslash is not necessary.\n      \n[...]\n teaching music\n        theory is not the main purpose of this document, I will not go into\n "
+  },
+  {
+   "at": 23,
+   "thought": "The bytes show 100 orders, 54 patterns, 77 instruments, and tracker version 0x1302, so I’m highly confident this is an early Scream Tracker 3 song; I’ll use ST3.21 with EMS and Sound Blaster, then check its documented load and play keys.",
+   "did": "read",
+   "with": {
+    "file": "ST3/ST3.DOC",
+    "find": "Load Song"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 23,
+   "thought": "The bytes show 100 orders, 54 patterns, 77 instruments, and tracker version 0x1302, so I’m highly confident this is an early Scream Tracker 3 song; I’ll use ST3.21 with EMS and Sound Blaster, then check its documented load and play keys.",
+   "did": "read",
+   "with": {
+    "file": "ST3/ST3.DOC",
+    "find": "F5"
+   },
+   "got": ".2     F2 - Edit Pattern\n        3.2.1   The Edit Display\n        3.2.2   Entering Notes\n        3.2.3   Pattern Edit Commands\n        3.2.4   Area Commands\n        3.3     F3 - Instrument List\n        3.4     F4 - Instrument Library\n        3.5     F5 - Info Screen\n        3.6     Global Commands\n\n        4.      Miscellaneous\n        4.1     Making Amiga .MOD modules with ST3\n        4.2     Adlib FM-songs\n        4.3     Closing Words\n\n\nChapter 1. Introduction\n\n          This document is not a complete beginner's guide to the Scream\n        Tracker program, nor is it a text on making better music. It does\n        not tell you how to program an .S3M player (the technical specs for\n        that are in TECH.DOC) and it most certainly contains no code. It is\n        made for those who have \n[...]\n top of the\n        sample you want to load. You can change the directory by either pressing\n"
+  },
+  {
+   "at": 23,
+   "thought": "The bytes show 100 orders, 54 patterns, 77 instruments, and tracker version 0x1302, so I’m highly confident this is an early Scream Tracker 3 song; I’ll use ST3.21 with EMS and Sound Blaster, then check its documented load and play keys.",
+   "did": "read",
+   "with": {
+    "file": "ST3/FCINFO17.TXT",
+    "find": "freely"
+   },
+   "got": ".....................................................................\n\n        All our demos and programs, except the ones which we have created\n        for different companies, are freeware.\n\n        This means that you can copy and distribute them freely as long\n        as you make no modifications to them. Also, no money can be charged\n        for our products. This means that you can not sell these products\n        without our permission. However a small compensation for copying/\n        spreading them is acceptable.\n\n        Future Crew's freeware software is supplied \"as is\". The authors\n        hereby disclaim all warranties relating to all Future Crew freeware,\n        express or implied, including but not limited to damage to hardware,\n        software and/or data from use of Futu\n[...]\nrk.\n \nQ: Where can I get your and other groups' demos?\nA: There are several ways to get demos"
+  },
+  {
+   "at": 33,
+   "thought": "ST3.21’s own text explicitly permits unmodified copying and distribution, and its F5 key both opens the live info screen and starts playback, so I’ll build that native setup.",
+   "did": "build",
+   "with": {
+    "name": "Scream Tracker 3.21",
+    "idea": "The SCRM header, 0x1302 tracker version, and Purple Motion credits identify an early Scream Tracker 3 module, best played by Future Crew's native ST3.21 with EMS and Sound Blaster.",
+    "programs": [
+     "ST3"
+    ],
+    "expanded_memory": true,
+    "mouse": false
+   },
+   "got": "Computer 1 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 40,
+   "thought": "The DOS machine is ready; I’ll inspect its directory so I can launch the tracker from the folder containing its executable and the supplied song.",
+   "did": "type",
+   "with": {
+    "text": "dir\n",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            72  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nST3                  <DIR>  05-06-91 12:00p\n         4 file(s)        131,955 bytes\n         2 dir(s)      20,045,824 bytes free\nC:\\>"
+  },
+  {
+   "at": 51,
+   "thought": "The program is in C:\\ST3 while the original file is on A:, so I’ll copy it beside ST3 under its short DOS name and start the tracker there.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\st3\ncd st3\nst3\n",
+    "wait": 8
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            72  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nST3                  <DIR>  05-06-91 12:00p\n         4 file(s)        131,955 bytes\n         2 dir(s)      20,045,824 bytes free\nC:\\>copy a:\\music1.s3m c:\\st3\na:\\music1.s3m =>> c:\\st3\\music1.s3m\nC:\\>cd st3\nC:\\ST3>st3\n\nJemmEx: exception 06 occured at CS:EIP=235B:000001A7, ERRC=00000000\nSS:ESP=235B:000046E7 EBP=00000001 EFL=00023093 CR0=80000011 CR4=00000000\nEAX=0000F5DC EBX=00000491 ECX=00000000 EDX=0000008A ESI=00004439 EDI=00000691\nDS=235B ES=04CB FS=04CB GS=043E [CS:IP]=FE FC 92 4C 8B 96 1E 9F\nPress ESC to abort program"
+  },
+  {
+   "at": 53,
+   "thought": "ST3.21 crashes inside the JemmEx expanded-memory manager before its interface appears, so this attempt cannot play the file; I’ll record that specific failure and try a contemporary standalone S3M player instead.",
+   "did": "failed",
+   "with": {
+    "why": "Scream Tracker 3.21 crashes at startup with a JemmEx exception 06 before displaying its interface.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 13 attempts left."
+  },
+  {
+   "at": 56,
+   "thought": "The failure is in the tracker’s memory-manager path rather than evidence of a bad song, so I’ll look for a 1993-era dedicated S3M player with Sound Blaster support and clearer DOS compatibility.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "S3M"
+   },
+   "got": "    Adrenalin Module Player v0.30 by Beta of\n                              | Adrenalin : Assembly '95 Edition\namp24.zip         75419       AWE Module Player v2.4 by Grinus : Module player\n                              | for SB AWE32/64 cards. IT/XM/S3M/MOD/MTM/PTM\n                              | modules supported. The ultimate sound quality.\n                              | Many other unique features. Freeware. NEWS:\n                              | compressed IT samples + another changes.\n                              | Requirements: 386+, DOS+, EGA+, SB AWE32+.\nampw122.zip      124292       Amp For Windows V1.22 by Grinus of casa : Module\n                              | player for SB AWE32/64 cards.\n                              | IT/XM/S3M/MOD/MTM/PTM modules supported. The\n             \n[...]\n                          | Requirements: 386+, DOS+, EGA+, SB AWE32+.\nampw122.zip      12429"
+  },
+  {
+   "at": 60,
+   "thought": "The index is broad, so I’ll narrow it to the small S3M-specific player and other entries explicitly listing ordinary Sound Blaster rather than GUS or AWE hardware.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "s3m_pl2"
+   },
+   "got": "ing and about 16 adlib\n                              | module formats (AGD, HSC, RAD, D00 plus\n                              | more...)\nrt107.zip         92271       Real Tracker v1.07 : MOD, S3M, XM player for\n                              | SB/GUS\ns3m_pl2.zip       14676       S3M Player v2b\nsat10.zip         36309       SATplayer v1.0 by Acme : with source\nsmix12.zip        64702       Superiority MIX v1.2 by Superiority Complex\nsndinfo8.zip      44721       Sndinfo V0.8 by Gregorio Javier Gutierrez Barroso\n                              | of kHz : SndInfo gives info on IT, S3M, XM,\n                              | MOD, 669, FAR, ULT, MDL, PLM, ... files.\n                              | SndInfo also lists and describes samples and\n                              | modules for easy catalogin"
+  },
+  {
+   "at": 60,
+   "thought": "The index is broad, so I’ll narrow it to the small S3M-specific player and other entries explicitly listing ordinary Sound Blaster rather than GUS or AWE hardware.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "play230b"
+   },
+   "got": "writer -\n                              | html docs included, source code available\noplay100.zip     248437       OmniPlayer v1.00\np669.zip          13521       669 Player by Jason Nunn\np669gu0.zip       37188       669 Player (altered) by Jason Nunn\nplay230b.zip      50785       Mod4Win Player Engine update v2.30b\npliw002b.zip     186158       Play It V0.02a For Win95 And Winnt by Olivier\n                              | Aumage : Impulse Tracker modules player. Runs\n                              | under Win95 and WinNT. Features are FLOATING\n                              | POINT mixing routine, Surround, Digital Filter,\n                              | Volume Ramps. Full source code for BC++ 5.0\n                              | included, under GPL license. Pentium or needed.\npliw003.zip      "
+  },
+  {
+   "at": 60,
+   "thought": "The index is broad, so I’ll narrow it to the small S3M-specific player and other entries explicitly listing ordinary Sound Blaster rather than GUS or AWE hardware.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "dmp400"
+   },
+   "got": "  | etc. Also arpeggios are simple to find.\n                              | Remenber that DenzoGtr is designed to be\n                              | expanded with your own tuning, scales and\n                              | chords. So have fun, Alex.\ndmp400.zip       326215       Dual Module Player v4.00\ne_diamn1.zip      97075       Diamond Player v3.00a\nfb100b-m.zip      52620       FairPlay v1.00b by Vibrants\nfcwin.zip        179814       Amiga Futur Composer player for Win95 by Leonard\n                              | of Oxygene : Plays FC4 files (8 included in\n                              | this file)\nfinemod.zip      170684       Fin Mod v1.0 : 4-channel MOD player for Windows\nflimp12b.zip      47254       FLI & Module Player v1.2b : Play FLI and MOD/S3M\n                              "
+  },
+  {
+   "at": 60,
+   "thought": "The index is broad, so I’ll narrow it to the small S3M-specific player and other entries explicitly listing ordinary Sound Blaster rather than GUS or AWE hardware.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "m4w230bf"
+   },
+   "got": "        | Watcom 11.0 support.\njuicy17.zip       38678       Juicy Player v1.7\njukebox.zip       80685       Jukebox ROL player\nkardp161.zip     413317       KaraDos v1.6.1 MIDI Player\nld-pbp11.zip     328800       PBP-Player v1.15a by Legend Design\nm4w230bf.zip    1231435       Mod4win 2.30b Full Version : This is Mod4Win\n                              | 2.30b full version with the updated\n                              | Player32.dll file. I just took the update and\n                              | compressed it and tested it out, it worked\n                              | fine. If there are any problems with the\n                              | install, let me know and I'll test it out.\nm4w230sl.zip     401408       Mod4Win v2.30 (light version) by Jens Puchert\nm4w230sx.zip    2263540       "
+  },
+  {
+   "at": 60,
+   "thought": "The index is broad, so I’ll narrow it to the small S3M-specific player and other entries explicitly listing ordinary Sound Blaster rather than GUS or AWE hardware.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "midas95"
+   },
+   "got": "         | include playlist support with integrated\n                              | playlist editor, VU meters with digital and\n                              | analog look, drag&drop support, context\n                              | sensitive help...\nmidas95.zip       77778       Midas Player For Win '95,nt V1.0 by Bartman of\n                              | Abyss : SUMMARY: Midas'95 is a module player\n                              | based on the Midas Sound System (by Sahara\n                              | Surfers), it plays protracker MOD,\n                              | screamtracker S3M and fasttracker2 XM modules\n                              | and runs under Windows 95 and Windows NT 3.51+\n                              | (4.0 compatibility assured). FEATURES: Simple\n                   "
+  },
+  {
+   "at": 64,
+   "thought": "S3M Player v2b is the smallest format-specific candidate, while Dual Module Player is another plausible DOS option; I’ll fetch both packages and compare their documentation and redistribution notices before spending another attempt.",
+   "did": "get",
+   "with": {
+    "as": "s3mplay",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/s3m_pl2.zip"
+   },
+   "got": "On the bench as S3MPLAY: 3 files. FILE_ID.DIZ 249, S3MPLAY.DOC 522, S3MPLAY.EXE 13997"
+  },
+  {
+   "at": 66,
+   "thought": "S3M Player v2b is the smallest format-specific candidate, while Dual Module Player is another plausible DOS option; I’ll fetch both packages and compare their documentation and redistribution notices before spending another attempt.",
+   "did": "get",
+   "with": {
+    "as": "dual",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/dmp400.zip"
+   },
+   "got": "On the bench as DUAL: 17 files. DMP.DOC 18719, DMP.EXE 136530, DMP.FAQ 2637, DMP.INI 4983, DMP.REV 46511, DMP32.EXE 172169, DSETUP.EXE 38214, FILE_ID.DIZ 226, LICENSE.DSM 2165, M2AMF.EXE 62604, ORDER.DSM 7117, README 4375, SDIGUS.DSD 27648, SDIPAS.DSD 46080, SDISB.DSD 61440, SDIWSS.DSD 53248, SUPPORT.DMP 22493"
+  },
+  {
+   "at": 68,
+   "thought": "S3M Player v2b is the smallest format-specific candidate, while Dual Module Player is another plausible DOS option; I’ll fetch both packages and compare their documentation and redistribution notices before spending another attempt.",
+   "did": "get",
+   "with": {
+    "as": "real",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/rt107.zip"
+   },
+   "got": "On the bench as REAL: 6 files. DISTSITE.TXT 1064, FILE_ID.DIZ 179, HISTORY.TXT 1856, RT.EXE 90117, RT_ENG.TXT 3489, RT_FR.TXT 3470"
+  },
+  {
+   "at": 72,
+   "thought": "The dedicated player has only a tiny manual, whereas Dual Module Player includes a Sound Blaster driver and explicit license; I’ll read those texts to choose the most reliable next machine.",
+   "did": "read",
+   "with": {
+    "file": "S3MPLAY/S3MPLAY.DOC"
+   },
+   "got": "   ...................\n   .  ...  ... ..... .\n....  ...  ... ..  . ..........................................................\n.... .... .... .. .. ..........................................................\n   . S3M Player, v2. .\n   ...................\n\n        Yet another BETA... but IMPROVED...\n\n                                                Enjoy..\n                                                        Out of the Ordinary\n                                                                 // Avalanche\n.."
+  },
+  {
+   "at": 72,
+   "thought": "The dedicated player has only a tiny manual, whereas Dual Module Player includes a Sound Blaster driver and explicit license; I’ll read those texts to choose the most reliable next machine.",
+   "did": "read",
+   "with": {
+    "file": "S3MPLAY/FILE_ID.DIZ"
+   },
+   "got": "   ...................\n   .  ...  ... ..... .\n....  ...  ... ..  . ......\n.... .... .... .. .. ......\n   . S3M Player, v2. .\n   ...................\n\nNow with IMPROVED .-look:\n   - VU-Meters\n    - Fast Forward\n     - Rewind\n      - +++\n.."
+  },
+  {
+   "at": 72,
+   "thought": "The dedicated player has only a tiny manual, whereas Dual Module Player includes a Sound Blaster driver and explicit license; I’ll read those texts to choose the most reliable next machine.",
+   "did": "read",
+   "with": {
+    "file": "DUAL/README"
+   },
+   "got": "+-----------------------------------------------------------------------------+\n|                                                                             |\n|         ---===          D       S       M       I          ===---           |\n|                                                                             |\n|      ---===          Digital Sound & Music Interface          ===---        |\n|                                                                             |\n|         ---===          (C) 1993,1995 Otto Chrons          ===---           |\n|                                                                             |\n+-----------------------------------------------------------------------------+\n\n\n        DSMI is a sound interface for PC compatible computers. It\n        provides programmers with a variety of functions to play music\n        and sound effects in their progra"
+  },
+  {
+   "at": 72,
+   "thought": "The dedicated player has only a tiny manual, whereas Dual Module Player includes a Sound Blaster driver and explicit license; I’ll read those texts to choose the most reliable next machine.",
+   "did": "read",
+   "with": {
+    "file": "DUAL/LICENSE.DSM"
+   },
+   "got": "\n\n              DSMI LICENSE AGREEMENT AND COPYRIGHT NOTICE\n\n\n        Digital Sound & Music Interface (hereafter DSMI) is protected by\n        Finland's and international copyright laws. Making any copies of\n        it is considered a copyright violation with one exception. You\n        may take copies for archival purposes to protect your investment\n        from loss. You may not sell or give away this product.\n\n        This license guarantees you the right to use DSMI in your own\n        software if you don't charge for your software i.e. your\n        software is not commercial.\n\n        You may not distribute any of the source code or object\n        libraries included in the package with your software, except for\n        the object modules linked into your program. The example\n        programs are for educational purposes only and may not be sold\n        or given away.\n\n        The inc"
+  },
+  {
+   "at": 72,
+   "thought": "The dedicated player has only a tiny manual, whereas Dual Module Player includes a Sound Blaster driver and explicit license; I’ll read those texts to choose the most reliable next machine.",
+   "did": "read",
+   "with": {
+    "file": "REAL/RT_ENG.TXT"
+   },
+   "got": "                                 DOC_ENG.TXT\n\n                   Documentation for Real Tracker 1.07\n                   \n                (c) Copyright 1995,1996 Arnaud Hasenfratz\n\n\n\n1. What you need\n2. How to use Real Tracker\n3. Known bugs and limitations\n4. Future improvements\n5. Greetings\n6. Contacting the author\n\n\nReal Tracker has been designed to be tracker, but for the moment it has no\nedit functions. But it works well as a module player, that's why I release\nthis version.\n\n\n1. What you need\n----------------\n\n- PC with 80386 processor or better\n- VGA graphic card\n- Mouse\n- Sound Blaster, Sound Blaster Pro, Sound Blaster 16 or Gravis Ultrasound\n\n\n2. How to use Real Tracker\n--------------------------\n\n        2.1 The control bar\n        -------------------\n        New                : Clear the current module from memory\n        Load               : Open the load dialog box\n        Sa"
+  },
+  {
+   "at": 77,
+   "thought": "Dual Module Player’s license forbids giving it away, so I won’t use it for a shelf copy; the tiny S3M Player has no usage details, while Real Tracker explicitly supports this song’s surround feature on Sound Blaster, so I’ll check its distribution notice.",
+   "did": "read",
+   "with": {
+    "file": "REAL/DISTSITE.TXT"
+   },
+   "got": "...   Real Tracker Dist Sites\n...   -----------------------\n\n\n_______________________________________________________________________________\n\nInternet :\n\n        http://www.utbm.fr/les.personnes/arnaud.hasenfratz/rt\n.\n        ftp://ftp.cdrom.com/pub/demos/incoming/music/programs/rt???.zip\n        ftp://ftp.arosnet.se/e:\\demo/musicprog/rt???.zip\n        ftp://hagar.arts.kuleuven.ac.be/demos/music/rt???.zip\n\n_______________________________________________________________________________\n\nBelgium :\n\n.Edge Of Delight (WHQ)   +32-2-375.5651 Boca 28.8K  2:293/735\n....+32-2-375.8923 ZyXel 19.2K\n....+32-2-372.1089 ISDN        2:293/9735 (RNIS)\n\n_______________________________________________________________________________\n\nFrance :\n\n.CRePUSCULE BBS - Nantes - 24h/24 7j/7 - (+33) 40 377 822 -\n\n.MUSIC POWER BBS, 88.83.63.59, Fido 2:325/42\n\n________________________________________________________"
+  },
+  {
+   "at": 77,
+   "thought": "Dual Module Player’s license forbids giving it away, so I won’t use it for a shelf copy; the tiny S3M Player has no usage details, while Real Tracker explicitly supports this song’s surround feature on Sound Blaster, so I’ll check its distribution notice.",
+   "did": "read",
+   "with": {
+    "file": "REAL/FILE_ID.DIZ"
+   },
+   "got": "+-------------------------+\n|    Real Tracker 1.07    |\n+-------------------------+\n\n MOD, S3M and XM player for\n SB, SB Pro, SB 16 and GUS.\n\n Multi-Windows 640x480 GUI\n\n"
+  },
+  {
+   "at": 77,
+   "thought": "Dual Module Player’s license forbids giving it away, so I won’t use it for a shelf copy; the tiny S3M Player has no usage details, while Real Tracker explicitly supports this song’s surround feature on Sound Blaster, so I’ll check its distribution notice.",
+   "did": "read",
+   "with": {
+    "file": "REAL/HISTORY.TXT"
+   },
+   "got": "                                  Real Tracker\n\n                                Revision history\n\n\n\n1.00    14/03/96\n----------------\n\nFirst released version\n\n- MOD, S3M and beta XM loader\n- SB, SB Pro, SB 16 and GUS support\n\n\n1.01    28/03/96\n----------------\n\n- GUS : the displayed volume now range from 0 to 64 (instead of 0 to 63)\n- internal changes in GUS memory loader\n- musical keyboard is now disabled in the load dialog box text field\n- no more mouse pointer jumps when using many channels on a slow computer\n- now, all XM files should be loaded\n- samples are now signed in memory\n\n\n1.02    15/04/96\n----------------\n\n- created a separated command for S3M setspeed (0 to 255)\n- corrected display problems in scopes window when using many channels\n- Instrument list window now display only to the last instrument\n- implemented S3M default pannings\n- improved XM support :\n        - finetunes\n"
+  },
+  {
+   "at": 77,
+   "thought": "Dual Module Player’s license forbids giving it away, so I won’t use it for a shelf copy; the tiny S3M Player has no usage details, while Real Tracker explicitly supports this song’s surround feature on Sound Blaster, so I’ll check its distribution notice.",
+   "did": "read",
+   "with": {
+    "file": "DUAL/DMP.DOC",
+    "find": "command line"
+   },
+   "got": "                   that you cannot play AMFs on any other player, nor can\n                    you convert AMFs back to any other format.\n\n\n\n    DMP is a simple program without any fancy graphics or mouse support.\n    Most DMP options can be set with command line parameters, or by\n    setting them into DMP envrionment variable or DMP.INI setup file.\n\n\n    This is the command line syntax of DMP:\n\n\n        DMP [options] [modulename] [@listfile] [options]\n\n    where,\n\n        [modulename]    Name of the module (or modules) to play.  Wild\n                        cards are allowed.\n\n        [@listfile]     name of a file containing a list of module names.\n                        You can also use wild cards within the list file.\n\n        [options]       DMP settings\n\n                        -H,  \n[...]\nany other format.\n\n\n\n    DMP is a simple program without any fancy graphics or mouse support."
+  },
+  {
+   "at": 77,
+   "thought": "Dual Module Player’s license forbids giving it away, so I won’t use it for a shelf copy; the tiny S3M Player has no usage details, while Real Tracker explicitly supports this song’s surround feature on Sound Blaster, so I’ll check its distribution notice.",
+   "did": "read",
+   "with": {
+    "file": "DUAL/DMP.DOC",
+    "find": "shareware"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 82,
+   "thought": "Real Tracker 1.07 specifically fixed S3M loading, default panning, global volume, and EMM386 operation, making it a strong fallback even though it is newer than the song; I’ll try it with a mouse and EMS and judge the actual playback rather than its title display.",
+   "did": "build",
+   "with": {
+    "name": "Real Tracker 1.07",
+    "idea": "Real Tracker 1.07 supports S3M on Sound Blaster, implements default panning and surround, and documents fixes for S3M loading and EMM386 compatibility.",
+    "programs": [
+     "REAL"
+    ],
+    "expanded_memory": true,
+    "mouse": true
+   },
+   "got": "Computer 2 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 96,
+   "thought": "The Real Tracker machine is running; I’ll place MUSIC1.S3M in its program directory and launch RT.EXE so its graphical file selector can load the song.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\real\ncd real\nrt\n",
+    "wait": 10
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>copy a:\\music1.s3m c:\\real\na:\\music1.s3m =>> c:\\real\\music1.s3m\nC:\\>cd real\nC:\\REAL>rt\n\nV86 mode detected.\n\nJemmEx: exception 06 occured at CS:EIP=0000:0000001F, ERRC=00000000\nSS:ESP=346E:0000C1C0 EBP=0000C20A EFL=00023206 CR0=80000011 CR4=00000000\nEAX=00000087 EBX=00000000 ECX=00000000 EDX=00000000 ESI=0000013B EDI=00004A1C\nDS=2CE2 ES=0000 FS=04CB GS=043E [CS:IP]=F0 0F 00 70 00 16 00 70\nPress ESC to abort program"
+  },
+  {
+   "at": 98,
+   "thought": "Real Tracker also faults under the same JemmEx V86 environment, which points to the emulator’s EMS setup rather than either player; I’ll record it and rebuild without expanded memory to avoid that failure path.",
+   "did": "failed",
+   "with": {
+    "why": "Real Tracker 1.07 reports V86 mode and crashes with JemmEx exception 06 immediately after launch.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 12 attempts left."
+  },
+  {
+   "at": 110,
+   "thought": "Both crashes name JemmEx, so I’ll repeat the native ST3.21 idea without EMS; its documentation says EMS is recommended for samples, not an absolute startup requirement.",
+   "did": "build",
+   "with": {
+    "name": "Scream Tracker 3.21 without EMS",
+    "idea": "ST3.21 is the native player for this 0x1302 S3M, and disabling the JemmEx environment that caused exception 06 may let its real-mode Sound Blaster playback start normally.",
+    "programs": [
+     "ST3"
+    ],
+    "expanded_memory": false,
+    "mouse": false
+   },
+   "got": "Computer 3 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 124,
+   "thought": "This copy has no expanded-memory manager, so I’ll copy the module beside ST3 and launch it again to see whether the earlier exception disappears.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\st3\ncd st3\nst3\n",
+    "wait": 10
+   },
+   "got": "The screen (letters, 80x25):\nC:\\>copy a:\\music1.s3m c:\\st3\na:\\music1.s3m =>> c:\\st3\\music1.s3m\nC:\\>cd st3\nC:\\ST3>st3\n\nInvalid Opcode at 01A7 23E4 0093 0000 0000 0000 0000 0000 0000 0000 0000 0000 00\n00\nC:\\ST3>"
+  },
+  {
+   "at": 127,
+   "thought": "Without JemmEx the same ST3 startup instruction still raises Invalid Opcode, confirming that this ST3 executable is incompatible with the machine rather than merely with EMS; I’ll note that and test Real Tracker without V86 next.",
+   "did": "failed",
+   "with": {
+    "why": "Without EMS, ST3.21 still exits with Invalid Opcode at the same startup address, so the fault is not caused by JemmEx alone.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 11 attempts left."
+  },
+  {
+   "at": 135,
+   "thought": "Real Tracker’s own history says version 1.05 added EMM386 support, but its protected-mode startup may work better in plain real mode, so I’ll give that one controlled test.",
+   "did": "build",
+   "with": {
+    "name": "Real Tracker 1.07 real mode",
+    "idea": "Real Tracker 1.07 can load this S3M with Sound Blaster panning, and removing JemmEx avoids the V86-mode exception seen on the previous computer.",
+    "programs": [
+     "REAL"
+    ],
+    "expanded_memory": false,
+    "mouse": true
+   },
+   "got": "Computer 4 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 151,
+   "thought": "I’ll launch this real-mode copy with the song in C:\\REAL and inspect the graphical interface if startup succeeds.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\real\ncd real\nrt\n",
+    "wait": 10
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 11 s, in the last seconds only silence."
+  },
+  {
+   "at": 155,
+   "thought": "Real Tracker starts correctly without EMS and shows its welcome dialog, so I’ll dismiss it and use the visible Load control to select MUSIC1.S3M.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 15.6 s, in the last seconds only silence."
+  },
+  {
+   "at": 162,
+   "thought": "Enter does not activate the dialog’s OK button, so I’ll try the documented mouse-oriented interface with a keyboard shortcut for loading before resorting to pointer input.",
+   "did": "press",
+   "with": {
+    "key": "alt+l",
+    "wait": 2
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 23.5 s, in the last seconds only silence."
+  },
+  {
+   "at": 167,
+   "thought": "The dialog has no keyboard focus or shortcut response, so I’ll test whether Escape closes this informational welcome window.",
+   "did": "press",
+   "with": {
+    "key": "esc",
+    "wait": 2
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 28.5 s, in the last seconds only silence."
+  },
+  {
+   "at": 171,
+   "thought": "Escape closes the welcome window, leaving the main player; I’ll try Alt+L now that the Load button is accessible.",
+   "did": "press",
+   "with": {
+    "key": "alt+l",
+    "wait": 2
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 33.7 s, in the last seconds only silence."
+  },
+  {
+   "at": 176,
+   "thought": "Alt+L is not a shortcut here, so I’ll check the program’s documented right-button main menu for keyboard-accessible loading controls.",
+   "did": "press",
+   "with": {
+    "key": "shift+f10",
+    "wait": 2
+   },
+   "got": "The screen shows a picture, 640x480, attached. The sound card has played 39.1 s, in the last seconds only silence."
+  },
+  {
+   "at": 180,
+   "thought": "The interface is genuinely mouse-driven and the available key controls cannot click Load, so I’ll leave this attempt and switch to a command-line player that can start the song directly.",
+   "did": "failed",
+   "with": {
+    "why": "Real Tracker starts in real mode, but its welcome and Load controls require mouse clicks and no keyboard route to load the module is available.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 10 attempts left."
+  },
+  {
+   "at": 187,
+   "thought": "The small S3M Player is the simplest command-line candidate, so I’ll try it without EMS and pass MUSIC1.S3M directly; its package has no explicit redistribution permission, so any successful copy will remain owner-only.",
+   "did": "build",
+   "with": {
+    "name": "S3M Player 2b",
+    "idea": "This compact format-specific DOS player should accept MUSIC1.S3M directly and avoids both ST3's invalid opcode and Real Tracker's mouse-only loader.",
+    "programs": [
+     "S3MPLAY"
+    ],
+    "expanded_memory": false,
+    "mouse": false
+   },
+   "got": "Computer 5 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 203,
+   "thought": "I’ll copy the song into the player’s directory and invoke S3MPLAY with its filename, then inspect whether it produces real audio or only a screen.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\s3mplay\ncd s3mplay\ns3mplay music1.s3m\n",
+    "wait": 12
+   },
+   "got": "The screen (letters, 80x25):\n. Not enough memory.\nC:\\S3MPLAY>"
+  },
+  {
+   "at": 207,
+   "thought": "S3M Player recognizes the invocation but reports insufficient conventional memory, so I’ll record that and look for a player with a smaller loader or explicit XMS/EMS sample handling.",
+   "did": "failed",
+   "with": {
+    "why": "S3M Player 2b exits with 'Not enough memory' when given MUSIC1.S3M in a no-EMS DOS environment.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 9 attempts left."
+  },
+  {
+   "at": 212,
+   "thought": "The 600 KB module needs sample memory beyond the small player’s real-mode capacity, so I’ll inspect established DOS players such as Cubic Player and Midas that document virtual memory or disk-based sample handling.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "cp17.zip"
+   },
+   "got": "(final release)\ncp16.zip        1056527       Cubic Player v1.6 Full version\ncp1666.zip       495088       Cubic Player v1.666\ncp16echo.zip       1015       Cubic Player v1.6 Echos by Buzz\ncp16l.zip        266576       Cubic Player v1.6 Lite version\ncp17.zip         467299       Cubic Player v1.7\ncp20full.zip     663963       Cubic Player 2.0 Alpha Plus Plus Enhanced Full\n                              | Version by pascal : This is the FULL version of\n                              | Cubic Player 2.0 alpha plus plus enhanced. I\n                              | took the time to complete this so that people\n                              | wouldn't have to keep downloading the main\n                              | player and all the enhancements. If I missed\n                              | anythi"
+  },
+  {
+   "at": 212,
+   "thought": "The 600 KB module needs sample memory beyond the small player’s real-mode capacity, so I’ll inspect established DOS players such as Cubic Player and Midas that document virtual memory or disk-based sample handling.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "cp20full"
+   },
+   "got": "bic Player v1.6 Full version\ncp1666.zip       495088       Cubic Player v1.666\ncp16echo.zip       1015       Cubic Player v1.6 Echos by Buzz\ncp16l.zip        266576       Cubic Player v1.6 Lite version\ncp17.zip         467299       Cubic Player v1.7\ncp20full.zip     663963       Cubic Player 2.0 Alpha Plus Plus Enhanced Full\n                              | Version by pascal : This is the FULL version of\n                              | Cubic Player 2.0 alpha plus plus enhanced. I\n                              | took the time to complete this so that people\n                              | wouldn't have to keep downloading the main\n                              | player and all the enhancements. If I missed\n                              | anything, let me know.\ncp2appe.zip      456545       C"
+  },
+  {
+   "at": 212,
+   "thought": "The 600 KB module needs sample memory beyond the small player’s real-mode capacity, so I’ll inspect established DOS players such as Cubic Player and Midas that document virtual memory or disk-based sample handling.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "mikit090"
+   },
+   "got": "                        | (4.0 compatibility assured). FEATURES: Simple\n                              | but nice user interface. Test it out. It's\n                              | totally free.\nmidp100b.zip      63910       MIDAS Module Player v1.00b\nmikit090.zip      92776       Mikit 0.09 For Win95 And Nt by Jean-Paul Mikkers\n                              | : Impulse Tracker Module player for Windows '95\n                              | / NT drag & drop, playlist, easy audio setup\n                              | Req. hardware: 486+ , Win95/NT supported\n                              | soundcard\nmikm209b.zip     149626       MikMod v2.09B : Player with source\nmld220.zip        42491       The Unchained Melody 2.20 by Mak : ProTracker and\n                              | Scream Tracker 3 (MOD/"
+  },
+  {
+   "at": 212,
+   "thought": "The 600 KB module needs sample memory beyond the small player’s real-mode capacity, so I’ll inspect established DOS players such as Cubic Player and Midas that document virtual memory or disk-based sample handling.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "mikm209b"
+   },
+   "got": "        | : Impulse Tracker Module player for Windows '95\n                              | / NT drag & drop, playlist, easy audio setup\n                              | Req. hardware: 486+ , Win95/NT supported\n                              | soundcard\nmikm209b.zip     149626       MikMod v2.09B : Player with source\nmld220.zip        42491       The Unchained Melody 2.20 by Mak : ProTracker and\n                              | Scream Tracker 3 (MOD/S3M) music module player\n                              | for Gravis soundcards with file selector and\n                              | everything..\nmmp5325.zip      123088       The Multi Module Player V5.325 by Charles Attard\n                              | : High quality graphical player for\n                              | 669/LST/MOD/MTM/NST/S3M/X"
+  },
+  {
+   "at": 212,
+   "thought": "The 600 KB module needs sample memory beyond the small player’s real-mode capacity, so I’ll inspect established DOS players such as Cubic Player and Midas that document virtual memory or disk-based sample handling.",
+   "did": "read",
+   "with": {
+    "file": "PLAYERIN/00_INDEX.TXT",
+    "find": "mpp138"
+   },
+   "got": "    39137       Mind Player v1.0\nmod.zip           12018       MOD.EXE : Graphical MOD player \"MASSOUND Player\n                              | version 9\"\nmodm22a.zip      126898       Mod Masher player v2.2\nmorgl110.zip     140550       Morgul v1.10\nmpp138.zip       255342       Modplug Player V1.38 by Olivier Lapicque :\n                              | MOD/S3M/XM/IT/OKT/NST/WOW/MED/669 Player for\n                              | Windows95/NT4, Supports playlists live mixing\n                              | of 2 mods + input, Bass Expansion, Surround,\n                              | Reverb, EQ, zipped modules, VU-Meter, spectrum\n                              | analyzer, DirectSound & MMX acceleration.\n                              | WinAmp Plug-Ins & RAR support, IT Resonant\n                 "
+  },
+  {
+   "at": 218,
+   "thought": "Cubic Player 1.7 is a mature DOS candidate with configurable sound drivers, while MIDAS 1.00b is closer to the song’s era; I’ll fetch both and read their own manuals and copying terms.",
+   "did": "get",
+   "with": {
+    "as": "cubic",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/cp17.zip"
+   },
+   "got": "On the bench as CUBIC: 11 files. CP.DOC 41842, CP.DST 7999, CP.EXE 352652, CP.INI 7208, CP.REV 12370, CP.WAD 161436, CPPIC002.TGA 246546, FILE_ID.DIZ 551, SITE.FNK 2220, SYM96INV.TXT 12783, DOS4GW.EXE 254556"
+  },
+  {
+   "at": 219,
+   "thought": "Cubic Player 1.7 is a mature DOS candidate with configurable sound drivers, while MIDAS 1.00b is closer to the song’s era; I’ll fetch both and read their own manuals and copying terms.",
+   "did": "get",
+   "with": {
+    "as": "midas",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/midp100b.zip"
+   },
+   "got": "On the bench as MIDAS: 4 files. FILE_ID.DIZ 281, MIDP.DOC 21575, MIDP.EXE 57902, README.1ST 1480"
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "command line"
+   },
+   "got": ".............Using Cubic Player\n     2.1..................................General Keys\n     2.2..................................Modes and Related Keys\n     2.3..................................File Selector\n     2.4..................................Command Line Options\n\n   3......................................Special Features\n     3.1..................................Surrround Sound\n     3.2..................................Midi Usage\n     3.3..................................Cubic Player and WIN'95 / OS/2\n     3.4..................................Intelligent Memory Multiplying (IMM)\n     3.5..................................CD-Audio and Sampling Mode\n     3.6..................................Double GUS Feature\n     3.7..................................Disk Writing\n\n   4................\n[...]\nshould\n      finally work with '95.\n\n\n\n   2: Using Cubic Player\n   ======================\n\n  "
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "Sound Blaster"
+   },
+   "got": " adjust the m.vol. more precisely\n\n.   ctrl-F2/F3   : dec/inc the amplification level,\n...  this takes a little bit of time on sb, so be careful\n...  (We won't take responsibility for your ears..)\n\n.   F4           : toggle surround (only stereo and Sound Blaster)\n...  flips one channel, makes the sound surround you...\n...  a nice options for headphones or if you have\n...  4 speakers installed, (you can find a description\n...  of how to set them up below) and even if you don't.\n...  You will only hear it if some of the output is\n...  equal on both channels... (combine it with panning)\n...  does not work on a GUS of course!\n\n.   F5 F6        : slide panning. panning shifts the sound to\n...  the middle or exchanges the channels with each other\n\n...  if you use headphones, set the panning to "
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "distribute"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DST"
+   },
+   "got": "                          Cubic Player Dist Sites\n                    ...................................\n\n\n  Internet\n      http://www.th-zwickau.de/~maz/sound.html (GUS-Patches here!)\n      ftp://gawain.faw.uni-ulm.de/pub2/demoserv/music/utils/players/\n      ftp://ftp.luth.se/pub/msdos/demos/music/programs/players/\n      ftp://cdrom.com/pub/demos/music/programms/players/\n\n  FiDO Request\n      Digital Nightmare      2:2437/301 ff       Magic \"CP\"\n\n  Australia\n      ByteBLiTZ! BBS         +61-8-379-6604       9.6k\n  Belgium\n      Data Rescue BBS        +32-15-431119       28.8k\n      Unit BBS               +32-16-236127       28.8k\n      Edge of Delight        +32-2-3755651       28.8k Boca\n                             +32-2-3758923       19.2k ZyXel\n                             +32-2-3721089       64.0k ISDN\n  Brazil\n      RS-Net BBS  (3 nodes)  +55-51-594-3814     28.8k\n      AltConn B"
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/README.1ST"
+   },
+   "got": "        MIDAS Module Player v1.00 Revision B\n        ------------------------------------\n\nRead MIDP.DOC for documentation.\n\nA brief list of new features:\n        * Multitracker support\n        * Configuration saved on disk\n        * Amplification, can be adjusted on-the-fly\n        * No more GUS clicks. Ever.\n        * Better Protracker and ST3 compatibility\nAnd of course all known bugs are fixed.\n\nWhen we say MIDP is the most Protracker and Scream Tracker 3\ncompatible module player on PC we do, unlike most others, mean\nit. For example, MIDP is the only player on PC we know of that\nimplements the Sample Offset command in a 100% Protracker\ncompatible way. Check, for example, the intro music from \"Deep\"\nby Parallax, posision 14h. Play it with any other player and\ncompare to MIDP. Likewise, MIDP implements all known ST3 bugs,\nlike half-working period limits. Do not complain to us that MIDP"
+  },
+  {
+   "at": 223,
+   "thought": "Cubic Player includes DOS4GW and a full manual, suggesting protected-mode memory management independent of JemmEx; I’ll verify its command-line syntax, Sound Blaster configuration, and distribution license.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "Usage"
+   },
+   "got": "      * Just to allow sound synchronization even with no sound card.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                              \n\n.\n\nMIDAS Module Player              MIDAS Module Player usage              Page 5\n\n\n3. MIDAS Module Player usage\n\n----------------------------------------------------------------------------\n3.1. Command line syntax\n----------------------------------------------------------------------------\n\n        The command line syntax for MIDP is:\n\n                MIDP [options] <filenames> [options]\n\n                At least one module file name must be included. MIDP also\n                supports multiple modules and wildcards.\n\n        Options:\n                -r      Reconfigure MIDAS Module Player. This p\n[...]\nth no sound card.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                              "
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "freeware"
+   },
+   "got": "that word is not in it"
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "distribut"
+   },
+   "got": "ILITY AND FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT\n        WILL ANY OF THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY DAMAGES\n        CAUSED BY THE USE, OR INABILITY TO USE, OF MIDAS MODULE PLAYER.\n\n        MIDAS Module Player may freely be distributed as long as no money is\n        charged for it, and no attempt is made to restrict further copying,\n        distribution and using of MIDAS Module Player. If you have problems\n        with this, or do not understand this, contact us.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                              \n\n.\n\nMIDAS Module Player                      Foreword                       Page 2\n\n\n1. Foreword\n\n        As the version number shows, this is the first version of MIDP which\n        w\n[...]\nFOR ANY DAMAGES\n        CAUSED BY THE USE, OR INABILITY TO USE, OF MIDAS MODULE PLAYER.\n\n    "
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "Sound Blaster"
+   },
+   "got": "te that there is no autodetection for this Sound Device.\n\n\n\n\n                                                                              \n\n.\n\nMIDAS Module Player                    Configuration                    Page 4\n\n\n        4. Creative Labs Sound Blaster series\n                * Available sound card types: (-cx option)\n                        1 - Sound Blaster 1.0 or clone (DSP v1.xx)\n                        2 - Sound Blaster 1.5 (DSP v2.00)\n                        3 - Sound Blaster 2.0 (DSP v2.01)\n                        4 - Sound Blaster Pro (DSP v3.xx)\n                        5 - Sound Blaster 16 (DSP v4.00+)\n\n        5. No Sound\n                * Available sound card types: (-cx option)\n                        1 - No Sound\n                * Plays nothing, is always used when n\n[...]\n                               \n\n.\n\nMIDAS Module Player                    Configuration     "
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "Reconfigure"
+   },
+   "got": "XE, and will be used in the future when MIDP is\n        run.\n\n        After the initial configuration, you can use the command line\n        arguments to override the settings for one session, or use the command\n        line option \"-r\" to completely reconfigure MIDP. Settings forced using\n        the command line arguments are not saved to MIDP.CFG.\n\n----------------------------------------------------------------------------\n2.2. Sound Devices\n----------------------------------------------------------------------------\n\n        MIDAS uses all sound cards through modules called Sound Devices. One\n        Sound Device can include support for several sound cards which are\n        functionally alike. In the configuration screen each supported sound\n        card will appear as a separate selec\n[...]\ne syntax for MIDP is:\n\n                MIDP [options] <filenames> [options]\n\n                "
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/FILE_ID.DIZ"
+   },
+   "got": "MIDAS Module Player v1.00 Revision B\n1-32 channel module player for GUS, SB\n(Pro,16), PAS (Plus, 16) and Windows\nSound System. Plays Protracker,\nScream Tracker 3 and Multitracker\nmodules with 1-32 channels. The most\nProtracker and Scream Tracker 3\ncompatible player on PC!\n"
+  },
+  {
+   "at": 226,
+   "thought": "MIDAS explicitly aims for Scream Tracker 3.x bug-for-bug compatibility and can disable EMS, which fits both the format and this machine; I’ll check its license and setup details before trying it.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "freeware"
+   },
+   "got": "\n=============================================================================\n\n       Attention ! Read the following BEFORE using Cubic Player.\n\n=============================================================================\n\n.This material  is  not  freeware.  You  are  allowed to\n.copy it  without  restrictions for non-commercial  use.\n.No payment  of any kind may be charged for this product\n.or  any combination of products  or services  including\n.this  product  without our  authorization  and official\n.written  license.  Commercial use,  especially the\n.industrial manufacturing on any  data storage media and\n.their  distribution  without  the expressed  permission\n.of  the producer, is strictly prohibited.  This program\n.or the data files contained therein may  not be altered\n.or modifi"
+  },
+  {
+   "at": 229,
+   "thought": "MIDAS permits free distribution and offers direct Sound Blaster 16 settings, so I’ll try it without EMS using the usual DOS port 220, IRQ 7, DMA 1, and high DMA 5 if supported.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "-h"
+   },
+   "got": "\n\n                                                                              \n\n\n                          MIDAS Module Player v1.00b\n                          --------------------------\n\n            Copyright 1995 Petteri Kangaslampi and Jarno Paananen\n\n\n        MIDAS MODULE PLAYER IS PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND,\n        EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES\n        OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT\n        WILL ANY OF THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY DAMAGES\n        CAUSED BY THE USE, OR INABILITY TO USE, OF MIDAS MODULE PLAYER.\n\n        MIDAS Module Player may freely be distributed as long as no money is\n        charged for it, and no attemp\n[...]\n                      \n\n\n                          MIDAS Module Player v1.00b\n                          --------------------------\n\n   "
+  },
+  {
+   "at": 234,
+   "thought": "The manual’s option parser is case-sensitive, so I’ll use only its documented SB device, card type, port, IRQ, DMA, and EMS-disable switches and let the first run reveal any missing setting.",
+   "did": "build",
+   "with": {
+    "name": "MIDAS Module Player 1.00b",
+    "idea": "MIDAS 1.00b is designed for accurate Scream Tracker 3.x playback, supports Sound Blaster 16 directly, and can run with EMS disabled to avoid JemmEx.",
+    "programs": [
+     "MIDAS"
+    ],
+    "expanded_memory": false,
+    "mouse": false
+   },
+   "got": "Computer 6 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 250,
+   "thought": "I’ll copy the module into C:\\MIDAS and start MIDP with explicit Sound Blaster 16 settings and EMS disabled.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\midas\ncd midas\nmidp -e -s4 -c5 -p220 -i7 -d1 music1.s3m\n",
+    "wait": 12
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                        Select Sound Card                         .\n      . ................................................................ .\n      . . Gravis UltraSound (GF1 hardware mixing)                      . .\n      . . Pro Audio Spectrum                                           . .\n      . . Pro Audio Spectrum plus                                      . .\n      . . Pro Audio Spectrum 16                                        . .\n      . . Windows Sound System (Crystal/Analog CODEC)                  . .\n      . . Sound Blaster 1.0 or clone (DSP v1.xx)                       . .\n      . . Sound Blaster 1.5 (DSP v2.00)                                . .\n      . . Sound Blas"
+  },
+  {
+   "at": 254,
+   "thought": "MIDP opens its first-run configuration despite the overrides, so I’ll select Sound Blaster 16 from the menu and confirm the hardware values it requests.",
+   "did": "press",
+   "with": {
+    "key": "down",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                        Select Sound Card                         .\n      . ................................................................ .\n      . . Gravis UltraSound (GF1 hardware mixing)                      . .\n      . . Pro Audio Spectrum                                           . .\n      . . Pro Audio Spectrum plus                                      . .\n      . . Pro Audio Spectrum 16                                        . .\n      . . Windows Sound System (Crystal/Analog CODEC)                  . .\n      . . Sound Blaster 1.0 or clone (DSP v1.xx)                       . .\n      . . Sound Blaster 1.5 (DSP v2.00)                                . .\n      . . Sound Blas"
+  },
+  {
+   "at": 257,
+   "thought": "The text display does not expose the highlight, so I’ll view the screen to confirm which card is selected before pressing Enter.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 262,
+   "thought": "The highlight wrapped from No Sound to Gravis, so I’ll move up once to Sound Blaster 16 and confirm it.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                        Select Sound Card                         .\n      . ................................................................ .\n      . . Gravis UltraSound (GF1 hardware mixing)                      . .\n      . . Pro Audio Spectrum                                           . .\n      . . Pro Audio Spectrum plus                                      . .\n      . . Pro Audio Spectrum 16                                        . .\n      . . Windows Sound System (Crystal/Analog CODEC)                  . .\n      . . Sound Blaster 1.0 or clone (DSP v1.xx)                       . .\n      . . Sound Blaster 1.5 (DSP v2.00)                                . .\n      . . Sound Blas"
+  },
+  {
+   "at": 266,
+   "thought": "Sound Blaster 16 should now be highlighted, so I’ll accept it and inspect the next configuration prompt.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .               Select Sound Card I/O Port Address                 .\n      . ................................................................ .\n      . . 210h                                                         . .\n      . . 220h                                                         . .\n      . . 230h                                                         . .\n      . . 240h                                                         . .\n      . . 250h                                                         . .\n      . . 260h                                                         . .\n      . . Other                                                        . .\n      . .           "
+  },
+  {
+   "at": 270,
+   "thought": "The card selection is accepted; I’ll inspect the highlight and choose port 220h, the standard Sound Blaster address.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 282,
+   "thought": "Port 220h is already highlighted, so I’ll accept it and continue through IRQ and DMA selection.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                  Select Sound Card IRQ Number                    .\n      . ................................................................ .\n      . . 2                                                            . .\n      . . 3                                                            . .\n      . . 4                                                            . .\n      . . 5                                                            . .\n      . . 7                                                            . .\n      . . 9                                                            . .\n      . . 10                                                           . .\n      . . 11        "
+  },
+  {
+   "at": 290,
+   "thought": "The IRQ menu follows the same pattern, so I’ll check whether the command-line value 7 is already selected.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 299,
+   "thought": "IRQ 5 is highlighted by default, so I’ll move down once to IRQ 7 and accept it.",
+   "did": "press",
+   "with": {
+    "key": "down",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                  Select Sound Card IRQ Number                    .\n      . ................................................................ .\n      . . 2                                                            . .\n      . . 3                                                            . .\n      . . 4                                                            . .\n      . . 5                                                            . .\n      . . 7                                                            . .\n      . . 9                                                            . .\n      . . 10                                                           . .\n      . . 11        "
+  },
+  {
+   "at": 321,
+   "thought": "IRQ 7 should now be selected, so I’ll confirm and inspect the DMA choices.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 324,
+   "thought": "The DMA menu includes both 8-bit and 16-bit channels; I’ll inspect the current selection before choosing DMA 1.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 333,
+   "thought": "DMA 5 is highlighted, so I’ll move up twice to DMA 1 and confirm.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 338,
+   "thought": "One more upward move should select DMA 1, after which I’ll accept it.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 343,
+   "thought": "DMA 1 should now be highlighted, so I’ll confirm and inspect the output-mode menu.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select mixing rate                         .\n      . ................................................................ .\n      . . 8000Hz                                                       . .\n      . . 11025Hz                                                      . .\n      . . 16000Hz                                                      . .\n      . . 22050Hz                                                      . .\n      . . 32000Hz                                                      . .\n      . . 38000Hz                                                      . .\n      . . 44100Hz                                                      . .\n      . . Other     "
+  },
+  {
+   "at": 345,
+   "thought": "The next choice is mixing rate; I’ll inspect the default and prefer 44100 Hz if the emulator’s Sound Blaster 16 accepts it.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 349,
+   "thought": "44100 Hz is already selected, so I’ll accept it and choose stereo 16-bit output if offered.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 2
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select output mode                         .\n      . ................................................................ .\n      . . 8-bit mono                                                   . .\n      . . 8-bit stereo                                                 . .\n      . . 16-bit mono                                                  . .\n      . . 16-bit stereo                                                . .\n      . .                                                              . .\n      . .                                                              . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 352,
+   "thought": "The output menu offers 16-bit stereo, which best preserves the module’s panning; I’ll inspect the default before selecting it.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 355,
+   "thought": "16-bit mono is highlighted, so I’ll move down once to 16-bit stereo and confirm to finish setup and begin loading the song.",
+   "did": "press",
+   "with": {
+    "key": "down",
+    "wait": 1
+   },
+   "got": "(12 steps on this computer now. If it does not show the file as its maker left it, note why and change the computer.) The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select output mode                         .\n      . ................................................................ .\n      . . 8-bit mono                                                   . .\n      . . 8-bit stereo                                                 . .\n      . . 16-bit mono                                                  . .\n      . . 16-bit stereo                                                . .\n      . .                                                              . .\n      . .                                           "
+  },
+  {
+   "at": 370,
+   "thought": "The stereo option should now be selected, so I’ll confirm and watch for actual module playback.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 12
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Error: Out of conventional memory\nMIDAS error list:\n0: <2, 400> - Out of conventional memory at 400\n1: <2, 221> - Out of conventional memory at 221\n2: <2, 603> - Out of conventional memory at 603\nC:\\MIDAS> The sound card has played 0.1 s, in the last seconds only silence."
+  },
+  {
+   "at": 400,
+   "thought": "MIDAS configures the card correctly but cannot load the 600 KB module with EMS disabled, so I’ll record that and retry the same accurate player with EMS enabled, which its manual supports directly.",
+   "did": "failed",
+   "with": {
+    "why": "MIDAS 1.00b completes Sound Blaster configuration but reports 'Out of conventional memory' while loading MUSIC1.S3M with EMS disabled.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 8 attempts left."
+  },
+  {
+   "at": 406,
+   "thought": "The memory error disappeared neither in the tiny player nor MIDAS without EMS, so I’ll enable EMS for MIDAS and omit the disable switch; unlike ST3 and Real Tracker, MIDAS is a real-mode player designed to use EMS for module data.",
+   "did": "build",
+   "with": {
+    "name": "MIDAS Module Player 1.00b with EMS",
+    "idea": "MIDAS 1.00b provides accurate ST3 playback and explicitly supports EMS sample storage, which should resolve the conventional-memory exhaustion seen without EMS.",
+    "programs": [
+     "MIDAS"
+    ],
+    "expanded_memory": true,
+    "mouse": false
+   },
+   "got": "Computer 7 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 414,
+   "thought": "I’ll copy the song and invoke MIDP with explicit Sound Blaster 16 settings but leave EMS enabled, then complete the same first-run menus.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\midas\ncd midas\nmidp -s4 -c5 -p220 -i7 -d1 music1.s3m\n",
+    "wait": 5
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                        Select Sound Card                         .\n      . ................................................................ .\n      . . Gravis UltraSound (GF1 hardware mixing)                      . .\n      . . Pro Audio Spectrum                                           . .\n      . . Pro Audio Spectrum plus                                      . .\n      . . Pro Audio Spectrum 16                                        . .\n      . . Windows Sound System (Crystal/Analog CODEC)                  . .\n      . . Sound Blaster 1.0 or clone (DSP v1.xx)                       . .\n      . . Sound Blaster 1.5 (DSP v2.00)                                . .\n      . . Sound Blas"
+  },
+  {
+   "at": 418,
+   "thought": "The initial highlight is No Sound, so I’ll move up once to Sound Blaster 16 and accept it.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                        Select Sound Card                         .\n      . ................................................................ .\n      . . Gravis UltraSound (GF1 hardware mixing)                      . .\n      . . Pro Audio Spectrum                                           . .\n      . . Pro Audio Spectrum plus                                      . .\n      . . Pro Audio Spectrum 16                                        . .\n      . . Windows Sound System (Crystal/Analog CODEC)                  . .\n      . . Sound Blaster 1.0 or clone (DSP v1.xx)                       . .\n      . . Sound Blaster 1.5 (DSP v2.00)                                . .\n      . . Sound Blas"
+  },
+  {
+   "at": 422,
+   "thought": "Sound Blaster 16 is selected, so I’ll confirm and continue with the known port setting.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .               Select Sound Card I/O Port Address                 .\n      . ................................................................ .\n      . . 210h                                                         . .\n      . . 220h                                                         . .\n      . . 230h                                                         . .\n      . . 240h                                                         . .\n      . . 250h                                                         . .\n      . . 260h                                                         . .\n      . . Other                                                        . .\n      . .           "
+  },
+  {
+   "at": 425,
+   "thought": "Port 220h is the default highlighted entry, so I’ll accept it and proceed to IRQ.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                  Select Sound Card IRQ Number                    .\n      . ................................................................ .\n      . . 2                                                            . .\n      . . 3                                                            . .\n      . . 4                                                            . .\n      . . 5                                                            . .\n      . . 7                                                            . .\n      . . 9                                                            . .\n      . . 10                                                           . .\n      . . 11        "
+  },
+  {
+   "at": 427,
+   "thought": "IRQ 5 is highlighted by default, so I’ll move down to IRQ 7 and confirm.",
+   "did": "press",
+   "with": {
+    "key": "down",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                  Select Sound Card IRQ Number                    .\n      . ................................................................ .\n      . . 2                                                            . .\n      . . 3                                                            . .\n      . . 4                                                            . .\n      . . 5                                                            . .\n      . . 7                                                            . .\n      . . 9                                                            . .\n      . . 10                                                           . .\n      . . 11        "
+  },
+  {
+   "at": 432,
+   "thought": "IRQ 7 is now selected, so I’ll accept it and choose the 8-bit DMA channel.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 435,
+   "thought": "DMA 5 is highlighted, so I’ll move up twice to DMA 1 before confirming.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 439,
+   "thought": "One more upward move selects DMA 1, which matches the configured Sound Blaster device.",
+   "did": "press",
+   "with": {
+    "key": "up",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .              Select Sound Card DMA Channel Number                .\n      . ................................................................ .\n      . . 0                                                            . .\n      . . 1                                                            . .\n      . . 3                                                            . .\n      . . 5                                                            . .\n      . . 6                                                            . .\n      . . 7                                                            . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 444,
+   "thought": "DMA 1 is selected, so I’ll confirm and keep the default 44100 Hz mixing rate.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select mixing rate                         .\n      . ................................................................ .\n      . . 8000Hz                                                       . .\n      . . 11025Hz                                                      . .\n      . . 16000Hz                                                      . .\n      . . 22050Hz                                                      . .\n      . . 32000Hz                                                      . .\n      . . 38000Hz                                                      . .\n      . . 44100Hz                                                      . .\n      . . Other     "
+  },
+  {
+   "at": 447,
+   "thought": "The default rate remains 44100 Hz, so I’ll accept it and select 16-bit stereo output.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select output mode                         .\n      . ................................................................ .\n      . . 8-bit mono                                                   . .\n      . . 8-bit stereo                                                 . .\n      . . 16-bit mono                                                  . .\n      . . 16-bit stereo                                                . .\n      . .                                                              . .\n      . .                                                              . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 450,
+   "thought": "The output menu defaults to 16-bit mono, so I’ll move down once to stereo and finish configuration.",
+   "did": "press",
+   "with": {
+    "key": "down",
+    "wait": 1
+   },
+   "got": "The screen (letters, 80x25):\nMIDAS Sound System v0.40a configuration\n                    .......................................\n\n      ....................................................................\n      .                       Select output mode                         .\n      . ................................................................ .\n      . . 8-bit mono                                                   . .\n      . . 8-bit stereo                                                 . .\n      . . 16-bit mono                                                  . .\n      . . 16-bit stereo                                                . .\n      . .                                                              . .\n      . .                                                              . .\n      . .                                                              . .\n      . .           "
+  },
+  {
+   "at": 467,
+   "thought": "Stereo output is selected, so I’ll confirm and allow time for EMS allocation and playback.",
+   "did": "press",
+   "with": {
+    "key": "enter",
+    "wait": 15
+   },
+   "got": "(12 steps on this computer now. If it does not show the file as its maker left it, note why and change the computer.) The screen (letters, 80x50):\nMIDAS Module Player v1.00b - Copyright 1995 Petteri Kangaslampi & Jarno Paananen\n................................................................................\n................................................................................\n..Module:                               Type:                                 ..\n..Mixing Rate:            Mixing Mode:                           Time:        ..\n..Length:    Position:    Pattern:    Row:    Tempo:     Speed:    Vol:       ..\n................................................................................\n................................................................................"
+  },
+  {
+   "at": 469,
+   "thought": "MIDAS now reaches its playback screen instead of reporting a memory error, but the text view omits most values; I’ll inspect the graphical screen and audio state before deciding whether the song is genuinely playing.",
+   "did": "picture",
+   "with": {},
+   "got": "The screen as a picture, attached."
+  },
+  {
+   "at": 487,
+   "thought": "The playback fields are blank and no audio was reported, so this is not proof of opening; I’ll wait briefly to distinguish slow EMS loading from a stalled player.",
+   "did": "wait",
+   "with": {
+    "seconds": 15
+   },
+   "got": "The screen (letters, 80x50):\nMIDAS Module Player v1.00b - Copyright 1995 Petteri Kangaslampi & Jarno Paananen\n................................................................................\n................................................................................\n..Module:                               Type:                                 ..\n..Mixing Rate:            Mixing Mode:                           Time:        ..\n..Length:    Position:    Pattern:    Row:    Tempo:     Speed:    Vol:       ..\n................................................................................\n................................................................................"
+  },
+  {
+   "at": 495,
+   "thought": "The fields remain blank after loading time, so I’ll check the manual’s playback keys for a required start command rather than assuming automatic playback.",
+   "did": "read",
+   "with": {
+    "file": "MIDAS/MIDP.DOC",
+    "find": "space"
+   },
+   "got": " Set active channel panning to right\n                U               Set active channel panning to surround\n                T               Toggle active channel on/off\n                P               Pause module. Pree P to continue\n                Space           Mute playing. Press Space again to un-mute\n                N               Next module\n                A               Amplification adjustment screen. See below for\n                                more information.\n                V               Show MIDAS and MIDP version information.\n                F               Display free memory information\n                B               Display free memory blocks\n                F1, h           Display keyboard help\n                F8              Toggle screen blanking on/off\n\n\n\n\n  \n[...]\n\n                U               Set active channel panning to surround\n                T    "
+  },
+  {
+   "at": 504,
+   "thought": "The manual says playback should be automatic and offers no start key, so the blank screen indicates a stalled or failed load; I’ll press F1 once to see whether the program is responsive and whether any module information appears.",
+   "did": "press",
+   "with": {
+    "key": "f1",
+    "wait": 3
+   },
+   "got": "The screen (letters, 80x50):\nMIDAS Module Player v1.00b - Copyright 1995 Petteri Kangaslampi & Jarno Paananen\n................................................................................\n................................................................................\n..Module:                               Type:                                 ..\n..Mixing Rate:            Mixing Mode:                           Time:        ..\n..Length:    Position:    Pattern:    Row:    Tempo:     Speed:    Vol:       ..\n................................................................................\n................................................................................"
+  },
+  {
+   "at": 506,
+   "thought": "MIDAS is unresponsive with an empty module display and has produced no sound, so I’ll reject this attempt and move to Cubic Player’s protected-mode loader, which is better suited to a large module.",
+   "did": "failed",
+   "with": {
+    "why": "With EMS enabled, MIDAS reaches a blank playback screen but never shows module data, responds to F1, or produces audio.",
+    "picture": 0
+   },
+   "got": "Noted and thrown away. 7 attempts left."
+  },
+  {
+   "at": 510,
+   "thought": "Cubic Player uses DOS4GW rather than the failing real-mode loaders and explicitly supports S3M, surround, and Sound Blaster; I’ll read its device-selection and memory options so the next launch is correctly configured.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "-s"
+   },
+   "got": "\n\n  WARNING\n\n  this version of CP is released in a hurry. there was no time\n  to update the documentation.\n\n  the documentation is OUTDATED.\n\n  the configuration was changed completely.\n\n  most of the commandline parameters vanished, but you'll find some\n  information about the configuration in cp.ini\n\n  I'm also not quite sure about email.\n  Mail us, but do not expect an answer.\n  My (pascal's) address might (!) not work and I'm not very keen on\n   replying to letters.\n  DOJ's address will most probably work.\n  ?hook's address works, but will he read the lette\n[...]\n\n\n  WARNING\n\n  this version of CP is released in a hurry. there was no time\n  to update the documentation.\n\n  the documentation is OUTDATED.\n\n  the configuration was changed completely.\n\n  most of the commandline parameters vanished, but you'll find some\n  information about the configuration in cp.ini\n\n  I'm also not quite s"
+  },
+  {
+   "at": 510,
+   "thought": "Cubic Player uses DOS4GW rather than the failing real-mode loaders and explicitly supports S3M, surround, and Sound Blaster; I’ll read its device-selection and memory options so the next launch is correctly configured.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "SB16"
+   },
+   "got": ", but there's no -> w.rfel-mode <- available by now.\n   Help: This sampling and analysing mode by now works only with SB 2/PRO/16\n. and GUS. If you own a GUS Max please set it to normal GUS mode with\n. -cc10. If you own an AWE 32 you have to use its SB16 part with\n. -cc4. Sorry for all PAS and WSS users. Perhaps support for these\n. cards will come in one the the future versions.\n\n\n\n   3.6: Double UltraSound\n   ----------------------\n   CP can adress 2 UltraSounds at a time and output on 4 channels\n   There are 2 modes: 2D and 3D.\n   The speakers have to be set up as shown in the diagrams.\n\n.   GUS1                         GUS1\n       [L]------[R]                 [L]------[R]\n\n.    2D                           3D\n.....     [R] top\n       [L]------[R]                         /\n.   GUS2      "
+  },
+  {
+   "at": 510,
+   "thought": "Cubic Player uses DOS4GW rather than the failing real-mode loaders and explicitly supports S3M, surround, and Sound Blaster; I’ll read its device-selection and memory options so the next launch is correctly configured.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "BLASTER"
+   },
+   "got": "=====\n\n   1: Introduction\n   ================\n\n      Cubic Player (CP) is a music player which plays a variety of\n      sound formats on several sound cards.\n      The player supports the following sound cards:\n       -Gravis UltraSound\n       -SoundBlaster 1.x / 2.x / Pro / 16 / AWE 32\n       -WSS compatible cards / UltraSound MAX / UltraSound DaughterBoard\n       -Pro Audio Spectrum series\n       -Disk Writer, writes .WAV output on disk.\n       -Quiet Player =)\n      and the following music formats:\n       MOD/NST/WOW, XM, S3M, DMF, MTM, ULT, 669, OKT, PTM, AMS, MDL and MIDI.\n      If you encounter any problems with this product NOT mentioned\n      in the text, feel free to contact us. (adresses listed below).\n\n      The player works with Windows 3.x, Windows '95 and OS/2 warp.\n      May\n[...]\nt the m.vol. more precisely\n\n.   ctrl-F2/F3   : dec/inc the amplification level,\n...  this ta"
+  },
+  {
+   "at": 510,
+   "thought": "Cubic Player uses DOS4GW rather than the failing real-mode loaders and explicitly supports S3M, surround, and Sound Blaster; I’ll read its device-selection and memory options so the next launch is correctly configured.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.INI",
+    "find": "device"
+   },
+   "got": "are: loadmod, loadxm,  loads3m, loadptm, load669, loadokt\n;//              loadams, loadult, loaddmf, loadmdl, loadmtm\n  link=loadmod loadxm loads3m\n\n\n[sound]\n;// these drivers will be loaded at startup. change parameters at the\n;// sections for the devices.\n;// take those drivers out of the list, you will not need, because it\n;// will speed up the loading process and require less memory\n;// you can also add new devices by copying the section and renaming it.\n;// (8 chars only)\n  playerdevices=devpSB devpWSS devpPAS devpNone devpDisk\n  samplerdevices=devsGUS devsSB devsWSS devsNone\n  wavetabledevices=devwGUS devwAWE devwMix devwMixQ\n  rate=44100              ;// -sr44100\n  rate32=48000            ;// use this rate for 32 channels (for slow cpus)\n  16bit=on                ;// -s8-\n  stereo=\n[...]\nse drivers will be loaded at startup. change parameters at the\n;// sections for the devices.\n"
+  },
+  {
+   "at": 510,
+   "thought": "Cubic Player uses DOS4GW rather than the failing real-mode loaders and explicitly supports S3M, surround, and Sound Blaster; I’ll read its device-selection and memory options so the next launch is correctly configured.",
+   "did": "read",
+   "with": {
+    "file": "CUBIC/CP.DOC",
+    "find": "memory"
+   },
+   "got": "al Features\n     3.1..................................Surrround Sound\n     3.2..................................Midi Usage\n     3.3..................................Cubic Player and WIN'95 / OS/2\n     3.4..................................Intelligent Memory Multiplying (IMM)\n     3.5..................................CD-Audio and Sampling Mode\n     3.6..................................Double GUS Feature\n     3.7..................................Disk Writing\n\n   4......................................Notes, Bugs etc.\n\n   5......................................Information on Cubic Player\n\n   6......................................Greets, Credits\n     6.1..................................Addresses\n\n\n\n\n\n\n\n=============================================================================\n\n       Atten\n[...]\n-g : The Big-GSA !!!! on amazing 1024x768 resolution\n...  (we wish you a Pentium for this mod"
+  },
+  {
+   "at": 517,
+   "thought": "Cubic Player’s current CP.INI already loads the S3M loader and Sound Blaster driver, so I’ll try its DOS4GW build with EMS enabled and pass the module directly, avoiding the older manual’s obsolete switches.",
+   "did": "build",
+   "with": {
+    "name": "Cubic Player 1.7",
+    "idea": "Cubic Player 1.7 uses DOS4GW protected-mode memory, includes an S3M loader and Sound Blaster driver, and can play large modules without the conventional-memory limits of the earlier players.",
+    "programs": [
+     "CUBIC"
+    ],
+    "expanded_memory": true,
+    "mouse": false
+   },
+   "got": "Computer 8 is running. The screen (letters, 80x25):\nC:\\>"
+  },
+  {
+   "at": 535,
+   "thought": "I’ll copy MUSIC1.S3M into C:\\CUBIC and launch CP with that exact filename so it bypasses the file selector.",
+   "did": "type",
+   "with": {
+    "text": "copy a:\\music1.s3m c:\\cubic\ncd cubic\ncp music1.s3m\n",
+    "wait": 15
+   },
+   "got": "The screen (letters, 80x25):\ncubic player  v1.7                       (c) '94-'96 Niklas Beisert / pascal\n vol: ........  srnd: o  pan: l...m...r  bal: l...I...r  spd: 100% . ptch: 100%\n row: 1C/3F  ord: 004/053  tempo:  3  bpm: 82  gvol: FF  amp: 100% filter: AOI\n module MUSIC1  .S3M: UnreaL ][ / PM                                time:  0:11\n . .. ... .......80x25.............................press h for help... ... .. .\n  peak power level:  [................ -- ................]\n> 1: (19)                        .G#3..FF .L .portamento to .. ........ ........\n  2: (19)                        .C#4 .3C .R .               . ........ ........\n  3: (19)                        .F#4..58 .L .portamento to .. ........ ........\n  4:                             .    .   .  .               . ........ ........\n  5:                             .    .   .  .               . ........ ........\n  6: (1C) "
+  },
+  {
+   "at": 548,
+   "thought": "Cubic Player is now audibly playing the module, with the exact “UnreaL ][ / PM” title, Purple Motion/Future Crew instrument texts, advancing order and row counters, and nonzero sound level; this is valid proof rather than a title-only load.",
+   "did": "opened",
+   "with": {
+    "facts": [
+     "module MUSIC1.S3M: UnreaL ][ / PM",
+     "By Purple Motion of",
+     "Future Crew 1993",
+     "Big thanx to Skaven / FC",
+     "row: 1C/3F  ord: 004/053  tempo: 3  bpm: 82",
+     "time: 0:11"
+    ],
+    "proof": "The module is visibly advancing through its patterns while the Sound Blaster is actively producing audio, and the screen shows the title and embedded Future Crew credits from the original file.",
+    "picture": 0,
+    "heard": true
+   },
+   "got": "It is open, and somebody who only saw the screen agrees. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero."
+  },
+  {
+   "at": 573,
+   "thought": "The shortest reproducible route is to copy the floppy module into Cubic Player’s directory and launch CP with the filename; no further keys are needed because playback starts automatically.",
+   "did": "recipe",
+   "with": {
+    "steps": [
+     {
+      "type": "copy a:\\music1.s3m c:\\cubic\ncd cubic\ncp music1.s3m\n",
+      "wait": 15
+     }
+    ]
+   },
+   "got": "Replayed from zero, and after 19 s the screen showed the same picture again. This computer is kept. Now make sure that it was not luck: build 3 other computers that a reasonable person would have tried for this file: the version right beside this one, a much older one, another program of its kind. Play the same recipe, watch what each really does with the file, and close each with \"failed\" or \"opened\" and one plain sentence about what happened on the screen. Then settle the permission and say good_night."
+  },
+  {
+   "at": 585,
+   "thought": "The successful recipe replays from zero, so I’ll now test the adjacent Cubic Player 1.666 release with the same direct-loading method to check whether this result depends on exactly version 1.7.",
+   "did": "get",
+   "with": {
+    "as": "cubic1666",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/cp1666.zip"
+   },
+   "got": "On the bench as CUBIC166: 12 files. CP.DOC 41866, CP.DST 7811, CP.EXE 332230, CP.INI 6162, CP.REV 11777, CP.WAD 415526, CPPIC000.TGA 246546, CPPIC001.TGA 246546, DIGI.COM 7030, FILE_ID.DIZ 551, NIGHT.CMT 3035, SYM96INV.TXT 12783"
+  }
+ ],
+ "attempts": [
+  {
+   "n": 1,
+   "phase": "search",
+   "name": "Scream Tracker 3.21",
+   "idea": "The SCRM header, 0x1302 tracker version, and Purple Motion credits identify an early Scream Tracker 3 module, best played by Future Crew's native ST3.21 with EMS and Sound Blaster.",
+   "programs": [
+    {
+     "as": "ST3",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/trackers/scrmt321.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "dir\n",
+     "wait": 2
+    },
+    {
+     "type": "copy a:\\music1.s3m c:\\st3\ncd st3\nst3\n",
+     "wait": 8
+    }
+   ],
+   "result": "failed",
+   "why": "Scream Tracker 3.21 crashes at startup with a JemmEx exception 06 before displaying its interface.",
+   "screen": "C:\\>dir\n Volume in drive C is C\n Volume Serial Number is 1991-1991\n Directory of C:\\\n\nKERNEL   SYS        46,256  05-06-91 12:00p\nCOMMAND  COM        85,480  05-06-91 12:00p\nFDCONFIG SYS           147  05-06-91 12:00p\nAUTOEXEC BAT            72  05-06-91 12:00p\nDOS                  <DIR>  05-06-91 12:00p\nST3                  <DIR>  05-06-91 12:00p\n         4 file(s)        131,955 bytes\n         2 dir(s)      20,045,824 bytes free\nC:\\>copy a:\\music1.s3m c:\\st3\na:\\music1.s3m =>> c:\\st3\\music1.s3m\nC:\\>cd st3\nC:\\ST3>st3\n\nJemmEx: exception 06 occured at CS:EIP=235B:000001A7, ERRC=00000000\nSS:ESP=235B:000046E7 EBP=00000001 EFL=00023093 CR0=80000011 CR4=00000000\nEAX=0000F5DC EBX=00000491 ECX=00000",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 23
+  },
+  {
+   "n": 2,
+   "phase": "search",
+   "name": "Real Tracker 1.07",
+   "idea": "Real Tracker 1.07 supports S3M on Sound Blaster, implements default panning and surround, and documents fixes for S3M loading and EMM386 compatibility.",
+   "programs": [
+    {
+     "as": "REAL",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/rt107.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\real\ncd real\nrt\n",
+     "wait": 10
+    }
+   ],
+   "result": "failed",
+   "why": "Real Tracker 1.07 reports V86 mode and crashes with JemmEx exception 06 immediately after launch.",
+   "screen": "C:\\>copy a:\\music1.s3m c:\\real\na:\\music1.s3m =>> c:\\real\\music1.s3m\nC:\\>cd real\nC:\\REAL>rt\n\nV86 mode detected.\n\nJemmEx: exception 06 occured at CS:EIP=0000:0000001F, ERRC=00000000\nSS:ESP=346E:0000C1C0 EBP=0000C20A EFL=00023206 CR0=80000011 CR4=00000000\nEAX=00000087 EBX=00000000 ECX=00000000 EDX=00000000 ESI=0000013B EDI=00004A1C\nDS=2CE2 ES=0000 FS=04CB GS=043E [CS:IP]=F0 0F 00 70 00 16 00 70\nPress ESC to abort program",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 19
+  },
+  {
+   "n": 3,
+   "phase": "search",
+   "name": "Scream Tracker 3.21 without EMS",
+   "idea": "ST3.21 is the native player for this 0x1302 S3M, and disabling the JemmEx environment that caused exception 06 may let its real-mode Sound Blaster playback start normally.",
+   "programs": [
+    {
+     "as": "ST3",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/trackers/scrmt321.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\st3\ncd st3\nst3\n",
+     "wait": 10
+    }
+   ],
+   "result": "failed",
+   "why": "Without EMS, ST3.21 still exits with Invalid Opcode at the same startup address, so the fault is not caused by JemmEx alone.",
+   "screen": "C:\\>copy a:\\music1.s3m c:\\st3\na:\\music1.s3m =>> c:\\st3\\music1.s3m\nC:\\>cd st3\nC:\\ST3>st3\n\nInvalid Opcode at 01A7 23E4 0093 0000 0000 0000 0000 0000 0000 0000 0000 0000 00\n00\nC:\\ST3>",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 20
+  },
+  {
+   "n": 4,
+   "phase": "search",
+   "name": "Real Tracker 1.07 real mode",
+   "idea": "Real Tracker 1.07 can load this S3M with Sound Blaster panning, and removing JemmEx avoids the V86-mode exception seen on the previous computer.",
+   "programs": [
+    {
+     "as": "REAL",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/rt107.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": true,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\real\ncd real\nrt\n",
+     "wait": 10
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "alt+l",
+     "wait": 2
+    },
+    {
+     "press": "esc",
+     "wait": 2
+    },
+    {
+     "press": "alt+l",
+     "wait": 2
+    },
+    {
+     "press": "shift+f10",
+     "wait": 2
+    }
+   ],
+   "result": "failed",
+   "why": "Real Tracker starts in real mode, but its welcome and Load controls require mouse clicks and no keyboard route to load the module is available.",
+   "screen": "",
+   "sound": {
+    "seconds": 44,
+    "loudness": 0.0039,
+    "now": 0.0039
+   },
+   "seconds": 48
+  },
+  {
+   "n": 5,
+   "phase": "search",
+   "name": "S3M Player 2b",
+   "idea": "This compact format-specific DOS player should accept MUSIC1.S3M directly and avoids both ST3's invalid opcode and Real Tracker's mouse-only loader.",
+   "programs": [
+    {
+     "as": "S3MPLAY",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/s3m_pl2.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\s3mplay\ncd s3mplay\ns3mplay music1.s3m\n",
+     "wait": 12
+    }
+   ],
+   "result": "failed",
+   "why": "S3M Player 2b exits with 'Not enough memory' when given MUSIC1.S3M in a no-EMS DOS environment.",
+   "screen": ". Not enough memory.\nC:\\S3MPLAY>",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0,
+    "now": 0
+   },
+   "seconds": 23
+  },
+  {
+   "n": 6,
+   "phase": "search",
+   "name": "MIDAS Module Player 1.00b",
+   "idea": "MIDAS 1.00b is designed for accurate Scream Tracker 3.x playback, supports Sound Blaster 16 directly, and can run with EMS disabled to avoid JemmEx.",
+   "programs": [
+    {
+     "as": "MIDAS",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/midp100b.zip"
+    }
+   ],
+   "setup": {
+    "ems": false,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\midas\ncd midas\nmidp -e -s4 -c5 -p220 -i7 -d1 music1.s3m\n",
+     "wait": 12
+    },
+    {
+     "press": "down",
+     "wait": 1
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "down",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "enter",
+     "wait": 2
+    },
+    {
+     "press": "down",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 12
+    }
+   ],
+   "result": "failed",
+   "why": "MIDAS 1.00b completes Sound Blaster configuration but reports 'Out of conventional memory' while loading MUSIC1.S3M with EMS disabled.",
+   "screen": "MIDAS Error: Out of conventional memory\nMIDAS error list:\n0: <2, 400> - Out of conventional memory at 400\n1: <2, 221> - Out of conventional memory at 221\n2: <2, 603> - Out of conventional memory at 603\nC:\\MIDAS>",
+   "sound": {
+    "seconds": 0.1,
+    "loudness": 0.0001,
+    "now": 0.0001
+   },
+   "seconds": 168
+  },
+  {
+   "n": 7,
+   "phase": "search",
+   "name": "MIDAS Module Player 1.00b with EMS",
+   "idea": "MIDAS 1.00b provides accurate ST3 playback and explicitly supports EMS sample storage, which should resolve the conventional-memory exhaustion seen without EMS.",
+   "programs": [
+    {
+     "as": "MIDAS",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/midp100b.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\midas\ncd midas\nmidp -s4 -c5 -p220 -i7 -d1 music1.s3m\n",
+     "wait": 5
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 1
+    },
+    {
+     "press": "down",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 1
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "up",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 1
+    },
+    {
+     "press": "down",
+     "wait": 1
+    },
+    {
+     "press": "enter",
+     "wait": 15
+    },
+    {
+     "wait": 15
+    },
+    {
+     "press": "f1",
+     "wait": 3
+    }
+   ],
+   "result": "failed",
+   "why": "With EMS enabled, MIDAS reaches a blank playback screen but never shows module data, responds to F1, or produces audio.",
+   "screen": "MIDAS Module Player v1.00b - Copyright 1995 Petteri Kangaslampi & Jarno Paananen\n................................................................................\n................................................................................\n..Module:                               Type:                                 ..\n..Mixing Rate:            Mixing Mode:                           Time:        ..\n..Length:    Position:    Pattern:    Row:    Tempo:     Speed:    Vol:       ..\n................................................................................\n................................................................................",
+   "sound": {
+    "seconds": 0,
+    "loudness": 0.5765,
+    "now": 0.5765
+   },
+   "seconds": 103
+  },
+  {
+   "n": 8,
+   "phase": "search",
+   "name": "Cubic Player 1.7",
+   "idea": "Cubic Player 1.7 uses DOS4GW protected-mode memory, includes an S3M loader and Sound Blaster driver, and can play large modules without the conventional-memory limits of the earlier players.",
+   "programs": [
+    {
+     "as": "CUBIC",
+     "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/cp17.zip"
+    }
+   ],
+   "setup": {
+    "ems": true,
+    "mouse": false,
+    "mb": 20
+   },
+   "keys": [
+    {
+     "type": "copy a:\\music1.s3m c:\\cubic\ncd cubic\ncp music1.s3m\n",
+     "wait": 15
+    }
+   ],
+   "result": "opened",
+   "why": "The module is visibly advancing through its patterns while the Sound Blaster is actively producing audio, and the screen shows the title and embedded Future Crew credits from the original file.",
+   "screen": "cubic player  v1.7                       (c) '94-'96 Niklas Beisert / pascal\n vol: ........  srnd: o  pan: l...m...r  bal: l...I...r  spd: 100% . ptch: 100%\n row: 1C/3F  ord: 004/053  tempo:  3  bpm: 82  gvol: FF  amp: 100% filter: AOI\n module MUSIC1  .S3M: UnreaL ][ / PM                                time:  0:11\n . .. ... .......80x25.............................press h for help... ... .. .\n  peak power level:  [................ -- ................]\n> 1: (19)                        .G#3..FF .L .portamento to .. ........ ........\n  2: (19)                        .C#4 .3C .R .               . ........ ........\n  3: (19)                        .F#4..58 .L .portamento to .. ........ ........\n ",
+   "sound": {
+    "seconds": 27,
+    "loudness": 0.0637,
+    "now": 0.0629
+   },
+   "seconds": 33
+  }
+ ],
+ "cost": 1.4479778000000005,
+ "kept": {
+  "name": "Cubic Player 1.7",
+  "proof": "The module is visibly advancing through its patterns while the Sound Blaster is actively producing audio, and the screen shows the title and embedded Future Crew credits from the original file.",
+  "heard": true,
+  "witness": {
+   "agree": true,
+   "sees": "cubic player  v1.7                    (c) '94-'96 Niklas Beisert / pascal\nvol: ■■■■■■■  srnd: o  pan: l···m···r  bal: l···I···r  spd: 100% ↔ ptch: 100%\nrow: 1C/3F  ord: 004/053  tempo: 3  bpm: 82  gvol: FF  amp: 100% filter: AOI\nmodule MUSIC1  .S3M: UnreaL ][ / PM                              time: 0:11\n——————————————80x25————————————————press h for help——————————\n peak power level: [···············■■ -- ■················]\n> 1: (19)                         |G#3↗|FF |L |portamento to ↗| ········■■ ·········\n  2: (19)                         |C#4 |3C |R |               | ········   ·········\n  3: (19)                         |F#4↗|58 |L |portamento to ↗| ········■  ·········\n  4:                              |    |   |  |               | ········   ·········\n  5:                              |    |   |  |               | ········   ·········\n  6: (1C)                         |C-4 |0F↓|R |volume slide ↓ | ········   ·········\n  7:                              |    |   |  |               | ········   ·········\n  8:                              |    |   |  |               | ········   ·········\n  instruments (long):  press i to toggle mode\n##   instrument name / song message    length replen bit samprate vol pan  flgs\n01: By Purple Motion of                40066     -    8     8629   FF   -\n02: Future Crew 1993                    2594   2594   8     8363   FF   -\n03: Big thanx to Skaven / FC            1904     -    8     8363   F8   -\n04:                                    11120     -    8",
+   "facts": [
+    {
+     "fact": "module MUSIC1.S3M: UnreaL ][ / PM",
+     "verdict": "same"
+    },
+    {
+     "fact": "By Purple Motion of",
+     "verdict": "same"
+    },
+    {
+     "fact": "Future Crew 1993",
+     "verdict": "same"
+    },
+    {
+     "fact": "Big thanx to Skaven / FC",
+     "verdict": "same"
+    },
+    {
+     "fact": "row: 1C/3F",
+     "verdict": "same"
+    },
+    {
+     "fact": "ord: 004/053",
+     "verdict": "same"
+    },
+    {
+     "fact": "tempo: 3",
+     "verdict": "same"
+    },
+    {
+     "fact": "bpm: 82",
+     "verdict": "same"
+    },
+    {
+     "fact": "time: 0:11",
+     "verdict": "same"
+    }
+   ],
+   "summary": "All claimed lines are shown in the transcription, with the module line differing only in spacing.",
+   "own": [
+    "unreal",
+    "motion",
+    "thanx",
+    "skaven",
+    "greeting",
+    "kwisatzhaderachpurplebandit",
+    "louiscrespogreenjester"
+   ]
+  },
+  "n": 8,
+  "idea": "Cubic Player 1.7 uses DOS4GW protected-mode memory, includes an S3M loader and Sound Blaster driver, and can play large modules without the conventional-memory limits of the earlier players.",
+  "programs": [
+   {
+    "as": "CUBIC",
+    "url": "https://files.scene.org/get/mirrors/hornet/music/programs/players/cp17.zip"
+   }
+  ],
+  "setup": {
+   "ems": true,
+   "mouse": false,
+   "mb": 20
+  },
+  "recipe": [
+   {
+    "type": "copy a:\\music1.s3m c:\\cubic\ncd cubic\ncp music1.s3m\n",
+    "wait": 15
+   }
+  ],
+  "replay": {
+   "after": 18.5,
+   "same": 100
+  }
+ }
+}

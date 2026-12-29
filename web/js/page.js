@@ -1,6 +1,8 @@
 // The page: a photograph of a computer with a living one inside its tube.
 import { volume, loud } from './sound.js'
-import { load, warm, machine, follow, rest } from './machine.js'
+import { machine, follow, rest } from './machine.js'
+import { load, hard, partsFor } from './parts.js'
+import { carry } from './carry.js'
 import { Tube } from './tube.js'
 import { floppy } from './fat.js'
 import { unlike, SAME } from './same.js'
@@ -27,7 +29,7 @@ addEventListener('resize', fit)
 const pic = (name, id = file.id) => `pic/${id}-${shape}${name}`
 async function dress() {          // hang the right photograph and lay the tube over its glass
   const my = ++turn
-  document.documentElement.style.setProperty('--c', file.colour)
+  document.documentElement.style.setProperty('--c', file.colour); document.documentElement.style.setProperty('--on', file.ink || '#fff')
   const map = await (await fetch(pic('.json'))).json()
   if (my !== turn) return
   still.src = stage.classList.contains('closed') ? pic('-disk.jpg') : pic('.jpg')
@@ -68,11 +70,11 @@ function offer(...list) { acts.replaceChildren(...list); acts.classList.toggle('
 // ---- from a closed file to an open one
 export async function show(f, { straight = false } = {}) {
   m?.off(); m = null; picture = null; on = onTarget = 0; file = f; hands(false)
-  stage.className = 'closed'; note.hidden = true; film.style.opacity = 0
+  stage.className = 'closed'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0
   headline(f.closed || 'This file cannot be opened.'); lead.innerHTML = f.lead
   offer(button('Build the computer that can', build, 'main'))
   await dress()
-  warm(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
+  partsFor(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
   if (!f.mine) night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
   shelf(SHELF, SHELF.find(x => x.id === f.id), x => { stage.scrollIntoView(); show(x) })
   if (straight) build()
@@ -81,19 +83,23 @@ export async function show(f, { straight = false } = {}) {
 async function build() {
   const f = file; offer(); stage.classList.replace('closed', 'building')
   const next = load(pic('.jpg')).then(() => { still.src = pic('.jpg') })
-  if (f.film && !calm) {
-    film.currentTime = 0
-    const began = new Promise(r => film.addEventListener('playing', r, { once: true })), ended = new Promise(r => film.addEventListener('ended', r, { once: true }))
-    await film.play(); await began; film.style.opacity = 1
+  if (f.film && !calm && await rolling()) {
+    const ended = new Promise(r => film.addEventListener('ended', r, { once: true })); film.style.opacity = 1
     for (const [t, s] of f.says || []) setTimeout(() => file === f && stage.classList.contains('building') && say(s), t * 1000)
     await rest(Math.max(0, (film.duration - 1.1) * 1000)); start(f)
     await ended; await next; await rest(60); film.style.opacity = 0
   } else { await next; start(f) }
 }
+// the film of the building; when it does not come (a slow line, a phone that saves power) the computer simply stands there
+async function rolling() {
+  film.currentTime = 0
+  const began = new Promise(r => film.addEventListener('playing', () => r(true), { once: true }))
+  return Promise.race([film.play().then(() => began, () => false), rest(6000).then(() => false)])
+}
 
 async function start(f, wrong = null) {
   const c = wrong || f, bytes = f.bytes || await load(f.path)
-  const mine = await machine({ disk: c.disk, floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
+  const mine = await machine({ parts: await partsFor(c.disk), floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
   if (file !== f) return mine.off()
   m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = $('#loud').hidden = false
   if (wrong) { say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main'), ...nextButtons()) ; return }
@@ -122,7 +128,15 @@ function opened(f) {
   if (f.play) hands(true)
   offer(...(f.wrong ? [button(f.wrong.label, () => { note.hidden = true; offer(); start(f, f.wrong) }, 'main')] : []), ...nextButtons())
 }
-const nextButtons = () => [button('How it got there', () => $('#night').scrollIntoView())]
+const nextButtons = () => [...(typeof file.disk === 'string' ? [button('Keep this computer', keep)] : []), button('How it got there', () => $('#night').scrollIntoView())]
+
+// the whole computer as one page to take home; it is put together here and works without this site
+async function keep(e) {
+  const f = file, b = e.target, was = b.textContent; b.disabled = true; b.textContent = 'Packing it up'
+  const html = await carry({ ...f, bytes: f.bytes || await load(f.path), disk: await hard(f.disk) }, load)
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = f.name + '.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000)
+  b.textContent = `${was} (${(html.length / 1e6).toFixed(1)} MB)`; b.disabled = false
+}
 function again(f) { note.hidden = true; offer(); start(f) }
 
 // ---- the visitor's own hands

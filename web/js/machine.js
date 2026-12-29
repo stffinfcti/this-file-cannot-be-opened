@@ -1,34 +1,9 @@
-// One old computer in the visitor's browser: it starts from a kept disk, with the old file on a floppy in drive A.
+// One old computer in the browser: it starts from a kept disk, with the old file on a floppy in drive A.
+// It knows nothing about the page or the network; whoever builds it brings the parts.
 import { V86, get_charmap } from '../lib/v86.js'
 import { Screen } from './screen.js'
-import { dos, PARTS } from './dos.js'
-import { unzip } from './unzip.js'
 
-const here = new URL('../', import.meta.url).href
-const cache = new Map()
 export const rest = ms => new Promise(r => setTimeout(r, ms))
-
-// Everything is fetched once and kept. ".gz" files are unpacked on the way in.
-export function load(path) {
-  if (!cache.has(path)) cache.set(path, fetch(new URL(path, here)).then(async r => {
-    if (!r.ok) throw Error(`${path}: ${r.status}`)
-    return new Uint8Array(await (path.endsWith('.gz') ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) : r).arrayBuffer())
-  }).catch(e => { cache.delete(path); throw e }))
-  return cache.get(path)
-}
-export const warm = disk => Promise.all([load('lib/seabios.bin'), load('lib/vgabios.bin'), hard(disk)])
-
-// A disk is either one the agent kept, or a list of what belongs on it. Then it is put together here, in the browser,
-// from the makers' own package. That is the way for programs that we may use but not hand out.
-const made = new Map()
-export function hard(disk) {
-  if (typeof disk === 'string') return load(disk)
-  if (!made.has(disk)) made.set(disk, (async () => {
-    const [pack, ...parts] = await Promise.all([load(disk.from).then(unzip), ...PARTS.map(n => load('lib/dos/' + n))])
-    return dos(Object.fromEntries(PARTS.map((n, i) => [n, parts[i]])), { ...disk, files: pack.map(f => ({ ...f, path: disk.as + '/' + f.path })) })
-  })().catch(e => { made.delete(disk); throw e }))
-  return made.get(disk)
-}
 
 // The keyboard of 1990: what each key of today would have sent (American layout, set 1)
 const ROWS = [[0x02, '1234567890-=', '!@#$%^&*()_+'], [0x10, 'qwertyuiop[]', 'QWERTYUIOP{}'], [0x1e, "asdfghjkl;'`", 'ASDFGHJKL:"~'], [0x2b, '\\zxcvbnm,./', '|ZXCVBNM<>?']]
@@ -41,11 +16,12 @@ const CODES = { Enter: 0x1c, NumpadEnter: 0xe01c, Escape: 1, Tab: 0x0f, Space: 0
 const code = c => CODES[c] || (/^Key[A-Z]$|^Digit\d$/.test(c) ? KEYS[c.at(-1).toLowerCase()] : /^F\d\d?$/.test(c) ? KEYS[c.toLowerCase()] : 0)
 const bytes = (k, up) => (k > 255 ? [k >> 8, (k & 255) | (up ? 0x80 : 0)] : [k | (up ? 0x80 : 0)])
 
-export async function machine({ disk, floppy, memory = 32, quiet = false }) {
-  const [bios, vga, kept] = await warm(disk)
-  const screen = new Screen(get_charmap('cp437')), hd = kept.slice()       // a copy: the kept disk itself is never written to
+// parts: { bios, vga, wasm, disk } as bytes; wasm may also be an address
+export async function machine({ parts, floppy, memory = 32, quiet = false }) {
+  const { bios, vga, wasm, disk } = parts, screen = new Screen(get_charmap('cp437')), hd = disk.slice()       // a copy: the kept disk itself is never written to
   const pc = new V86({
-    wasm_path: here + 'lib/v86.wasm', memory_size: memory << 20, vga_memory_size: 2 << 20, boot_order: 0x312, autostart: true,
+    ...(typeof wasm === 'string' ? { wasm_path: wasm } : { wasm_fn: env => WebAssembly.instantiate(wasm, env).then(r => r.instance.exports) }),
+    memory_size: memory << 20, vga_memory_size: 2 << 20, boot_order: 0x312, autostart: true,
     screen: { adapter: screen }, bios: { buffer: bios.slice().buffer }, vga_bios: { buffer: vga.slice().buffer },
     hda: { buffer: hd.buffer }, ...(floppy && { fda: { buffer: floppy.slice().buffer } }), disable_mouse: true, disable_keyboard: true, disable_speaker: quiet,
   })

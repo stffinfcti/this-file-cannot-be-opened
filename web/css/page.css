@@ -6,7 +6,9 @@
 
 :root {
   --c: #a3240f;
+  --on: #fff;            /* letters on the colour of the file */
   --ink: #16130f;
+  --deep: color-mix(in oklab, var(--c), #000 26%);      /* the same colour, dark enough to be read on paper */
   --quiet: #6b655c;
   --edge: clamp(22px, 5.4vw, 92px);
 }
@@ -18,10 +20,10 @@ p { margin: 0; text-wrap: pretty; }
 button, a { color: inherit; }
 button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 3px; }
-main :focus-visible { outline-color: var(--c); }
+main :focus-visible { outline-color: var(--deep); }
 
 /* the stage: one photograph, the living screen inside it, words on the free side */
-#stage { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: var(--c); color: #fff; }
+#stage { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: var(--c); color: var(--on); }
 #set { position: absolute; }
 #set > * { position: absolute; }
 #still, #film, #glow { inset: 0; width: 100%; height: 100%; }
@@ -40,8 +42,8 @@ main :focus-visible { outline-color: var(--c); }
 #lead { margin-top: 1.5em; font-size: clamp(16px, 1.32vw, 21px); line-height: 1.5; max-width: 21.5em; min-height: 6em; transition: opacity .22s; }
 #lead.gone, #acts.gone { opacity: 0; }
 #acts { margin-top: 1.6em; order: 9; display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; transition: opacity .3s; }
-.main { background: #fff; color: var(--c); font-weight: 650; font-size: clamp(16px, 1.2vw, 19px); padding: .86em 1.25em; border-radius: 4px; transition: transform .12s, background .12s; }
-.main:hover { background: #fff6ee; }
+.main { background: var(--on); color: var(--c); font-weight: 650; font-size: clamp(16px, 1.2vw, 19px); padding: .86em 1.25em; border-radius: 4px; transition: transform .12s, background .12s; }
+.main:hover { filter: brightness(1.08); }
 .main:active { transform: translateY(2px); }
 .second { font-weight: 600; font-size: clamp(15px, 1.1vw, 18px); padding: .5em 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
 .second:hover { text-decoration-thickness: 3px; }
@@ -52,9 +54,10 @@ main :focus-visible { outline-color: var(--c); }
 #note small { display: block; font-size: 14px; color: #5e584b; }
 @keyframes arrive { from { opacity: 0; transform: translateY(26px) rotate(-1.6deg); } to { opacity: 1; transform: none; } }
 
-#corner { position: absolute; right: 22px; bottom: 18px; display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
-#corner button { padding: 8px 4px; opacity: .86; }
-#corner button:hover { opacity: 1; text-decoration: underline; text-underline-offset: .3em; }
+#corner { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 8px; font-size: 14px; font-weight: 600; }
+#corner button { padding: 9px 14px; border-radius: 4px; color: #fff; background: rgba(20, 14, 10, .72); transition: background .15s; }
+#corner button:hover { background: rgba(20, 14, 10, .95); }
+#corner button[hidden] { display: none; }
 
 /* the old screen, as large as the window allows */
 #big { position: fixed; inset: 0; z-index: 10; background: #000; display: grid; place-items: center; }
@@ -76,10 +79,10 @@ main .lead { margin-top: 1.3em; font-size: clamp(17px, 1.3vw, 20px); max-width: 
 .monitor .shot { background: #000; padding: 2.1% 2.4%; }
 .try h3 { font: 700 20px/1.25 Franklin, sans-serif; letter-spacing: 0; margin: 14px 0 6px; }
 .try h3::after { content: "could not"; font-weight: 500; color: var(--quiet); margin-left: .5em; }
-.try.good h3::after { content: "could"; color: var(--c); font-weight: 700; }
+.try.good h3::after { content: "could"; color: var(--deep); font-weight: 700; }
 .try p { font-size: 16px; line-height: 1.5; color: #35312a; }
 .try .may { margin-top: 10px; font-size: 14.5px; color: var(--quiet); }
-.link { font-weight: 650; font-size: 16px; margin-top: 10px; padding: 6px 0; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; color: var(--c); }
+.link { font-weight: 650; font-size: 16px; margin-top: 10px; padding: 6px 0; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; color: var(--deep); }
 .link:hover { text-decoration-thickness: 3px; }
 .learned { margin: clamp(56px, 6vw, 100px) 0 0; max-width: 46rem; }
 .learned blockquote { margin: 0; font: 400 clamp(23px, 2.2vw, 34px)/1.3 Redaction, Georgia, serif; letter-spacing: -.008em; text-wrap: pretty; }
@@ -95,7 +98,7 @@ main .lead { margin-top: 1.3em; font-size: clamp(17px, 1.3vw, 20px); max-width: 
 /* the shelf */
 #shelf { padding-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; margin-top: clamp(36px, 4vw, 64px); }
-.card { position: relative; aspect-ratio: 1.6; text-align: left; color: #fff; padding: clamp(18px, 2vw, 32px); display: flex; flex-direction: column; justify-content: flex-end; background-size: cover; background-position: 100% 50%; border-radius: 4px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.card { position: relative; aspect-ratio: 1.6; text-align: left; color: var(--on); padding: clamp(18px, 2vw, 32px); display: flex; flex-direction: column; justify-content: flex-end; background-size: cover; background-position: 100% 50%; border-radius: 4px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .card:hover { transform: translateY(-4px); }
 .card b { font: 400 clamp(24px, 2.2vw, 36px)/1.1 Redaction, Georgia, serif; letter-spacing: -.01em; }
 .card span { font-size: 16px; margin-top: 6px; max-width: 18em; }

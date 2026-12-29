@@ -42,7 +42,7 @@ export async function night(file, tryIt) {
 export function shelf(files, now, open) {
   const s = $('#shelf'); s.replaceChildren(el('h2', '', files.length === 1 ? 'One file that is open again.' : `${count(files.length)} files that are open again.`)); const row = el('div', 'cards'); s.append(row)
   for (const f of files) {
-    const c = Object.assign(el('button', 'card' + (f === now ? ' now' : '')), { onclick: () => open(f) }); c.style.background = f.colour; c.style.backgroundImage = `url(pic/${f.id}-wide-disk.jpg)`
+    const c = Object.assign(el('button', 'card' + (f === now ? ' now' : '')), { onclick: () => open(f) }); c.style.backgroundColor = f.colour; c.style.setProperty('--on', f.ink || '#fff'); c.style.backgroundImage = `url(pic/${f.id}-wide-disk.jpg)`
     c.append(el('b', '', safe(f.name)), el('span', '', safe(f.card))); row.append(c)
   }
 }

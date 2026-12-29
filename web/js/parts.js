@@ -1,0 +1,33 @@
+// Where the parts of a computer come from. Everything is fetched once and kept.
+import { dos, PARTS } from './dos.js'
+import { unzip } from './unzip.js'
+
+export const here = new URL('../', import.meta.url).href
+const cache = new Map()
+
+// ".gz" files are unpacked on the way in
+export function load(path) {
+  if (!cache.has(path)) cache.set(path, fetch(new URL(path, here)).then(async r => {
+    if (!r.ok) throw Error(`${path}: ${r.status}`)
+    return new Uint8Array(await (path.endsWith('.gz') ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) : r).arrayBuffer())
+  }).catch(e => { cache.delete(path); throw e }))
+  return cache.get(path)
+}
+
+// A disk is either one the agent kept, or a list of what belongs on it. Then it is put together here, in the browser,
+// from the makers' own package. That is the way for programs that we may use but not hand out.
+const made = new Map()
+export function hard(disk) {
+  if (typeof disk === 'string') return load(disk)
+  if (!made.has(disk)) made.set(disk, (async () => {
+    const [pack, ...parts] = await Promise.all([load(disk.from).then(unzip), ...PARTS.map(n => load('lib/dos/' + n))])
+    return dos(Object.fromEntries(PARTS.map((n, i) => [n, parts[i]])), { ...disk, files: pack.map(f => ({ ...f, path: disk.as + '/' + f.path })) })
+  })().catch(e => { made.delete(disk); throw e }))
+  return made.get(disk)
+}
+
+// everything one computer needs
+export async function partsFor(disk) {
+  const [bios, vga, kept] = await Promise.all([load('lib/seabios.bin'), load('lib/vgabios.bin'), hard(disk)])
+  return { bios, vga, disk: kept, wasm: here + 'lib/v86.wasm' }
+}
