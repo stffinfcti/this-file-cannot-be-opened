@@ -40,7 +40,7 @@ export const take = async id => Buffer.from(await (await call(`/2.0/files/${id}/
 export async function lay(parent, name, data) {
   const send = path => {
     const form = new FormData()
-    form.append('attributes', new Blob([JSON.stringify({ name, parent: { id: parent } })], { type: 'application/json' }))
+    form.append('attributes', JSON.stringify({ name, parent: { id: parent } })) // as plain text: Box takes a part with a file name for the file
     form.append('file', new Blob([data]), name)
     return json(path, { method: 'POST', body: form })
   }

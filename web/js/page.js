@@ -413,7 +413,7 @@ function tried(s) {
   for (const t of [...s.tries.filter(t => t.n !== s.now?.n), ...(s.now ? [s.now] : [])])
     l.append(
       Object.assign(document.createElement('li'), {
-        innerHTML: `${safe(t.name)} <span>${t.result ? (t.result === 'opened' ? 'could' : 'could not') : t.again ? 'once more, from zero' : 'is trying'}</span>`,
+        innerHTML: `${safe(t.name)} <span>${t.result ? (t.result === 'opened' ? 'could' : 'could not') : t.empty ? 'with an empty file, to be sure' : t.again ? 'once more, from zero' : 'is trying'}</span>`,
       }),
     )
   return l

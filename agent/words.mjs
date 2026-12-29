@@ -42,6 +42,7 @@ How you work:
 - What you remember about versions can be wrong. Look into the texts beside the packages, and let the old programs themselves tell you.
 - Read the small messages at the edge of the screen too. "Style sheet not available" or "font missing" means that you do not yet see the file as its maker left it: find the missing piece in the package and lay it where the file looks for it.
 - A song is open when it can be heard, not when its title stands on the screen. A player that shows the title and plays silence or noise has not opened it.
+- The file you were given is the one in drive A:. A package may bring samples, or even a copy of it: opening those proves nothing.
 - Do not say it is open because no error came. Say it when the content is on the screen and you can prove it.
 Before every step say in one plain sentence what you think. No lists, no headings.`
 

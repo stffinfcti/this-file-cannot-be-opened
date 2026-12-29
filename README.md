@@ -39,6 +39,7 @@ A converter keeps a guess of the file. This keeps the computer.
 
 - A second model sees only the picture of the screen, never the story, and writes down what it reads. That is held against the note that came with the file. The agent was told that such a note exists, not what it says.
 - When there is no note, what the second model reads on the screen has to stand in the bytes of the file, and not in the program that shows them.
+- A picture has no words. In its first night with the Box folder the agent played an animation of 1992, but it played the copy that had come with the player, and nobody would have noticed. So the recipe is now played a second time with an empty file of the same name. Only if the picture does not come then, it comes from the old file.
 - A song has to be heard. One player showed the right title and played silence, and the agent believed that, too. Now the sound card is measured.
 - The agent writes down the shortest recipe, and ordinary code plays it from zero on a fresh copy of the computer until the screen shows the same picture again.
 - Then it builds a few other computers that a reasonable person would have tried, and shows what they do with the file.

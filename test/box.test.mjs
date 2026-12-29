@@ -22,6 +22,7 @@ function standIn(files) {
       ...f,
     })),
   ]
+  const state = { closed: true } // the first evening Box takes nothing
   const body = async req => Buffer.concat(await Array.fromAsync(req))
   const answer = async (req, res) => {
     const url = new URL(req.url, 'http://box'),
@@ -42,15 +43,17 @@ function standIn(files) {
     const file = /^\/2\.0\/files\/(\w+)\/content$/.exec(p)
     if (req.method === 'GET' && file) return res.end(items.find(x => x.id === file[1]).data)
     if (req.method === 'POST' && p === '/upload/files/content') {
-      const form = await new Response(await body(req), { headers: { 'content-type': req.headers['content-type'] } }).formData(),
-        { name, parent } = JSON.parse(await form.get('attributes').text())
+      const form = await new Response(await body(req), { headers: { 'content-type': req.headers['content-type'] } }).formData()
+      if (typeof form.get('attributes') !== 'string') return json(400, { message: 'API upload contained multiple file parts' }) // the real Box is just as strict
+      if (state.closed) return json(503, { message: 'not now' })
+      const { name, parent } = JSON.parse(form.get('attributes'))
       const x = { id: 'u' + items.length, type: 'file', name, parent: parent.id, data: Buffer.from(await form.get('file').arrayBuffer()) }
       items.push(x)
       return json(201, { entries: [{ id: x.id }] })
     }
     json(403, { refused: `${req.method} ${p}` })
   }
-  return serve(answer).then(s => ({ ...s, items }))
+  return serve(answer).then(s => ({ ...s, items, state }))
 }
 
 test('an old file in the Box folder: worked on once, and the result lies beside it', { timeout: 280000 }, async t => {
@@ -79,9 +82,12 @@ test('an old file in the Box folder: worked on once, and the result lies beside 
     await new Promise(r => p.on('exit', r))
     return words
   }
+  assert.match(await shift(), /open: GW-BASIC 2026[\s\S]*Box did not take it/)
+  box.state.closed = false
   const words = await shift(),
     place = box.items.find(x => x.name === 'DONKEY.BAS, open')
   assert.ok(place, words)
+  assert.doesNotMatch(words, /on the bench/, 'the night is over, only the way back to Box was missing')
   const inside = Object.fromEntries(box.items.filter(x => x.parent === place.id).map(x => [x.name, x.data]))
   assert.deepEqual(Object.keys(inside).sort(), ['The computer.html', 'The notes.txt', 'The screen.png'])
   assert.match(inside['The notes.txt'].toString(), /Opened by: GW-BASIC 2026[\s\S]*#night=[\w-]{16}/)

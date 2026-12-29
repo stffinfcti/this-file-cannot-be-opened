@@ -157,21 +157,20 @@ export function tools(night) {
         )
         if (!seen.agree) {
           log.steps.push({ at: night.clock(), witness: found })
-          const alone = !note && seen.own.length < 2 ? ' Almost nothing on it comes from the file itself, it could be any other file.' : ''
           return {
-            text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\nIt was held against ${note ? 'the sealed note' : 'your claim'}: ${same} facts agree, ${different} are different, ${hidden} cannot be seen there.${alone} Either the screen with the proof comes at another moment, or this computer shows the file wrongly.`,
+            text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\nIt was held against ${note ? 'the sealed note' : 'your claim'}: ${same} facts agree, ${different} are different, ${hidden} cannot be seen there. Either the screen with the proof comes at another moment, or this computer shows the file wrongly.`,
           }
         }
         const near = night.phase === 'controls' ? 0 : await bench.restless()
         await bench.close('opened', a.proof)
         if (night.phase === 'controls') return another()
         const { n, name, idea, programs, setup, disk, shown } = now
-        night.kept = { disk, frame, near, heard: !!a.heard }
+        night.kept = { disk, frame, near, heard: !!a.heard, wordless: seen.wordless }
         log.found = { n, name, idea, programs, setup, proof: a.proof, heard: !!a.heard, witness: found }
         fs.writeFileSync(path.join(out, 'opened.png'), shown)
         night.phase = 'recipe'
         return {
-          text: `It is open, and somebody who only saw the screen agrees${note ? ' and so does the sealed note' : ''}. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero.`,
+          text: `It is open, and somebody who only saw the screen agrees${note ? ' and so does the sealed note' : ''}. Now write the recipe: the shortest list of steps that opens the file on a fresh copy of this same computer. It will be replayed from zero.${seen.wordless ? ` Nothing on that screen can be found in the bytes of the file, as with every picture. So the recipe is played a second time with an empty file of the same name, and then this screen must not come.` : ''}`,
         }
       },
     },
@@ -188,8 +187,23 @@ export function tools(night) {
             text: `The replay never showed the proof picture again (closest ${r.alike.toFixed(0)} % the same). At the end the screen said: ${r.screen.slice(0, 600) || '(a picture)'}\nWrite a better recipe.`,
           }
         if (r.silent) return { text: 'The replay showed the same picture, but nothing was heard. Write a better recipe.' }
+        const { wordless } = night.kept
+        if (wordless) {
+          const twin = await bench.replay(night.kept, steps, { empty: true, patience: 4 })
+          if (twin.after !== null) {
+            say('  the same picture came with an empty file, too')
+            return {
+              text: `The replay showed the picture again. But it came just the same when the file in drive A: was empty! So it does not come from that file, but from something that lies beside the program. Write a recipe that opens A:\\${file.short} itself.`,
+            }
+          }
+          say('  with an empty file of the same name the picture does not come')
+        }
         fs.writeFileSync(path.join(out, 'disk.img.gz'), zlib.gzipSync(night.kept.disk, { level: 9 }))
-        log.kept = { ...log.found, recipe: steps, replay: { after: +r.after.toFixed(1), same: +r.alike.toFixed(2) } }
+        log.kept = {
+          ...log.found,
+          recipe: steps,
+          replay: { after: +r.after.toFixed(1), same: +r.alike.toFixed(2), ...(wordless && { empty: true }) },
+        }
         delete log.found
         night.phase = 'controls'
         say(`  replayed from zero: the same picture after ${r.after.toFixed(1)} s`)

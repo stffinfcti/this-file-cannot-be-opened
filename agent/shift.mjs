@@ -88,18 +88,23 @@ async function fromBox() {
 async function work(id) {
   const file = read(id),
     out = at(id, 'night')
-  fs.rmSync(out, { recursive: true, force: true })
-  fs.mkdirSync(out)
-  say('on the bench:', id, path.extname(file.name))
-  const code = await night(at(id, file.name), out),
-    log = read(id, 'night/log.json'),
-    cost = log?.cost || 0
+  let log = read(id, 'night/log.json'),
+    cost = 0
   if (!log?.done) {
-    // the model or the bench broke down: the file keeps its place, but not for ever
-    file.broken = (file.broken || 0) + 1
-    note(id, file)
-    say('  broken off, code', code)
-    if (file.broken < LIMIT.tries) return { cost, tired: code === 3 }
+    // (when the night is over already, only the way back into Box is missing)
+    fs.rmSync(out, { recursive: true, force: true })
+    fs.mkdirSync(out)
+    say('on the bench:', id, path.extname(file.name))
+    const code = await night(at(id, file.name), out)
+    log = read(id, 'night/log.json')
+    cost = log?.cost || 0
+    if (!log?.done) {
+      // the model or the bench broke down: the file keeps its place, but not for ever
+      file.broken = (file.broken || 0) + 1
+      note(id, file)
+      say('  broken off, code', code)
+      if (file.broken < LIMIT.tries) return { cost, tired: code === 3 }
+    }
   }
   say('  ', log?.kept ? 'open: ' + log.kept.name : 'still closed', '$' + cost.toFixed(2))
   try {
@@ -160,6 +165,8 @@ function letter(id, file, log) {
     out = [file.title, '']
   if (k) {
     out.push(`It is open. ${line(k.proof)}`, '')
+    if (k.replay.empty)
+      out.push('The same computer got an empty file of the same name, and the picture did not come. So it comes from yours.', '')
     out.push('The computer.html is the whole computer with your file in it. Save it and open it in any browser, it needs no internet.', '')
     out.push(`Opened by: ${k.name}`, ...k.programs.map(p => `Program from: ${p.url}`))
     out.push(

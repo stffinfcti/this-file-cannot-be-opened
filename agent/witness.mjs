@@ -5,13 +5,13 @@
 import { ask, image } from './mind.mjs'
 
 const LOOK =
-  'This is the screen of an old computer. Write down what it shows, with every number, name and headline that can be read. Do not guess and do not interpret.'
+  'This is the screen of an old computer. Write down what it shows: every number, name and headline that can be read, and what is drawn there, if it is a picture. Do not guess and do not interpret.'
 
 const against = {
   note: (note, seen) =>
     `A note was sealed when the old file was made. This is what it says:\n${note}\n\nSomebody else looked at the screen of a computer that is said to show the content of that file, and wrote down:\n${seen}\n\nTake every fact in the note that a screen could show (numbers, times, names, titles). For each one say whether the screen says the same, says something else, or does not show it.`,
   claim: (claim, seen) =>
-    `Somebody claims that these things stand on the screen of an old computer:\n${claim}\n\nSomebody else, who only saw the screen, wrote down:\n${seen}\n\nTake every line of the claim. For each one say whether what was written down says the same, says something else, or does not show it.`,
+    `Somebody claims that these things stand on the screen of an old computer:\n${claim}\n\nSomebody else, who only saw the screen, wrote down:\n${seen}\n\nTake every line of the claim. For each one say whether what was written down says the same, says something else, or does not show it. Two people call the same colour or the same shape by different names, that is not something else.`,
 }
 
 const COMPARE = {
@@ -58,9 +58,11 @@ export async function witness({ claim, note, picture, letters, bytes, programs }
   const words = new Set(`${letters} ${look.text}`.toLowerCase().match(/[a-z0-9]{4,}/g))
   const own = note ? [] : [...words].filter(w => inFile.includes(w) && !inProgram.includes(w))
 
-  const agree = !different && (note ? same >= 3 : same >= 2 && same >= hidden && own.length >= 2)
+  // A picture has no words that could be found in its file. Then the claim may be right, but the file has not spoken yet
+  const fits = !different && (note ? same >= 3 : same >= 2 && same >= hidden)
   return {
-    agree,
+    agree: fits,
+    wordless: !note && own.length < 2,
     sees: look.text,
     facts: compared.facts,
     summary: compared.summary,

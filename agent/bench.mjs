@@ -41,8 +41,10 @@ export class Bench {
     return { as, name, pack: this.packages.get(as), file: this.packages.get(as)?.files.find(f => f.path === name) }
   }
 
-  floppy() {
-    return floppy([{ path: this.file.short, data: new Uint8Array(this.file.bytes), date: this.file.saved }])
+  // the floppy disk with the old file; empty: a file of the same name and size with nothing in it
+  floppy(empty = false) {
+    const { short, bytes, saved } = this.file
+    return floppy([{ path: short, data: empty ? new Uint8Array(bytes.length) : new Uint8Array(bytes), date: saved }])
   }
 
   async build({ name, idea, programs, ems, mouse, phase }) {
@@ -193,15 +195,16 @@ export class Bench {
   }
 
   // Plays a recipe on a fresh copy of a computer and waits until the screen shows the proof again.
-  async replay(kept, steps) {
+  // empty: with an empty file instead of the old one, then the proof should not come; patience: how long to wait after the last step
+  async replay(kept, steps, { empty = false, patience = 60 } = {}) {
     this.replaying = true
-    const pc = await computer({ disk: kept.disk, floppy: this.floppy() }),
+    const pc = await computer({ disk: kept.disk, floppy: this.floppy(empty) }),
       began = Date.now()
     let after = null,
       best = 1,
       loud = 1
     const { n, name } = this.log.found
-    this.log.now = { n, name, again: true }
+    this.log.now = { n, name, again: true, empty }
     let looks = 0
     const eye = setInterval(() => {
       if (looks++ % 4 === 0) fs.writeFileSync(path.join(this.out, 'now.png'), pc.picture())
@@ -219,7 +222,7 @@ export class Bench {
       if (s.press) await pc.press(s.press)
       await waits(Math.min(60, Math.max(0.3, +s.wait || 1)))
     }
-    await waits(60)
+    await waits(patience)
     if (after !== null && kept.heard) {
       await rest(3500)
       loud = pc.sound().now
