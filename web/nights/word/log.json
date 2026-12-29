@@ -756,7 +756,7 @@
   {
    "n": 3,
    "phase": "controls",
-   "name": "Microsoft Word 5.5A without document sty",
+   "name": "Microsoft Word 5.5A without document style sheet",
    "idea": "The same adjacent Word release without MONTHLY.STY tests whether the document's embedded style reference must be satisfied for a faithful opening.",
    "programs": [
     {

@@ -30,7 +30,7 @@ main :focus-visible { outline-color: var(--deep); }
 #film { object-fit: cover; opacity: 0; pointer-events: none; }
 #glow { mix-blend-mode: plus-lighter; background-size: 100% 100%; background-blend-mode: multiply; background-color: #000; pointer-events: none; }
 #tube { outline: 0; opacity: 0; touch-action: manipulation; }
-.on #tube, .visit #tube { opacity: 1; }
+.on #tube, .visit:not(.waits) #tube { opacity: 1; }
 .yours #tube { cursor: pointer; }
 
 #words { position: absolute; left: var(--edge); top: 0; bottom: 0; width: min(41vw, 660px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 0; pointer-events: none; }
@@ -39,7 +39,7 @@ main :focus-visible { outline-color: var(--deep); }
 #head.r50 { font-family: Redaction50, Redaction, Georgia, serif; }
 #head.r35 { font-family: Redaction35, Redaction, Georgia, serif; }
 #head.r20 { font-family: Redaction20, Redaction, Georgia, serif; }
-#lead { margin-top: 1.5em; font-size: clamp(16px, 1.32vw, 21px); line-height: 1.5; max-width: 21.5em; min-height: 6em; transition: opacity .22s; }
+#lead { margin-top: 1.5em; font-size: clamp(16px, 1.32vw, 21px); line-height: 1.5; max-width: 19.6em; min-height: 6em; transition: opacity .22s; }
 #lead.gone, #acts.gone { opacity: 0; }
 #acts { margin-top: 1.6em; order: 9; display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; transition: opacity .3s; }
 .main { background: var(--on); color: var(--c); font-weight: 650; font-size: clamp(16px, 1.2vw, 19px); padding: .86em 1.25em; border-radius: 4px; transition: transform .12s, background .12s; }

@@ -14,14 +14,27 @@ export function load(path) {
   return cache.get(path)
 }
 
+// Some things may be used by everybody but not handed out by us. They come from their makers' own package, which is opened here.
+const packs = new Map()
+function pack(url) {
+  if (!packs.has(url)) packs.set(url, load(url).then(unzip).catch(e => { packs.delete(url); throw e }))
+  return packs.get(url)
+}
+
+// an old file: a path, or {in: package, name: file}
+export async function old(path) {
+  if (typeof path === 'string') return load(path)
+  return (await pack(path.in)).find(f => f.path.split('/').pop() === path.name).data
+}
+
 // A disk is either one the agent kept, or a list of what belongs on it. Then it is put together here, in the browser,
-// from the makers' own package. That is the way for programs that we may use but not hand out.
+// from such a package.
 const made = new Map()
 export function hard(disk) {
   if (typeof disk === 'string') return load(disk)
   if (!made.has(disk)) made.set(disk, (async () => {
-    const [pack, ...parts] = await Promise.all([load(disk.from).then(unzip), ...PARTS.map(n => load('lib/dos/' + n))])
-    return dos(Object.fromEntries(PARTS.map((n, i) => [n, parts[i]])), { ...disk, files: pack.map(f => ({ ...f, path: disk.as + '/' + f.path })) })
+    const [files, ...parts] = await Promise.all([pack(disk.from), ...PARTS.map(n => load('lib/dos/' + n))])
+    return dos(Object.fromEntries(PARTS.map((n, i) => [n, parts[i]])), { ...disk, files: files.map(f => ({ ...f, path: disk.as + '/' + f.path })) })
   })().catch(e => { made.delete(disk); throw e }))
   return made.get(disk)
 }

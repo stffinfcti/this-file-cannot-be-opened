@@ -55,7 +55,7 @@ export function tools(night) {
         await bench.close('failed', 'given up for the next idea', false)
         if (left() <= 0) return { text: `No attempts left tonight. Use ${night.kept ? 'good_night' : 'give_up'}.` }
         if (night.phase === 'recipe') return { text: 'First the recipe.' }
-        return bench.build({ name: String(a.name || '').slice(0, 40), idea: a.idea, programs: a.programs || [], ems: !!a.expanded_memory, mouse: !!a.mouse, phase: night.phase })
+        return bench.build({ name: String(a.name || '').slice(0, 60), idea: a.idea, programs: a.programs || [], ems: !!a.expanded_memory, mouse: !!a.mouse, phase: night.phase })
       },
     },
 
@@ -123,10 +123,11 @@ export function tools(night) {
           const alone = !note && seen.own.length < 2 ? ' Almost nothing on it comes from the file itself, it could be any other file.' : ''
           return { text: `Not proven. Somebody who only saw that screen wrote down: ${seen.sees}\nIt was held against ${note ? 'the sealed note' : 'your claim'}: ${same} facts agree, ${different} are different, ${hidden} cannot be seen there.${alone} Either the screen with the proof comes at another moment, or this computer shows the file wrongly.` }
         }
+        const near = night.phase === 'controls' ? 0 : await bench.restless()
         await bench.close('opened', a.proof)
         if (night.phase === 'controls') return another()
         const { n, name, idea, programs, setup, disk, shown } = now
-        night.kept = { disk, frame, heard: !!a.heard }
+        night.kept = { disk, frame, near, heard: !!a.heard }
         log.found = { n, name, idea, programs, setup, proof: a.proof, heard: !!a.heard, witness: found }
         fs.writeFileSync(path.join(out, 'opened.png'), shown)
         night.phase = 'recipe'

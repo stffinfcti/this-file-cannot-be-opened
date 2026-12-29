@@ -1,0 +1,30 @@
+diff --git a/src/browser/starter.js b/src/browser/starter.js
+index 0b8ebb0..4a05a44 100644
+--- a/src/browser/starter.js
++++ b/src/browser/starter.js
+@@ -297,7 +297,12 @@ V86.prototype.continue_init = async function(emulator, options)
+         this.absolute_pointer_enabled = enabled;
+     }, this);
+ 
+-    if(screen_options.container)
++    if(screen_options.adapter)
++    {
++        this.screen_adapter = screen_options.adapter;
++        this.screen_adapter.fill = () => this.v86.cpu.devices.vga && this.v86.cpu.devices.vga.screen_fill_buffer();
++    }
++    else if(screen_options.container)
+     {
+         this.screen_adapter = new ScreenAdapter(screen_options, () => this.v86.cpu.devices.vga && this.v86.cpu.devices.vga.screen_fill_buffer());
+     }
+diff --git a/src/log.js b/src/log.js
+index b377d5e..7f858f6 100644
+--- a/src/log.js
++++ b/src/log.js
+@@ -1,6 +1,6 @@
+ if(typeof DEBUG === "undefined")
+ {
+-    globalThis.DEBUG = true;
++    globalThis.DEBUG = false;
+ }
+ 
+ import { LOG_NAMES } from "./const.js";

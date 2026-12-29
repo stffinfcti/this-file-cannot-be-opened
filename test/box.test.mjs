@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
-import { recorded, serve } from './model.mjs'
+import { recorded, serve } from '../tools/model.mjs'
 
 const ROOT = new URL('../', import.meta.url).pathname
 
@@ -39,10 +39,11 @@ function standIn(files) {
   return serve(answer).then(s => ({ ...s, items }))
 }
 
-test('an old file in the Box folder: worked on once, and the result lies beside it', { timeout: 280000 }, async () => {
+test('an old file in the Box folder: worked on once, and the result lies beside it', { timeout: 280000 }, async t => {
   const inbox = fs.mkdtempSync(path.join(os.tmpdir(), 'inbox-')), old = fs.readFileSync(ROOT + 'web/files/DONKEY.BAS')
   const box = await standIn([{ name: 'DONKEY.BAS', data: old }, { name: 'How this works.txt', data: Buffer.from('...') }])
   const model = await recorded(ROOT + 'web/nights/donkey/log.json')
+  t.after(() => (model.stop(), box.stop(), fs.rmSync(inbox, { recursive: true })))
   const shift = async () => {
     const env = { ...process.env, INBOX: inbox, MODEL_URL: model.url, BOX_URL: box.url, NOTEBOOK_URL: '', CONTROLS: '3', BUDGET: '3', HOME_URL: 'https://example.org' }
     const p = spawn(process.execPath, ['agent/shift.mjs'], { cwd: ROOT, env })
@@ -62,7 +63,4 @@ test('an old file in the Box folder: worked on once, and the result lies beside 
   const before = box.items.length
   assert.match(await shift(), /0 files/, 'the next night has nothing left to do')
   assert.equal(box.items.length, before)
-  model.stop()
-  box.stop()
-  fs.rmSync(inbox, { recursive: true })
 })

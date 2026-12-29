@@ -114,7 +114,7 @@ async function toBox(id, file, log) {
         name: file.name,
         bytes: new Uint8Array(fs.readFileSync(at(id, file.name))),
         saved: fs.statSync(at(id, file.name)).mtimeMs,
-        colour: '#a3240f',
+        colour: '#5a2384',
         front: 'front1995',
         by: k.name,
         steps: k.recipe.map(s => ({ ...s, type: s.type?.replaceAll('\\n', '\n') })),

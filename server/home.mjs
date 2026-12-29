@@ -32,7 +32,7 @@ function page(req, res, url) {
     return res.end('This page cannot be opened either.')
   }
   const tag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`
-  const head = { 'content-type': type(file), etag: tag, 'accept-ranges': 'bytes', 'cache-control': /\.(html|js|css|json)$/.test(file) ? 'no-cache' : 'public, max-age=86400' }
+  const head = { 'content-type': type(file), etag: tag, 'accept-ranges': 'bytes', 'cache-control': /\.(html|js|css|json)$/.test(file) ? 'no-cache' : 'public, max-age=600' }
   if (req.headers['if-none-match'] === tag) return res.writeHead(304, head).end()
   const send = (code, more, part) => {
     res.writeHead(code, { ...head, ...more })
@@ -68,11 +68,8 @@ async function leave(req, res, url) {
   if (waiting().length >= LIMIT.waiting) return json(res, 429, { error: 'So many files are waiting that there is no room for another one. Try again tomorrow.' })
   const parts = []
   let size = 0
-  for await (const c of req) {
-    size += c.length
-    if (size > MOST) return json(res, 413, { error: 'That does not fit on a floppy disk.' })
-    parts.push(c)
-  }
+  for await (const c of req) if ((size += c.length) <= MOST) parts.push(c) // read to the end even when it is too much, or the visitor never hears why
+  if (size > MOST) return json(res, 413, { error: 'That does not fit on a floppy disk.' })
   if (!size) return json(res, 400, { error: 'The file is empty.' })
   visitors.set(me, before + 1)
   const id = lay(url.searchParams.get('name') || 'FILE', Buffer.concat(parts), +url.searchParams.get('saved') || Date.now())

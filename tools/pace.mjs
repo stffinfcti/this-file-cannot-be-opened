@@ -1,5 +1,5 @@
 // How fast does a recording run on this machine? Plays it once and keeps a picture every two seconds.
-//   node test/pace.mjs PACKAGE.zip RECORDING OUT.png [ems]
+//   node tools/pace.mjs PACKAGE.zip RECORDING OUT.png [ems]
 import fs from 'node:fs'
 import path from 'node:path'
 import { computer, rest, sheet } from '../pc/pc.mjs'

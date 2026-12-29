@@ -58,8 +58,11 @@ export function yours({ shelf, open, live }) {
   })
 }
 
+// the computer for a file that is not on the shelf has a colour of its own
+export const OWN = { id: 'own', colour: '#5a2384', front: 'front1995' }
+
 // everything that belongs to the story of the file on the shelf is taken off; what stays is the computer
-const BARE = { mine: true, film: false, when: null, path: null, says: null, proof: null, sealed: null, night: null, others: null, wrong: null, story: null, why: null, may: null, fetched: null, tap: null, play: true }
+const BARE = { mine: true, film: false, when: null, path: null, says: null, proof: null, sealed: null, night: null, others: null, wrong: null, story: null, why: null, may: null, fetched: null, touch: null, tap: null, play: true }
 
 function onShelf(computer, { name, bytes, saved, says }) {
   const put = s => s?.replaceAll('{NAME}', name.toLowerCase()).replaceAll('{BASE}', name.split('.')[0].toLowerCase())
@@ -67,9 +70,9 @@ function onShelf(computer, { name, bytes, saved, says }) {
 }
 
 // a file the agent has opened, on the computer it built for it
-export function fromNight(like, id, s) {
+export function fromNight(id, s) {
   const steps = s.kept.recipe.map(x => ({ ...x, type: x.type?.replaceAll('\\n', '\n'), wait: (x.wait || 1) * 1.2 }))
   steps.at(-1).open = true
   const place = `api/file/${id}`, name = short(s.name).filter(Boolean).join('.')
-  return { ...like, ...BARE, own: null, name, saved: s.saved, by: s.kept.name, path: `${place}/file`, disk: `${place}/disk.img.gz`, night: place, steps, closed: 'Switching it on.', lead: `${safe(s.name)}, on the computer that ${safe(s.kept.name)} needs.`, done: `${safe(s.kept.name)} opened it. The keyboard is yours now.` }
+  return { ...OWN, ...BARE, name, saved: s.saved, by: s.kept.name, path: `${place}/file`, disk: `${place}/disk.img.gz`, night: place, steps, closed: 'Switching it on.', lead: `${safe(s.name)}, on the computer that ${safe(s.kept.name)} needs.`, done: `${safe(s.kept.name)} opened it. The keyboard is yours now.` }
 }

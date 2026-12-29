@@ -119,6 +119,20 @@ export class Bench {
     return { text: seen.text.replace(', attached.', '.'), image: sheet(now.frames) }
   }
 
+  // How much the picture moves by itself. A game never shows quite the same picture twice, a letter does;
+  // measured in one and a half seconds, and never so much that another screen could pass for this one.
+  async restless() {
+    const { pc } = this.running(), first = pc.frame()
+    let most = 0
+    pc.go()
+    for (let i = 0; i < 6; i++) {
+      await rest(250)
+      most = Math.max(most, unlike(pc.frame(), first))
+    }
+    pc.pause()
+    return Math.min(0.012, Math.max(SAME, most * 1.25))
+  }
+
   // The end of one computer. own: whether the sentence comes from the agent itself, or from the clock or the purse.
   async close(result, why, own = true) {
     const now = this.now
@@ -150,7 +164,7 @@ export class Bench {
       if (looks++ % 4 === 0) fs.writeFileSync(path.join(this.out, 'now.png'), pc.picture())
       const u = unlike(pc.frame(), kept.frame)
       best = Math.min(best, u)
-      if (after === null && u < SAME) after = (Date.now() - began) / 1000
+      if (after === null && u < kept.near) after = (Date.now() - began) / 1000
     }, 250)
     const waits = async seconds => { for (let s = seconds; s > 0 && after === null; s -= 0.25) await rest(250) }
     await pc.until(prompt)

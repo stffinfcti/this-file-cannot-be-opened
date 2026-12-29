@@ -1,18 +1,18 @@
 // The page: a photograph of a computer with a living one inside its tube.
 import { volume, loud } from './sound.js'
 import { machine, follow, rest } from './machine.js'
-import { load, hard, partsFor } from './parts.js'
+import { load, old, hard, partsFor } from './parts.js'
 import { carry } from './carry.js'
 import { Tube } from './tube.js'
 import { floppy } from './fat.js'
 import { unlike, SAME } from './same.js'
 import { night, shelf } from './below.js'
-import { yours, fromNight } from './yours.js'
+import { yours, fromNight, OWN } from './yours.js'
 
 const $ = s => document.querySelector(s)
 const stage = $('#stage'), set = $('#set'), film = $('#film'), still = $('#still'), glow = $('#glow'), head = $('#head'), lead = $('#lead'), acts = $('#acts'), note = $('#note')
 const SHELF = await (await fetch('files/shelf.json')).json()
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches
 
 let file = null, m = null, tube = null, shape = '', on = 0, onTarget = 0, picture = null, turn = 0, seen = true
 const big = { el: $('#big'), cv: $('#big canvas'), open: false }
@@ -32,9 +32,9 @@ async function dress() {          // hang the right photograph and lay the tube 
   document.documentElement.style.setProperty('--c', file.colour); document.documentElement.style.setProperty('--on', file.ink || '#fff')
   const map = await (await fetch(pic('.json'))).json()
   if (my !== turn) return
-  still.src = stage.classList.contains('closed') ? pic('-disk.jpg') : pic('.jpg')
+  still.src = stage.matches('.closed, .waits') ? pic('-disk.jpg') : pic('.jpg')
   glow.style.backgroundImage = `url(${pic('-glow.jpg')})`
-  const old = $('#tube'), cv = old.cloneNode(); old.replaceWith(cv); tube = new Tube(cv, map); picture && tube.picture(picture)
+  const last = $('#tube'), cv = last.cloneNode(); last.replaceWith(cv); tube = new Tube(cv, map); picture && tube.picture(picture)
   const [x0, y0, x1, y1] = tube.box
   Object.assign(cv.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' })
   cv.addEventListener('click', takeOver)
@@ -74,7 +74,7 @@ export async function show(f, { straight = false } = {}) {
   headline(f.closed || 'This file cannot be opened.'); lead.innerHTML = f.lead
   offer(...(straight ? [] : [button('Build the computer that can', build, 'main')]))
   await dress()
-  partsFor(f.disk).catch(() => {}); f.path && load(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
+  partsFor(f.disk).catch(() => {}); f.path && old(f.path).catch(() => {}); load(pic('.jpg')).catch(() => {})
   night(f, w => { stage.scrollIntoView(); note.hidden = true; offer(); start(f, w) })
   shelf(SHELF, SHELF.find(x => x.id === f.id), x => { stage.scrollIntoView(); show(x) })
   if (straight) build()
@@ -92,17 +92,18 @@ async function build() {
 }
 // the film of the building; when it does not come (a slow line, a phone that saves power) the computer simply stands there
 async function rolling() {
-  film.currentTime = 0
+  film.currentTime = 0; film.muted = !loud; film.volume = .8
   const began = new Promise(r => film.addEventListener('playing', () => r(true), { once: true }))
   return Promise.race([film.play().then(() => began, () => false), rest(6000).then(() => false)])
 }
 
 async function start(f, wrong = null) {
-  const c = wrong || f, bytes = f.bytes || await load(f.path)
+  const c = wrong || f, bytes = f.bytes || await old(f.path)
   const mine = await machine({ parts: await partsFor(c.disk), floppy: floppy([{ path: f.name, data: bytes, date: new Date(f.saved) }]) })
+  if (stage.classList.contains('closed')) { await load(pic('.jpg')).catch(() => {}); still.src = pic('.jpg') }          // switched on without having been built before
   if (file !== f) return mine.off()
   m?.off(); m = mine; picture = null; stage.classList.remove('building', 'closed'); stage.classList.add('on'); onTarget = 1; $('#full').hidden = $('#loud').hidden = false
-  if (wrong) { say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main'), ...nextButtons()) ; return }
+  if (wrong) { headline('This is the wrong computer.'); say(wrong.says); if (await follow(m, wrong.steps)) offer(button('Back to the right one', () => again(f), 'main')) ; return }
   const goal = f.proof && await shot(f.proof)
   if (goal) watch(f, mine, goal)
   const all = await follow(m, f.steps, s => { if (s.open) headline('This file is open.', true); if (s.say) say(s.say) })
@@ -120,7 +121,7 @@ async function watch(f, mine, goal) {
 function opened(f) {
   if (head.textContent !== 'This file is open.') headline('This file is open.', true)
   if (f.sealed) { say(f.sealed.before); note.innerHTML = `<pre>${f.sealed.text}</pre><small>${f.sealed.after}</small>`; note.hidden = false }
-  else if (f.done) say(f.done)
+  else if (f.done) say(touch && f.touch || f.done)
   if (f.play) hands(true)
   offer(...(f.wrong ? [button(f.wrong.label, () => { note.hidden = true; offer(); start(f, f.wrong) }, 'main')] : []), ...nextButtons())
 }
@@ -129,11 +130,11 @@ const nextButtons = () => [...(typeof file.disk === 'string' ? [button('Keep thi
 // the whole computer as one page to take home; it is put together here and works without this site
 async function keep(e) {
   const f = file, b = e.target, was = b.textContent; b.disabled = true; b.textContent = 'Packing it up'
-  const html = await carry({ ...f, bytes: f.bytes || await load(f.path), disk: await hard(f.disk) }, load)
+  const html = await carry({ ...f, bytes: f.bytes || await old(f.path), disk: await hard(f.disk) }, load)
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = f.name + '.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000)
   b.textContent = `${was} (${(html.length / 1e6).toFixed(1)} MB)`; b.disabled = false
 }
-function again(f) { note.hidden = true; offer(); start(f) }
+function again(f) { note.hidden = true; offer(); headline('This file cannot be opened.'); lead.innerHTML = f.lead; start(f) }
 
 // ---- a file that is with the agent: the big computer shows what the one on the Sprite shows
 const safe = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
@@ -143,11 +144,12 @@ async function visit(id) {
   const ask = () => fetch('api/file/' + id, { cache: 'no-store' }).then(r => r.json()).catch(() => null)
   const s = await ask(); if (!s || s.error) return
   m?.off(); m = null; picture = null; on = onTarget = 0; hands(false)
-  const f = file = { ...SHELF[0], film: false, disk: null, night: null, name: s.name, visit: id }
-  stage.className = 'visit'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0; lead.innerHTML = ''; offer(); night(f)
+  const f = file = { ...OWN, name: s.name, visit: id }
+  stage.className = s.state === 'waiting' ? 'visit waits' : 'visit'; note.hidden = $('#full').hidden = $('#loud').hidden = true; film.style.opacity = 0; lead.innerHTML = ''; offer(); night(f)
   scrollTo({ top: 0, behavior: 'instant' }); headline('This file cannot be opened. Yet.'); head.className = 'r35'; head.innerHTML = head.innerHTML.replace(' Yet', '<br>Yet')
-  await dress(); still.src = pic('.jpg')
+  await dress()
   for (let now = s; file === f; now = await ask() || now) {
+    if (now.state !== 'waiting' && stage.classList.contains('waits')) { stage.classList.remove('waits'); still.src = pic('.jpg') }
     if (now.kept || now.state === 'done') { await judged(f, id, now); while (now.state === 'working' && file === f) { await rest(4000); now = await ask() || now; if (now.state === 'done' && file === f) night(f) } return }
     if (now.state === 'working') {
       say(now.thought ? `“${safe(now.thought)}”` : `The agent is looking at ${safe(now.name)}.`)
@@ -176,7 +178,7 @@ async function judged(f, id, s) {
   const how = button(s.kept ? 'How it got there' : 'What was tried', () => $('#night').scrollIntoView())
   if (!s.kept) { headline('This file is still closed.'); head.className = 'r20'; say(safe(s.gave_up || 'The agent found nothing that opens it.')); return offer(how) }
   headline('This file is open.', true); say(safe(s.kept.proof))
-  offer(button('Switch it on', () => show(fromNight(SHELF[0], id, s), { straight: true }), 'main'), how)
+  offer(button('Switch it on', () => show(fromNight(id, s), { straight: true }), 'main'), how)
 }
 async function shot(url) {
   try { const b = await createImageBitmap(await (await fetch(url)).blob()), c = new OffscreenCanvas(b.width, b.height).getContext('2d'); c.drawImage(b, 0, 0); return { w: b.width, h: b.height, data: c.getImageData(0, 0, b.width, b.height).data } } catch { return null }
@@ -188,7 +190,7 @@ function takeOver() {
   if (!m) return
   if (m.held) { m.held = false; m.go() }
   hands(true); $('#tube').focus({ preventScroll: true })
-  if (file.tap && matchMedia('(pointer: coarse)').matches) m.press(file.tap)      // a phone has no space bar
+  if (file.tap && touch) m.press(file.tap)      // a phone has no space bar
 }
 addEventListener('pointerdown', e => { if (!e.target.closest('#tube, #big')) hands(big.open) })
 

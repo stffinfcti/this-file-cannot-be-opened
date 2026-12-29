@@ -1,0 +1,9 @@
+{
+  "name": "this-file-cannot-be-opened",
+  "description": "An agent on a Fly Sprite that builds the computer an old file needs",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/home.mjs", "test": "node --test --test-concurrency=1" }
+}

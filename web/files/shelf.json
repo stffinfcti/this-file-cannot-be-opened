@@ -21,7 +21,7 @@
   ],
   "steps": [
    {
-    "type": "cd doom\n",
+    "type": "cd doom19\n",
     "wait": 0.5
    },
    {
@@ -35,7 +35,7 @@
     "say": "This is not a video. The file holds the keys somebody pressed one night in 1995, and Doom 1.9 is playing them again."
    }
   ],
-  "proof": "files/doom-proof.png",
+  "proof": "nights/doom/opened.png",
   "sealed": {
    "before": "The player left a note beside the file. The agent was only told that it exists. Now it is open:",
    "text": "Kills     13%\n(Items     2%)\nSecrets    0%  and Time  00:10",
@@ -48,7 +48,7 @@
   "own": {
    "steps": [
     {
-     "type": "cd doom\n",
+     "type": "cd doom19\n",
      "wait": 0.5
     },
     {
@@ -64,7 +64,30 @@
    "done": "Doom plays the keys that were pressed back then. If somebody runs into walls, the recording was made for another level or another version."
   },
   "story": "In its first night the agent was fooled. It gave the file to Doom 1.1, which took it without a word and showed somebody stumbling through the level, and the agent believed it. Since then a second model has to say what it sees, and a note that came with a file stays sealed until the very end. This is the night after that.",
-  "may": "The package itself says nothing about passing it on, so the agent kept this computer for its owner only. It is here because id Software’s licence for the free episode says: “you may make copies of the Software to give to other persons.”"
+  "may": "The package itself says nothing about passing it on, so the agent kept this computer for its owner only. It is here because id Software’s licence for the free episode says: “you may make copies of the Software to give to other persons.”",
+  "others": {
+   "3": {
+    "disk": "disks/doom12.img.gz",
+    "says": "The same file and the same keys, but in Doom 1.2. He turns in circles, walks into a wall and stays there. And Doom never says that anything is wrong.",
+    "steps": [
+     {
+      "type": "cd doom12\n",
+      "wait": 0.5
+     },
+     {
+      "type": "copy a:e1m1-010.lmp\n",
+      "wait": 0.9
+     },
+     {
+      "type": "doom -playdemo e1m1-010\n",
+      "picture": true
+     },
+     {
+      "wait": 15
+     }
+    ]
+   }
+  }
  },
  {
   "id": "donkey",
@@ -116,12 +139,16 @@
     }
    ],
    "done": "The keyboard is yours now. LIST shows the program, RUN starts it, SYSTEM ends BASIC."
-  }
+  },
+  "touch": "Bill Gates and Neil Konzen wrote it at four in the morning. The wheel is yours now: tap the screen, and watch out for the donkey."
  },
  {
   "id": "word",
   "name": "OCTOBER.DOC",
-  "path": "files/OCTOBER.DOC",
+  "path": {
+   "in": "api/word",
+   "name": "OCTOBER.DOC"
+  },
   "saved": "1990-10-04T18:01:00",
   "colour": "#0d2f9e",
   "front": "front1995",
@@ -162,7 +189,7 @@
   "proof": "nights/word/opened.png",
   "play": true,
   "done": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the letter. Read on with the arrow keys, it is really Word.",
-  "fetched": "Word belongs to Microsoft, so no copy of it lies here. Your browser gets it from Microsoft and puts the disk together itself.",
+  "fetched": "Word and the letter belong to Microsoft, so no copy of them lies here. Your browser gets the package from Microsoft and puts the disk together itself.",
   "night": "nights/word",
   "card": "A monthly report from an encyclopedia that no longer exists",
   "why": "The report as it was meant to look, with its headings, its numbers and no warning left.",
@@ -180,7 +207,8 @@
     }
    ],
    "done": "This is really Word 5.5, and the keyboard is yours. Read on with the arrow keys."
-  }
+  },
+  "touch": "The first try looked fine, but one small line at the bottom said that the style sheet was missing. The agent found it in the package and laid it beside the letter."
  },
  {
   "id": "song",
@@ -251,6 +279,7 @@
     }
    ],
    "done": "Turn the sound up. The keys G and A change the picture."
-  }
+  },
+  "touch": "Purple Motion wrote it for Second Reality, the demo that won Assembly in 1993. Turn the sound up."
  }
 ]
